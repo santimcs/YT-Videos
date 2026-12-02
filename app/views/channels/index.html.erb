@@ -1,0 +1,161 @@
+<% content_for :title, 'Channel Master' %>
+<% content_for :breadcrumb, 'Master Data / Channels' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Channel Master</h1>
+    <p class="page-subtitle">Manage tracked YouTube channels, sync live metadata via YouTube Data API v3, and organize your research library.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '+ Add Channel', new_channel_path, class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="Channel summary">
+  <div class="stat-card">
+    <div class="stat-label">Tracked Channels</div>
+    <div class="stat-value"><%= format_count(@stats[:total]) %></div>
+    <div class="stat-hint"><%= @stats[:active] %> active · <%= @stats[:paused] %> paused · <%= @stats[:archived] %> archived</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Combined Subscribers</div>
+    <div class="stat-value" title="<%= format_count(@stats[:subscribers]) %>"><%= format_compact_count(@stats[:subscribers]) %></div>
+    <div class="stat-hint"><%= format_count(@stats[:subscribers]) %> total across library</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Cataloged Videos</div>
+    <div class="stat-value"><%= format_count(@stats[:videos]) %></div>
+    <div class="stat-hint">Reported by YouTube channels</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">High Priority</div>
+    <div class="stat-value"><%= format_count(@stats[:high_priority]) %></div>
+    <div class="stat-hint">Top-focus research channels</div>
+  </div>
+</section>
+
+<%= form_with url: channels_path, method: :get, local: true, html: { class: 'filter-bar' } do %>
+  <div class="filter-group filter-group-grow">
+    <label class="filter-label" for="q">Search</label>
+    <%= text_field_tag :q, @q, id: 'q', class: 'input', placeholder: 'Search handle, channel name, or description...' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="status">Status</label>
+    <%= select_tag :status,
+        options_for_select([['All Statuses', ''], ['Active', 'active'], ['Paused', 'paused'], ['Archived', 'archived']], @status_filter),
+        id: 'status',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="sort">Sort By</label>
+    <%= select_tag :sort,
+        options_for_select(
+          [
+            ['Priority', 'priority'],
+            ['Subscribers (High → Low)', 'subscribers'],
+            ['Videos (High → Low)', 'videos'],
+            ['Name (A → Z)', 'name'],
+            ['Recently Updated', 'recent']
+          ],
+          @sort
+        ),
+        id: 'sort',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <button type="submit" class="btn btn-secondary">Apply</button>
+  </div>
+
+  <% if @q.present? || @status_filter.present? || @sort != 'priority' %>
+    <div class="filter-group">
+      <%= link_to 'Reset', channels_path, class: 'btn btn-ghost' %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="card">
+  <% if @channels.any? %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Subscribers</th>
+            <th>Videos</th>
+            <th>Last Synced</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @channels.each do |channel| %>
+            <tr>
+              <td>
+                <div class="channel-cell-name">
+                  <%= link_to channel.name, channel_path(channel) %>
+                </div>
+                <div class="channel-cell-handle">
+                  <%= link_to channel.handle, channel.url, target: '_blank', rel: 'noopener noreferrer' %>
+                  <% if channel.youtube_channel_id.present? %>
+                    · <span class="mono"><%= channel.youtube_channel_id %></span>
+                  <% end %>
+                </div>
+              </td>
+              <td><%= priority_badge(channel.priority) %></td>
+              <td><%= status_badge(channel.status) %></td>
+              <td>
+                <div class="metric-num" title="<%= format_count(channel.subscriber_count) %>"><%= format_compact_count(channel.subscriber_count) %></div>
+                <% if channel.subscriber_count.present? %>
+                  <div class="metric-sub"><%= format_count(channel.subscriber_count) %></div>
+                <% end %>
+              </td>
+              <td>
+                <div class="metric-num"><%= format_count(channel.video_count) %></div>
+              </td>
+              <td>
+                <% if channel.last_synced_at.present? %>
+                  <div class="metric-sub" title="<%= channel.last_synced_at.strftime('%Y-%m-%d %H:%M %Z') %>">
+                    <%= time_ago_in_words(channel.last_synced_at) %> ago
+                  </div>
+                <% else %>
+                  <span class="metric-sub">Never</span>
+                <% end %>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <%= link_to 'View', channel_path(channel), class: 'btn btn-xs' %>
+                  <%= link_to 'Edit', edit_channel_path(channel), class: 'btn btn-xs' %>
+                  <%= button_to 'Sync', sync_channel_path(channel), method: :post, form_class: 'inline-form', class: 'btn btn-xs' %>
+                  <%= button_to(channel.archived? ? 'Restore' : 'Archive',
+                                toggle_archive_channel_path(channel),
+                                method: :patch,
+                                form_class: 'inline-form',
+                                class: 'btn btn-xs') %>
+                  <%= button_to 'Delete',
+                                channel_path(channel),
+                                method: :delete,
+                                form_class: 'inline-form',
+                                class: 'btn btn-xs btn-danger',
+                                onclick: "return confirm('Permanently delete #{j(channel.handle)} (#{j(channel.name)})?');" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>No channels match your filters</h3>
+      <p>Add a YouTube handle like <strong>@Simpletivity</strong> to fetch live stats and start building your research library.</p>
+      <%= link_to '+ Add Channel', new_channel_path, class: 'btn btn-primary' %>
+      <% if @q.present? || @status_filter.present? %>
+        <%= link_to 'Clear Filters', channels_path, class: 'btn' %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

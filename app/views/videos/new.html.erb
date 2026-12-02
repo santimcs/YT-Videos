@@ -1,0 +1,14 @@
+<% content_for :title, 'Add Video' %>
+<% content_for :breadcrumb, 'Library / Videos / New' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Add Video</h1>
+    <p class="page-subtitle">Paste a YouTube watch URL (like <code>https://www.youtube.com/watch?v=tk4Ljz9p-UI</code>) to fetch metadata automatically.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Videos', videos_path, class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', video: @video %>

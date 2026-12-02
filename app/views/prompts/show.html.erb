@@ -1,0 +1,108 @@
+<% content_for :title, @prompt.title %>
+<% content_for :breadcrumb, "Library / Prompts / ##{@prompt.position}" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= @prompt.title %></h1>
+    <p class="page-subtitle">
+      <%= prompt_type_badge(@prompt.prompt_type) %>
+      &nbsp;·&nbsp;
+      Video: <%= link_to @prompt.video.title, video_path(@prompt.video) %>
+      <% if @prompt.formatted_timestamp.present? %>
+        &nbsp;·&nbsp;
+        <%= link_to "▶ Jump to #{@prompt.formatted_timestamp}", @prompt.youtube_timestamp_url, target: '_blank', rel: 'noopener noreferrer', class: 'timestamp-chip' %>
+      <% end %>
+    </p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Video', video_path(@prompt.video), class: 'btn' %>
+    <%= link_to 'All Prompts', prompts_path, class: 'btn' %>
+    <%= link_to 'Edit', edit_prompt_path(@prompt), class: 'btn btn-secondary' %>
+    <%= button_to 'Delete',
+                  prompt_path(@prompt),
+                  method: :delete,
+                  form_class: 'inline-form',
+                  class: 'btn btn-danger',
+                  onclick: "return confirm('Permanently delete #{j(@prompt.title)}?');" %>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><%= @prompt.image? ? 'Image Output & Description' : 'Prompt Text' %></h2>
+        <%= prompt_type_badge(@prompt.prompt_type) %>
+      </div>
+      <div class="card-body">
+        <% if @prompt.content.present? %>
+          <% if @prompt.text? %>
+            <pre class="prompt-code-block"><%= @prompt.content %></pre>
+          <% else %>
+            <div class="prose-block"><%= @prompt.content %></div>
+          <% end %>
+        <% else %>
+          <p class="metric-sub">No content entered yet.</p>
+        <% end %>
+
+        <% if @prompt.image_url.present? %>
+          <div style="margin-top: 16px;">
+            <a href="<%= @prompt.image_url %>" target="_blank" rel="noopener noreferrer">
+              <img src="<%= @prompt.image_url %>" alt="<%= @prompt.title %>" class="prompt-image-preview">
+            </a>
+          </div>
+        <% elsif @prompt.image? %>
+          <p class="metric-sub" style="margin-top: 14px;">
+            No image uploaded yet. <%= link_to 'Upload an image file or set an image URL', edit_prompt_path(@prompt) %>.
+          </p>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @prompt.notes.present? %>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Notes &amp; Observations</h2>
+        </div>
+        <div class="card-body">
+          <div class="prose-block"><%= @prompt.notes %></div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Prompt Metadata</h2>
+      </div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>Type</dt>
+          <dd><%= prompt_type_badge(@prompt.prompt_type) %></dd>
+
+          <dt>Position</dt>
+          <dd><span class="mono">#<%= @prompt.position %></span></dd>
+
+          <dt>Timestamp</dt>
+          <dd>
+            <% if @prompt.formatted_timestamp.present? %>
+              <%= link_to @prompt.formatted_timestamp, @prompt.youtube_timestamp_url, target: '_blank', rel: 'noopener noreferrer' %>
+            <% else %>
+              —
+            <% end %>
+          </dd>
+
+          <dt>Video</dt>
+          <dd><%= link_to @prompt.video.title, video_path(@prompt.video) %></dd>
+
+          <dt>Channel</dt>
+          <dd><%= link_to @prompt.video.channel.handle, channel_path(@prompt.video.channel) %></dd>
+
+          <dt>Created</dt>
+          <dd><%= @prompt.created_at.strftime('%Y-%m-%d %H:%M') %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

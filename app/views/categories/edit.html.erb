@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@category.name}" %>
+<% content_for :breadcrumb, "Master Data / Categories / #{@category.name} / Edit" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit <%= @category.name %></h1>
+    <p class="page-subtitle">Update category name or description (up to <%= Category::MAX_DESCRIPTION_WORDS %> words).</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Category', category_path(@category), class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', category: @category %>

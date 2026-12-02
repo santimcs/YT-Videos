@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@channel.handle}" %>
+<% content_for :breadcrumb, "Master Data / Channels / #{@channel.handle} / Edit" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit <%= @channel.handle %></h1>
+    <p class="page-subtitle">Update personal research metadata or refresh YouTube channel fields.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Channel', channel_path(@channel), class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', channel: @channel %>

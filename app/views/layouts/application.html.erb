@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><%= content_for?(:title) ? "#{yield(:title)} · YT-Videos" : "YT-Videos · Channel Master" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag 'application', media: 'all' %>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <%= link_to root_path, class: 'brand-link' do %>
+            <span class="brand-mark" aria-hidden="true">▶</span>
+            <div>
+              <div class="brand-name">YT-Videos</div>
+              <div class="brand-tagline">Research &amp; Library</div>
+            </div>
+          <% end %>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+          <div class="nav-section-label">Master Data</div>
+          <%= link_to channels_path, class: nav_item_class(controller_name == 'channels') do %>
+            <span class="nav-dot nav-dot-live"></span>
+            <span>Channels</span>
+            <span class="nav-count"><%= Channel.count %></span>
+          <% end %>
+          <%= link_to categories_path, class: nav_item_class(controller_name == 'categories') do %>
+            <span class="nav-dot nav-dot-live"></span>
+            <span>Categories</span>
+            <span class="nav-count"><%= Category.count %></span>
+          <% end %>
+
+          <div class="nav-section-label">Library</div>
+          <%= link_to videos_path, class: nav_item_class(controller_name == 'videos') do %>
+            <span class="nav-dot nav-dot-live"></span>
+            <span>Videos</span>
+            <span class="nav-count"><%= Video.count %></span>
+          <% end %>
+          <%= link_to prompts_path, class: nav_item_class(controller_name == 'prompts') do %>
+            <span class="nav-dot nav-dot-live"></span>
+            <span>Prompts</span>
+            <span class="nav-count"><%= Prompt.count %></span>
+          <% end %>
+        </nav>
+
+        <div class="sidebar-footer">
+          <% if Youtube::ChannelFetcher.configured? %>
+            <div class="api-pill api-pill-ok">
+              <span class="api-indicator"></span>
+              <span>YouTube API v3 Ready</span>
+            </div>
+          <% else %>
+            <div class="api-pill api-pill-warn">
+              <span class="api-indicator"></span>
+              <span>Manual Mode (No API Key)</span>
+            </div>
+          <% end %>
+          <div class="sidebar-meta">Rails <%= Rails.version %> · SQLite</div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="topbar-breadcrumb"><%= content_for?(:breadcrumb) ? yield(:breadcrumb) : 'Channel Master' %></div>
+          </div>
+          <div class="topbar-actions">
+            <% case controller_name %>
+            <% when 'categories' %>
+              <%= link_to '+ Add Category', new_category_path, class: 'btn btn-primary btn-sm' %>
+            <% when 'videos' %>
+              <%= link_to '+ Add Video', new_video_path, class: 'btn btn-primary btn-sm' %>
+            <% when 'prompts' %>
+              <%= link_to '+ Add Prompt', new_prompt_path, class: 'btn btn-primary btn-sm' %>
+            <% else %>
+              <%= link_to '+ Add Channel', new_channel_path, class: 'btn btn-primary btn-sm' %>
+            <% end %>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <% if flash[:notice].present? %>
+            <div class="flash flash-notice" role="status"><%= flash[:notice] %></div>
+          <% end %>
+          <% if flash[:alert].present? %>
+            <div class="flash flash-alert" role="alert"><%= flash[:alert] %></div>
+          <% end %>
+
+          <%= yield %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

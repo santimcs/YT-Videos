@@ -1,0 +1,186 @@
+<div class="card">
+  <div class="card-body">
+    <div class="lookup-panel">
+      <h3 class="lookup-title">YouTube Data API v3 Lookup</h3>
+      <p class="lookup-desc">
+        <% if Youtube::ChannelFetcher.configured? %>
+          Enter a handle (like <code>@Simpletivity</code>), YouTube URL, or <code>UC...</code> channel ID and click <strong>Fetch from YouTube</strong> to populate snippet &amp; stats before saving.
+        <% else %>
+          <code>YOUTUBE_DEVELOPER_KEY</code> is not configured in <code>.env</code> yet. You can still add and edit channels manually below.
+        <% end %>
+      </p>
+      <div class="lookup-row">
+        <input type="text"
+               id="yt-lookup-input"
+               class="input"
+               value="<%= channel.handle.presence || channel.youtube_channel_id %>"
+               placeholder="@Simpletivity or https://www.youtube.com/@Simpletivity">
+        <button type="button"
+                id="yt-lookup-btn"
+                class="btn btn-secondary"
+                <%= 'disabled' unless Youtube::ChannelFetcher.configured? %>>
+          Fetch from YouTube
+        </button>
+      </div>
+      <div id="yt-lookup-status" class="lookup-status" aria-live="polite"></div>
+    </div>
+
+    <%= form_with model: channel, local: true do |f| %>
+      <% if channel.errors.any? %>
+        <div class="form-errors">
+          <h4><%= pluralize(channel.errors.count, 'error') %> prevented this channel from being saved:</h4>
+          <ul>
+            <% channel.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <%= f.label :handle, 'YouTube Handle *', class: 'form-label' %>
+          <%= f.text_field :handle, class: 'input', placeholder: '@Simpletivity', required: true %>
+          <span class="form-hint">Auto-normalized with leading <code>@</code>. You can also paste a channel URL.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :name, 'Channel Name *', class: 'form-label' %>
+          <%= f.text_field :name, class: 'input', placeholder: 'Leave blank to auto-fill from YouTube on create' %>
+          <span class="form-hint">Required unless auto-fetched from YouTube on create.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :url, 'Channel URL', class: 'form-label' %>
+          <%= f.url_field :url, class: 'input', placeholder: 'https://www.youtube.com/@Simpletivity' %>
+          <span class="form-hint">Auto-built from handle if left blank.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :youtube_channel_id, 'YouTube Channel ID', class: 'form-label' %>
+          <%= f.text_field :youtube_channel_id, class: 'input mono', placeholder: 'UCAp3b6zIvS8ct4yci-GwxIg' %>
+          <span class="form-hint">Populated automatically by YouTube Data API v3.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :status, 'Status', class: 'form-label' %>
+          <%= f.select :status, Channel::STATUSES.map { |s| [s.capitalize, s] }, {}, class: 'select' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :priority, 'Priority', class: 'form-label' %>
+          <%= f.select :priority, Channel::PRIORITIES.map { |p| [p.capitalize, p] }, {}, class: 'select' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :subscriber_count, 'Subscribers', class: 'form-label' %>
+          <%= f.number_field :subscriber_count, class: 'input', min: 0, step: 1, placeholder: '412000' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :video_count, 'Videos', class: 'form-label' %>
+          <%= f.number_field :video_count, class: 'input', min: 0, step: 1, placeholder: '778' %>
+        </div>
+
+        <div class="form-field form-field-full">
+          <%= f.label :description, 'Channel Description', class: 'form-label' %>
+          <%= f.text_area :description, class: 'textarea', rows: 4, placeholder: 'Channel overview (synced from YouTube snippet)...' %>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <div>
+          <% if channel.new_record? %>
+            <label class="checkbox-label">
+              <%= hidden_field_tag :auto_fetch, '0' %>
+              <%= check_box_tag :auto_fetch, '1', Youtube::ChannelFetcher.configured? %>
+              <span>Auto-fetch blank YouTube fields on Create</span>
+            </label>
+          <% end %>
+        </div>
+        <div class="page-actions">
+          <%= link_to 'Cancel', channel.persisted? ? channel_path(channel) : channels_path, class: 'btn' %>
+          <%= f.submit channel.persisted? ? 'Save Changes' : 'Create Channel', class: 'btn btn-primary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var btn = document.getElementById('yt-lookup-btn');
+    var input = document.getElementById('yt-lookup-input');
+    var statusEl = document.getElementById('yt-lookup-status');
+    var handleField = document.getElementById('channel_handle');
+    if (!btn || !input) return;
+
+    function setStatus(message, ok) {
+      statusEl.textContent = message;
+      statusEl.className = 'lookup-status ' + (ok === true ? 'lookup-status-ok' : (ok === false ? 'lookup-status-err' : ''));
+    }
+
+    function setValue(id, value) {
+      var el = document.getElementById(id);
+      if (el && value !== null && value !== undefined && value !== '') {
+        el.value = value;
+      }
+    }
+
+    btn.addEventListener('click', function() {
+      var identifier = (input.value || (handleField ? handleField.value : '') || '').trim();
+      if (!identifier) {
+        setStatus('Please enter a handle (e.g. @Simpletivity), URL, or channel ID first.', false);
+        return;
+      }
+
+      var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+      var csrfToken = tokenMeta ? tokenMeta.getAttribute('content') : '';
+
+      btn.disabled = true;
+      setStatus('Fetching channel details from YouTube Data API v3...', null);
+
+      fetch('<%= lookup_channels_path %>', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'X-CSRF-Token': csrfToken
+        },
+        body: JSON.stringify({ identifier: identifier })
+      })
+      .then(function(response) {
+        return response.json().then(function(payload) {
+          return { ok: response.ok, payload: payload };
+        });
+      })
+      .then(function(res) {
+        if (!res.ok || !res.payload.ok) {
+          setStatus((res.payload && res.payload.error) || 'YouTube lookup failed.', false);
+          return;
+        }
+
+        var data = res.payload.data || {};
+        if (handleField && handleField.value.trim().toLowerCase() !== (data.handle || '').toLowerCase()) {
+          setValue('channel_handle', data.handle);
+        } else if (handleField && !handleField.value.trim()) {
+          setValue('channel_handle', data.handle);
+        }
+        setValue('channel_name', data.name);
+        setValue('channel_url', data.url);
+        setValue('channel_youtube_channel_id', data.youtube_channel_id);
+        setValue('channel_subscriber_count', data.subscriber_count);
+        setValue('channel_video_count', data.video_count);
+        setValue('channel_description', data.description);
+
+        setStatus('Loaded ' + (data.name || data.handle) + ' (' + (data.subscriber_count || 0).toLocaleString() + ' subscribers, ' + (data.video_count || 0).toLocaleString() + ' videos). Review and click Create/Save.', true);
+      })
+      .catch(function(err) {
+        setStatus('Request failed: ' + err.message, false);
+      })
+      .finally(function() {
+        btn.disabled = false;
+      });
+    });
+  })();
+</script>

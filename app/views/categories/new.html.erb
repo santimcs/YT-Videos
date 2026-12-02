@@ -1,0 +1,14 @@
+<% content_for :title, 'Add Category' %>
+<% content_for :breadcrumb, 'Master Data / Categories / New' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Add Category</h1>
+    <p class="page-subtitle">Create a new category with a concise description (up to <%= Category::MAX_DESCRIPTION_WORDS %> words).</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Categories', categories_path, class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', category: @category %>

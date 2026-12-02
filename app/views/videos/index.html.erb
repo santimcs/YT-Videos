@@ -1,0 +1,182 @@
+<% content_for :title, 'Videos Library' %>
+<% content_for :breadcrumb, 'Library / Videos' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Videos Library</h1>
+    <p class="page-subtitle">Track YouTube videos by channel and category, sync live stats, and catalog text &amp; image prompts.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '+ Add Video', new_video_path, class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="Video summary">
+  <div class="stat-card">
+    <div class="stat-label">Tracked Videos</div>
+    <div class="stat-value"><%= format_count(@stats[:total]) %></div>
+    <div class="stat-hint"><%= @stats[:completed] %> completed</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Prompts</div>
+    <div class="stat-value"><%= format_count(@stats[:prompts_total]) %></div>
+    <div class="stat-hint">Across all tracked videos</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Text Prompts</div>
+    <div class="stat-value"><%= format_count(@stats[:text_prompts]) %></div>
+    <div class="stat-hint">Type: text</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Image Outputs</div>
+    <div class="stat-value"><%= format_count(@stats[:image_prompts]) %></div>
+    <div class="stat-hint">Type: image</div>
+  </div>
+</section>
+
+<%= form_with url: videos_path, method: :get, local: true, html: { class: 'filter-bar' } do %>
+  <div class="filter-group filter-group-grow">
+    <label class="filter-label" for="q">Search</label>
+    <%= text_field_tag :q, @q, id: 'q', class: 'input', placeholder: 'Search title, video ID, or description...' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="channel_id">Channel</label>
+    <%= select_tag :channel_id,
+        options_for_select([['All Channels', '']] + @channels.map { |c| ["#{c.handle} · #{c.name}", c.id] }, @channel_filter),
+        id: 'channel_id',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="category_id">Category</label>
+    <%= select_tag :category_id,
+        options_for_select([['All Categories', '']] + @categories.map { |c| [c.name, c.id] }, @category_filter),
+        id: 'category_id',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="watch_status">Status</label>
+    <%= select_tag :watch_status,
+        options_for_select([['All Statuses', ''], ['To Watch', 'to_watch'], ['Watching', 'watching'], ['Completed', 'completed']], @watch_status_filter),
+        id: 'watch_status',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="sort">Sort By</label>
+    <%= select_tag :sort,
+        options_for_select(
+          [
+            ['Published (Newest)', 'published'],
+            ['Views (High → Low)', 'views'],
+            ['Likes (High → Low)', 'likes'],
+            ['Title (A → Z)', 'title'],
+            ['Recently Updated', 'recent']
+          ],
+          @sort
+        ),
+        id: 'sort',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <button type="submit" class="btn btn-secondary">Apply</button>
+  </div>
+
+  <% if @q.present? || @channel_filter.present? || @category_filter.present? || @watch_status_filter.present? || @sort != 'published' %>
+    <div class="filter-group">
+      <%= link_to 'Reset', videos_path, class: 'btn btn-ghost' %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="card">
+  <% if @videos.any? %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Video</th>
+            <th>Channel</th>
+            <th>Category</th>
+            <th>Duration</th>
+            <th>Views</th>
+            <th>Prompts</th>
+            <th>Status</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @videos.each do |video| %>
+            <tr>
+              <td>
+                <div class="video-cell-wrap">
+                  <% if video.thumbnail_url.present? %>
+                    <%= link_to video_path(video) do %>
+                      <img src="<%= video.thumbnail_url %>" alt="" class="video-thumb-sm">
+                    <% end %>
+                  <% end %>
+                  <div>
+                    <div class="channel-cell-name">
+                      <%= link_to video.title, video_path(video) %>
+                    </div>
+                    <div class="channel-cell-handle">
+                      <%= link_to video.youtube_video_id, video.url, target: '_blank', rel: 'noopener noreferrer', class: 'mono' %>
+                      <% if video.published_at.present? %>
+                        · <%= video.published_at.strftime('%Y-%m-%d') %>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <%= link_to video.channel.handle, channel_path(video.channel) %>
+              </td>
+              <td>
+                <% if video.category.present? %>
+                  <%= link_to video.category.name, category_path(video.category), class: 'badge badge-category' %>
+                <% else %>
+                  <span class="metric-sub">—</span>
+                <% end %>
+              </td>
+              <td><span class="mono"><%= video.formatted_duration %></span></td>
+              <td>
+                <div class="metric-num" title="<%= format_count(video.view_count) %>"><%= format_compact_count(video.view_count) %></div>
+              </td>
+              <td>
+                <% text_cnt = video.prompts.count(&:text?) %>
+                <% img_cnt = video.prompts.count(&:image?) %>
+                <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                  <span class="badge badge-prompt-text"><%= text_cnt %> text</span>
+                  <span class="badge badge-prompt-image"><%= img_cnt %> img</span>
+                </div>
+              </td>
+              <td><%= watch_status_badge(video.watch_status) %></td>
+              <td>
+                <div class="row-actions">
+                  <%= link_to 'View', video_path(video), class: 'btn btn-xs' %>
+                  <%= link_to 'Edit', edit_video_path(video), class: 'btn btn-xs' %>
+                  <%= button_to 'Sync', sync_video_path(video), method: :post, form_class: 'inline-form', class: 'btn btn-xs' %>
+                  <%= button_to 'Delete',
+                                video_path(video),
+                                method: :delete,
+                                form_class: 'inline-form',
+                                class: 'btn btn-xs btn-danger',
+                                onclick: "return confirm('Permanently delete video #{j(video.title)} and its prompts?');" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>No videos found</h3>
+      <p>Paste a YouTube video URL to fetch metadata automatically and start capturing its text &amp; image prompts.</p>
+      <%= link_to '+ Add Video', new_video_path, class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+</div>

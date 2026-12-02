@@ -1,0 +1,14 @@
+<% content_for :title, 'Add Prompt / Image' %>
+<% content_for :breadcrumb, 'Library / Prompts / New' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Add Prompt or Image</h1>
+    <p class="page-subtitle">Record a text prompt or an image output/reference linked to a tracked YouTube video.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Prompts', prompts_path, class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', prompt: @prompt %>

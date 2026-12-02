@@ -1,0 +1,128 @@
+<% content_for :title, "#{@channel.name} (#{@channel.handle})" %>
+<% content_for :breadcrumb, "Master Data / Channels / #{@channel.handle}" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= @channel.name %></h1>
+    <p class="page-subtitle">
+      <%= link_to @channel.handle, @channel.url, target: '_blank', rel: 'noopener noreferrer' %>
+      &nbsp;·&nbsp;
+      <%= status_badge(@channel.status) %>
+      <%= priority_badge(@channel.priority) %>
+    </p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Channels', channels_path, class: 'btn' %>
+    <%= button_to 'Sync from YouTube', sync_channel_path(@channel), method: :post, form_class: 'inline-form', class: 'btn btn-secondary' %>
+    <%= link_to 'Edit', edit_channel_path(@channel), class: 'btn' %>
+    <%= button_to(@channel.archived? ? 'Restore' : 'Archive',
+                  toggle_archive_channel_path(@channel),
+                  method: :patch,
+                  form_class: 'inline-form',
+                  class: 'btn') %>
+    <%= button_to 'Delete',
+                  channel_path(@channel),
+                  method: :delete,
+                  form_class: 'inline-form',
+                  class: 'btn btn-danger',
+                  onclick: "return confirm('Permanently delete #{j(@channel.handle)} (#{j(@channel.name)})?');" %>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="Channel metrics">
+  <div class="stat-card">
+    <div class="stat-label">Subscribers</div>
+    <div class="stat-value" title="<%= format_count(@channel.subscriber_count) %>"><%= format_compact_count(@channel.subscriber_count) %></div>
+    <div class="stat-hint"><%= format_count(@channel.subscriber_count) %> exact</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Videos</div>
+    <div class="stat-value"><%= format_count(@channel.video_count) %></div>
+    <div class="stat-hint">Reported by YouTube API v3</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Priority</div>
+    <div class="stat-value"><%= @channel.priority.capitalize %></div>
+    <div class="stat-hint">Status: <%= @channel.status.capitalize %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Last Synced</div>
+    <div class="stat-value" style="font-size: 18px;">
+      <%= @channel.last_synced_at.present? ? "#{time_ago_in_words(@channel.last_synced_at)} ago" : 'Never' %>
+    </div>
+    <div class="stat-hint">
+      <%= @channel.last_synced_at.present? ? @channel.last_synced_at.strftime('%Y-%m-%d %H:%M %Z') : 'Click Sync from YouTube' %>
+    </div>
+  </div>
+</section>
+
+<div class="detail-grid">
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Channel Description</h2>
+        <span class="metric-sub">Synced from YouTube</span>
+      </div>
+      <div class="card-body">
+        <% if @channel.description.present? %>
+          <div class="prose-block"><%= @channel.description %></div>
+        <% else %>
+          <p class="metric-sub">No description recorded yet. Click <strong>Sync from YouTube</strong> or <strong>Edit</strong> to add one.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Channel Record Details</h2>
+      </div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>Handle</dt>
+          <dd><strong><%= @channel.handle %></strong></dd>
+
+          <dt>YouTube URL</dt>
+          <dd><%= link_to @channel.url, @channel.url, target: '_blank', rel: 'noopener noreferrer' %></dd>
+
+          <dt>Channel ID</dt>
+          <dd><span class="mono"><%= @channel.youtube_channel_id.presence || '—' %></span></dd>
+
+          <dt>Created</dt>
+          <dd><%= @channel.created_at.strftime('%Y-%m-%d %H:%M') %></dd>
+
+          <dt>Updated</dt>
+          <dd><%= @channel.updated_at.strftime('%Y-%m-%d %H:%M') %></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Tracked Videos (<%= @channel.videos.count %>)</h2>
+        <%= link_to '+ Add Video', new_video_path(channel_id: @channel.id), class: 'btn btn-xs btn-primary' %>
+      </div>
+      <div class="card-body">
+        <% if @channel.videos.any? %>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <% @channel.videos.sorted_by('published').each do |video| %>
+              <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-color);">
+                <div style="font-weight: 600;">
+                  <%= link_to video.title, video_path(video) %>
+                </div>
+                <div class="metric-sub">
+                  <%= video.formatted_duration %> · <%= format_compact_count(video.view_count) %> views · <%= pluralize(video.prompts.count, 'prompt') %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="metric-sub" style="margin-top: 0;">
+            No videos tracked for <strong><%= @channel.handle %></strong> yet.
+          </p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@prompt.title}" %>
+<% content_for :breadcrumb, "Library / Prompts / ##{@prompt.position} / Edit" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit <%= @prompt.title %></h1>
+    <p class="page-subtitle">Update prompt type, verbatim text, timestamp, or attach/replace an image.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Prompt', prompt_path(@prompt), class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', prompt: @prompt %>

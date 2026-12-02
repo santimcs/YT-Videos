@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@video.title}" %>
+<% content_for :breadcrumb, "Library / Videos / #{@video.youtube_video_id} / Edit" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit Video</h1>
+    <p class="page-subtitle">Update category assignment, watch status, or synced YouTube metadata.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Video', video_path(@video), class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', video: @video %>

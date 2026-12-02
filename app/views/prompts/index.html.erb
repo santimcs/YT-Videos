@@ -1,0 +1,135 @@
+<% content_for :title, 'Prompts & Images' %>
+<% content_for :breadcrumb, 'Library / Prompts' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Prompts &amp; Images</h1>
+    <p class="page-subtitle">Unified prompt library storing both <strong>text</strong> prompts and <strong>image</strong> prompts/outputs linked to YouTube videos.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '+ Add Text Prompt', new_prompt_path(prompt_type: 'text'), class: 'btn btn-secondary' %>
+    <%= link_to '+ Add Image', new_prompt_path(prompt_type: 'image'), class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="Prompt summary">
+  <div class="stat-card">
+    <div class="stat-label">Total Entries</div>
+    <div class="stat-value"><%= format_count(@stats[:total]) %></div>
+    <div class="stat-hint">Unified prompts table</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Text Prompts</div>
+    <div class="stat-value"><%= format_count(@stats[:text]) %></div>
+    <div class="stat-hint">prompt_type = text</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Images</div>
+    <div class="stat-value"><%= format_count(@stats[:image]) %></div>
+    <div class="stat-hint">prompt_type = image</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Videos Covered</div>
+    <div class="stat-value"><%= format_count(Prompt.select(:video_id).distinct.count) %></div>
+    <div class="stat-hint">Linked to Videos library</div>
+  </div>
+</section>
+
+<%= form_with url: prompts_path, method: :get, local: true, html: { class: 'filter-bar' } do %>
+  <div class="filter-group filter-group-grow">
+    <label class="filter-label" for="q">Search</label>
+    <%= text_field_tag :q, @q, id: 'q', class: 'input', placeholder: 'Search prompt title, text, or notes...' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="prompt_type">Type</label>
+    <%= select_tag :prompt_type,
+        options_for_select([['All Types', ''], ['Text', 'text'], ['Image', 'image']], @type_filter),
+        id: 'prompt_type',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="video_id">Video</label>
+    <%= select_tag :video_id,
+        options_for_select([['All Videos', '']] + @videos.map { |v| ["#{v.title.truncate(48)} (#{v.channel.handle})", v.id] }, @video_filter),
+        id: 'video_id',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <button type="submit" class="btn btn-secondary">Apply</button>
+  </div>
+
+  <% if @q.present? || @type_filter.present? || @video_filter.present? %>
+    <div class="filter-group">
+      <%= link_to 'Reset', prompts_path, class: 'btn btn-ghost' %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="card">
+  <% if @prompts.any? %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 60px;">#</th>
+            <th style="width: 90px;">Type</th>
+            <th>Title &amp; Preview</th>
+            <th>Video</th>
+            <th style="width: 100px;">Timestamp</th>
+            <th style="width: 200px; text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @prompts.each do |prompt| %>
+            <tr>
+              <td><span class="mono">#<%= prompt.position %></span></td>
+              <td><%= prompt_type_badge(prompt.prompt_type) %></td>
+              <td>
+                <div class="channel-cell-name">
+                  <%= link_to prompt.title, prompt_path(prompt) %>
+                </div>
+                <% if prompt.content.present? %>
+                  <div class="channel-cell-handle" style="max-width: 520px;">
+                    <%= prompt.content.truncate(140) %>
+                  </div>
+                <% end %>
+              </td>
+              <td>
+                <div><%= link_to prompt.video.title.truncate(44), video_path(prompt.video) %></div>
+                <div class="metric-sub"><%= prompt.video.channel.handle %></div>
+              </td>
+              <td>
+                <% if prompt.formatted_timestamp.present? %>
+                  <%= link_to "▶ #{prompt.formatted_timestamp}", prompt.youtube_timestamp_url, target: '_blank', rel: 'noopener noreferrer', class: 'timestamp-chip' %>
+                <% else %>
+                  <span class="metric-sub">—</span>
+                <% end %>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <%= link_to 'View', prompt_path(prompt), class: 'btn btn-xs' %>
+                  <%= link_to 'Edit', edit_prompt_path(prompt), class: 'btn btn-xs' %>
+                  <%= button_to 'Delete',
+                                prompt_path(prompt),
+                                method: :delete,
+                                form_class: 'inline-form',
+                                class: 'btn btn-xs btn-danger',
+                                onclick: "return confirm('Permanently delete #{j(prompt.title)}?');" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>No prompts match your filters</h3>
+      <p>Capture text prompts and image results from your tracked YouTube videos.</p>
+      <%= link_to '+ Add Prompt', new_prompt_path, class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+</div>

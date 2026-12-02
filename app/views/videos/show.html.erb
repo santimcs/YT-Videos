@@ -1,0 +1,170 @@
+<% content_for :title, @video.title %>
+<% content_for :breadcrumb, "Library / Videos / #{@video.youtube_video_id}" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= @video.title %></h1>
+    <p class="page-subtitle">
+      <%= link_to @video.channel.handle, channel_path(@video.channel) %>
+      &nbsp;·&nbsp;
+      <%= link_to 'Watch on YouTube ↗', @video.url, target: '_blank', rel: 'noopener noreferrer' %>
+      &nbsp;·&nbsp;
+      <%= watch_status_badge(@video.watch_status) %>
+      <% if @video.category.present? %>
+        <%= link_to @video.category.name, category_path(@video.category), class: 'badge badge-category' %>
+      <% end %>
+    </p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Videos', videos_path, class: 'btn' %>
+    <%= link_to '+ Add Prompt / Image', new_prompt_path(video_id: @video.id), class: 'btn btn-primary' %>
+    <%= button_to 'Sync from YouTube', sync_video_path(@video), method: :post, form_class: 'inline-form', class: 'btn btn-secondary' %>
+    <%= link_to 'Edit', edit_video_path(@video), class: 'btn' %>
+    <%= button_to 'Delete',
+                  video_path(@video),
+                  method: :delete,
+                  form_class: 'inline-form',
+                  class: 'btn btn-danger',
+                  onclick: "return confirm('Permanently delete video #{j(@video.title)} and all its prompts?');" %>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="Video metrics">
+  <div class="stat-card">
+    <div class="stat-label">Views</div>
+    <div class="stat-value" title="<%= format_count(@video.view_count) %>"><%= format_compact_count(@video.view_count) %></div>
+    <div class="stat-hint"><%= format_count(@video.view_count) %> exact</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Likes</div>
+    <div class="stat-value"><%= format_count(@video.like_count) %></div>
+    <div class="stat-hint"><%= format_count(@video.comment_count) %> comments</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Duration</div>
+    <div class="stat-value"><%= @video.formatted_duration %></div>
+    <div class="stat-hint">Published <%= @video.published_at.present? ? @video.published_at.strftime('%Y-%m-%d') : '—' %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Prompts &amp; Images</div>
+    <div class="stat-value"><%= @prompts.size %></div>
+    <div class="stat-hint"><%= @prompts.count(&:text?) %> text · <%= @prompts.count(&:image?) %> image</div>
+  </div>
+</section>
+
+<div class="detail-grid">
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Prompts &amp; Images (<%= @prompts.size %>)</h2>
+        <div class="page-actions">
+          <%= link_to '+ Add Text Prompt', new_prompt_path(video_id: @video.id, prompt_type: 'text'), class: 'btn btn-xs' %>
+          <%= link_to '+ Add Image', new_prompt_path(video_id: @video.id, prompt_type: 'image'), class: 'btn btn-xs' %>
+        </div>
+      </div>
+      <div class="card-body">
+        <% if @prompts.any? %>
+          <div class="prompt-stack">
+            <% @prompts.each do |prompt| %>
+              <article class="prompt-card prompt-card-<%= prompt.prompt_type %>">
+                <div class="prompt-card-header">
+                  <div class="prompt-card-title">
+                    <span class="mono">#<%= prompt.position %></span>
+                    <%= prompt_type_badge(prompt.prompt_type) %>
+                    <%= link_to prompt.title, prompt_path(prompt), style: 'color: var(--text-primary);' %>
+                    <% if prompt.formatted_timestamp.present? %>
+                      <%= link_to "▶ #{prompt.formatted_timestamp}", prompt.youtube_timestamp_url, target: '_blank', rel: 'noopener noreferrer', class: 'timestamp-chip' %>
+                    <% end %>
+                  </div>
+                  <div class="row-actions">
+                    <%= link_to 'Edit', edit_prompt_path(prompt), class: 'btn btn-xs' %>
+                    <%= button_to 'Delete',
+                                  prompt_path(prompt),
+                                  method: :delete,
+                                  form_class: 'inline-form',
+                                  class: 'btn btn-xs btn-danger',
+                                  onclick: "return confirm('Delete #{j(prompt.title)}?');" %>
+                  </div>
+                </div>
+
+                <% if prompt.content.present? %>
+                  <% if prompt.text? %>
+                    <pre class="prompt-code-block"><%= prompt.content %></pre>
+                  <% else %>
+                    <div class="prose-block"><%= prompt.content %></div>
+                  <% end %>
+                <% end %>
+
+                <% if prompt.image_url.present? %>
+                  <a href="<%= prompt.image_url %>" target="_blank" rel="noopener noreferrer">
+                    <img src="<%= prompt.image_url %>" alt="<%= prompt.title %>" class="prompt-image-preview">
+                  </a>
+                <% elsif prompt.image? %>
+                  <div class="prompt-notes">
+                    No image file attached yet — <%= link_to 'upload screenshot or add image URL', edit_prompt_path(prompt) %>.
+                  </div>
+                <% end %>
+
+                <% if prompt.notes.present? %>
+                  <div class="prompt-notes"><strong>Note:</strong> <%= prompt.notes %></div>
+                <% end %>
+              </article>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="metric-sub">No prompts recorded for this video yet. <%= link_to 'Add the first prompt or image', new_prompt_path(video_id: @video.id) %>.</p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Video Description</h2>
+        <span class="metric-sub">Synced from YouTube</span>
+      </div>
+      <div class="card-body">
+        <% if @video.description.present? %>
+          <div class="prose-block"><%= @video.description %></div>
+        <% else %>
+          <p class="metric-sub">No description synced yet.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <% if @video.thumbnail_url.present? %>
+      <div class="card">
+        <div class="card-body">
+          <%= link_to @video.url, target: '_blank', rel: 'noopener noreferrer' do %>
+            <img src="<%= @video.thumbnail_url %>" alt="<%= @video.title %>" class="video-hero-thumb">
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Video Details</h2>
+      </div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>Video ID</dt>
+          <dd><span class="mono"><%= @video.youtube_video_id %></span></dd>
+
+          <dt>Channel</dt>
+          <dd><%= link_to "#{@video.channel.name} (#{@video.channel.handle})", channel_path(@video.channel) %></dd>
+
+          <dt>Category</dt>
+          <dd><%= @video.category.present? ? link_to(@video.category.name, category_path(@video.category)) : 'Unassigned' %></dd>
+
+          <dt>URL</dt>
+          <dd><%= link_to @video.url, @video.url, target: '_blank', rel: 'noopener noreferrer' %></dd>
+
+          <dt>Last Synced</dt>
+          <dd><%= @video.last_synced_at.present? ? "#{time_ago_in_words(@video.last_synced_at)} ago" : 'Never' %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<% content_for :title, 'Add Channel' %>
+<% content_for :breadcrumb, 'Master Data / Channels / New' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Add Channel</h1>
+    <p class="page-subtitle">Enter a YouTube handle (e.g. <strong>@Simpletivity</strong>), channel URL, or channel ID to fetch metadata automatically or enter details manually.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Channels', channels_path, class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', channel: @channel %>

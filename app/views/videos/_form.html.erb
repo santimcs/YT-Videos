@@ -1,0 +1,203 @@
+<div class="card">
+  <div class="card-body">
+    <div class="lookup-panel">
+      <h3 class="lookup-title">YouTube Data API v3 Video Lookup</h3>
+      <p class="lookup-desc">
+        <% if Youtube::ChannelFetcher.configured? %>
+          Paste a YouTube watch URL, <code>youtu.be</code> link, or 11-character video ID and click <strong>Fetch from YouTube</strong> to populate title, duration, stats, thumbnail, and matching channel.
+        <% else %>
+          <code>YOUTUBE_DEVELOPER_KEY</code> is not configured in <code>.env</code>. You can still enter video details manually below.
+        <% end %>
+      </p>
+      <div class="lookup-row">
+        <input type="text"
+               id="yt-video-lookup-input"
+               class="input"
+               value="<%= video.url.presence || video.youtube_video_id %>"
+               placeholder="https://www.youtube.com/watch?v=tk4Ljz9p-UI">
+        <button type="button"
+                id="yt-video-lookup-btn"
+                class="btn btn-secondary"
+                <%= 'disabled' unless Youtube::ChannelFetcher.configured? %>>
+          Fetch from YouTube
+        </button>
+      </div>
+      <div id="yt-video-lookup-status" class="lookup-status" aria-live="polite"></div>
+    </div>
+
+    <%= form_with model: video, local: true do |f| %>
+      <% if video.errors.any? %>
+        <div class="form-errors">
+          <h4><%= pluralize(video.errors.count, 'error') %> prevented this video from being saved:</h4>
+          <ul>
+            <% video.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <%= f.label :youtube_video_id, 'YouTube Video ID or URL *', class: 'form-label' %>
+          <%= f.text_field :youtube_video_id, class: 'input mono', placeholder: 'tk4Ljz9p-UI or full YouTube URL', required: true %>
+          <span class="form-hint">11-character ID auto-extracted if you paste a full URL.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :channel_id, 'Channel *', class: 'form-label' %>
+          <%= f.collection_select :channel_id, @channels, :id, ->(c) { "#{c.handle} · #{c.name}" }, { prompt: 'Select a channel...' }, { class: 'select', required: true } %>
+        </div>
+
+        <div class="form-field form-field-full">
+          <%= f.label :title, 'Video Title *', class: 'form-label' %>
+          <%= f.text_field :title, class: 'input', placeholder: 'Leave blank to auto-fill from YouTube on create' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :category_id, 'Category', class: 'form-label' %>
+          <%= f.collection_select :category_id, @categories, :id, :name, { include_blank: 'None / Unassigned' }, { class: 'select' } %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :watch_status, 'Watch Status', class: 'form-label' %>
+          <%= f.select :watch_status, Video::WATCH_STATUSES.map { |s| [s.tr('_', ' ').capitalize, s] }, {}, class: 'select' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :url, 'Watch URL', class: 'form-label' %>
+          <%= f.url_field :url, class: 'input', placeholder: 'https://www.youtube.com/watch?v=tk4Ljz9p-UI' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :thumbnail_url, 'Thumbnail URL', class: 'form-label' %>
+          <%= f.url_field :thumbnail_url, class: 'input', placeholder: 'https://i.ytimg.com/vi/.../maxresdefault.jpg' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :duration_seconds, 'Duration (seconds)', class: 'form-label' %>
+          <%= f.number_field :duration_seconds, class: 'input', min: 0, step: 1, placeholder: '376' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :view_count, 'Views', class: 'form-label' %>
+          <%= f.number_field :view_count, class: 'input', min: 0, step: 1 %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :like_count, 'Likes', class: 'form-label' %>
+          <%= f.number_field :like_count, class: 'input', min: 0, step: 1 %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :comment_count, 'Comments', class: 'form-label' %>
+          <%= f.number_field :comment_count, class: 'input', min: 0, step: 1 %>
+        </div>
+
+        <div class="form-field form-field-full">
+          <%= f.label :description, 'Video Description', class: 'form-label' %>
+          <%= f.text_area :description, class: 'textarea', rows: 4 %>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <div>
+          <% if video.new_record? %>
+            <label class="checkbox-label">
+              <%= hidden_field_tag :auto_fetch, '0' %>
+              <%= check_box_tag :auto_fetch, '1', Youtube::ChannelFetcher.configured? %>
+              <span>Auto-fetch blank YouTube fields on Create</span>
+            </label>
+          <% end %>
+        </div>
+        <div class="page-actions">
+          <%= link_to 'Cancel', video.persisted? ? video_path(video) : videos_path, class: 'btn' %>
+          <%= f.submit video.persisted? ? 'Save Changes' : 'Create Video', class: 'btn btn-primary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var btn = document.getElementById('yt-video-lookup-btn');
+    var input = document.getElementById('yt-video-lookup-input');
+    var statusEl = document.getElementById('yt-video-lookup-status');
+    var idField = document.getElementById('video_youtube_video_id');
+    if (!btn || !input) return;
+
+    function setStatus(message, ok) {
+      statusEl.textContent = message;
+      statusEl.className = 'lookup-status ' + (ok === true ? 'lookup-status-ok' : (ok === false ? 'lookup-status-err' : ''));
+    }
+
+    function setValue(id, value) {
+      var el = document.getElementById(id);
+      if (el && value !== null && value !== undefined && value !== '') {
+        el.value = value;
+      }
+    }
+
+    btn.addEventListener('click', function() {
+      var identifier = (input.value || (idField ? idField.value : '') || '').trim();
+      if (!identifier) {
+        setStatus('Please paste a YouTube video URL or 11-character ID first.', false);
+        return;
+      }
+
+      var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+      var csrfToken = tokenMeta ? tokenMeta.getAttribute('content') : '';
+
+      btn.disabled = true;
+      setStatus('Fetching video metadata from YouTube Data API v3...', null);
+
+      fetch('<%= lookup_videos_path %>', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'X-CSRF-Token': csrfToken
+        },
+        body: JSON.stringify({ identifier: identifier })
+      })
+      .then(function(response) {
+        return response.json().then(function(payload) {
+          return { ok: response.ok, payload: payload };
+        });
+      })
+      .then(function(res) {
+        if (!res.ok || !res.payload.ok) {
+          setStatus((res.payload && res.payload.error) || 'YouTube lookup failed.', false);
+          return;
+        }
+
+        var data = res.payload.data || {};
+        setValue('video_youtube_video_id', data.youtube_video_id);
+        setValue('video_title', data.title);
+        setValue('video_url', data.url);
+        setValue('video_thumbnail_url', data.thumbnail_url);
+        setValue('video_duration_seconds', data.duration_seconds);
+        setValue('video_view_count', data.view_count);
+        setValue('video_like_count', data.like_count);
+        setValue('video_comment_count', data.comment_count);
+        setValue('video_description', data.description);
+        if (data.matched_channel_id) {
+          setValue('video_channel_id', data.matched_channel_id);
+        }
+
+        var msg = 'Loaded "' + (data.title || data.youtube_video_id) + '" (' + (data.view_count || 0).toLocaleString() + ' views).';
+        if (!data.matched_channel_id && data.channel_title) {
+          msg += ' Channel "' + data.channel_title + '" is not in Channel Master yet—select a channel below.';
+        }
+        setStatus(msg, true);
+      })
+      .catch(function(err) {
+        setStatus('Request failed: ' + err.message, false);
+      })
+      .finally(function() {
+        btn.disabled = false;
+      });
+    });
+  })();
+</script>

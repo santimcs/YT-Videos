@@ -1,0 +1,84 @@
+<div class="card">
+  <div class="card-body">
+    <%= form_with model: prompt, local: true, html: { multipart: true } do |f| %>
+      <% if prompt.errors.any? %>
+        <div class="form-errors">
+          <h4><%= pluralize(prompt.errors.count, 'error') %> prevented this prompt from being saved:</h4>
+          <ul>
+            <% prompt.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-grid">
+        <div class="form-field form-field-full">
+          <%= f.label :video_id, 'Video *', class: 'form-label' %>
+          <%= f.collection_select :video_id, @videos, :id, ->(v) { "#{v.title} (#{v.channel.handle})" }, { prompt: 'Select a video...' }, { class: 'select', required: true } %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :prompt_type, 'Type *', class: 'form-label' %>
+          <%= f.select :prompt_type, [['Text Prompt', 'text'], ['Image (Output / Visual Prompt)', 'image']], {}, class: 'select' %>
+          <span class="form-hint">Identifies whether this entry is a text prompt or an image.</span>
+        </div>
+
+        <div class="form-field">
+          <div class="form-grid" style="gap: 12px;">
+            <div class="form-field">
+              <%= f.label :position, 'Order # *', class: 'form-label' %>
+              <%= f.number_field :position, class: 'input', min: 1, step: 1, required: true %>
+            </div>
+            <div class="form-field">
+              <%= f.label :timestamp_input, 'Timestamp (mm:ss)', class: 'form-label' %>
+              <%= f.text_field :timestamp_input, class: 'input mono', placeholder: 'e.g. 0:29 or 2:07' %>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field form-field-full">
+          <%= f.label :title, 'Title *', class: 'form-label' %>
+          <%= f.text_field :title, class: 'input', placeholder: 'e.g. Prompt 1: Basic Lawn Comparison or Image 1: Basic Output', required: true %>
+        </div>
+
+        <div class="form-field form-field-full">
+          <%= f.label :content, 'Prompt Text / Image Description', class: 'form-label' %>
+          <%= f.text_area :content, class: 'textarea', rows: 6, placeholder: 'Paste verbatim prompt text, follow-up answers, or describe the generated image...' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :image_url, 'Image URL (optional)', class: 'form-label' %>
+          <%= f.text_field :image_url, class: 'input', placeholder: 'https://... or /uploads/prompts/...' %>
+          <span class="form-hint">Paste an external image URL or leave blank if uploading a file.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :image_file, 'Or Upload Image File', class: 'form-label' %>
+          <%= f.file_field :image_file, accept: 'image/png,image/jpeg,image/gif,image/webp', class: 'input' %>
+          <span class="form-hint">PNG, JPG, GIF, or WebP (saved locally to <code>public/uploads/prompts/</code>).</span>
+        </div>
+
+        <% if prompt.image_url.present? %>
+          <div class="form-field form-field-full">
+            <span class="form-label">Current Image Preview</span>
+            <img src="<%= prompt.image_url %>" alt="<%= prompt.title %>" class="prompt-image-preview" style="max-width: 320px;">
+          </div>
+        <% end %>
+
+        <div class="form-field form-field-full">
+          <%= f.label :notes, 'Notes / Shortcuts / Takeaways', class: 'form-label' %>
+          <%= f.text_area :notes, class: 'textarea', rows: 3, placeholder: 'e.g. Text Blaze shortcut /a, what worked well, what to avoid...' %>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <div></div>
+        <div class="page-actions">
+          <%= link_to 'Cancel', prompt.persisted? ? prompt_path(prompt) : (prompt.video_id.present? ? video_path(prompt.video_id) : prompts_path), class: 'btn' %>
+          <%= f.submit prompt.persisted? ? 'Save Changes' : 'Create Prompt', class: 'btn btn-primary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

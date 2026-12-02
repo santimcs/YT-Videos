@@ -1,0 +1,88 @@
+<% content_for :title, 'Category Master' %>
+<% content_for :breadcrumb, 'Master Data / Categories' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Category Master</h1>
+    <p class="page-subtitle">Organize topics into clear, distinct groups (each with a concise description up to <%= Category::MAX_DESCRIPTION_WORDS %> words).</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '+ Add Category', new_category_path, class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<%= form_with url: categories_path, method: :get, local: true, html: { class: 'filter-bar' } do %>
+  <div class="filter-group filter-group-grow">
+    <label class="filter-label" for="q">Search</label>
+    <%= text_field_tag :q, @q, id: 'q', class: 'input', placeholder: 'Search category name or description...' %>
+  </div>
+
+  <div class="filter-group">
+    <button type="submit" class="btn btn-secondary">Apply</button>
+  </div>
+
+  <% if @q.present? %>
+    <div class="filter-group">
+      <%= link_to 'Reset', categories_path, class: 'btn btn-ghost' %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="card">
+  <% if @categories.any? %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 240px;">Name</th>
+            <th>Description</th>
+            <th style="width: 110px;">Words</th>
+            <th style="width: 210px; text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @categories.each do |category| %>
+            <tr>
+              <td>
+                <div class="channel-cell-name">
+                  <%= link_to category.name, category_path(category) %>
+                </div>
+              </td>
+              <td>
+                <% if category.description.present? %>
+                  <span style="color: var(--text-secondary);"><%= category.description %></span>
+                <% else %>
+                  <span class="metric-sub">—</span>
+                <% end %>
+              </td>
+              <td>
+                <span class="badge badge-category"><%= category.description_word_count %> / <%= Category::MAX_DESCRIPTION_WORDS %></span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <%= link_to 'View', category_path(category), class: 'btn btn-xs' %>
+                  <%= link_to 'Edit', edit_category_path(category), class: 'btn btn-xs' %>
+                  <%= button_to 'Delete',
+                                category_path(category),
+                                method: :delete,
+                                form_class: 'inline-form',
+                                class: 'btn btn-xs btn-danger',
+                                onclick: "return confirm('Permanently delete category #{j(category.name)}?');" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>No categories found</h3>
+      <p>Create categories like <strong>Google AI Studio</strong> and <strong>Antigravity</strong> to group your YouTube research cleanly.</p>
+      <%= link_to '+ Add Category', new_category_path, class: 'btn btn-primary' %>
+      <% if @q.present? %>
+        <%= link_to 'Clear Search', categories_path, class: 'btn' %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

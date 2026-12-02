@@ -1,0 +1,72 @@
+<% content_for :title, @category.name %>
+<% content_for :breadcrumb, "Master Data / Categories / #{@category.name}" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= @category.name %></h1>
+    <p class="page-subtitle">
+      <span class="badge badge-category"><%= @category.description_word_count %> / <%= Category::MAX_DESCRIPTION_WORDS %> words</span>
+    </p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Categories', categories_path, class: 'btn' %>
+    <%= link_to 'Edit', edit_category_path(@category), class: 'btn btn-secondary' %>
+    <%= button_to 'Delete',
+                  category_path(@category),
+                  method: :delete,
+                  form_class: 'inline-form',
+                  class: 'btn btn-danger',
+                  onclick: "return confirm('Permanently delete category #{j(@category.name)}?');" %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Category Details</h2>
+  </div>
+  <div class="card-body">
+    <dl class="meta-list">
+      <dt>Name</dt>
+      <dd><strong><%= @category.name %></strong></dd>
+
+      <dt>Description</dt>
+      <dd>
+        <% if @category.description.present? %>
+          <div class="prose-block"><%= @category.description %></div>
+        <% else %>
+          <span class="metric-sub">No description yet.</span>
+        <% end %>
+      </dd>
+
+      <dt>Word Count</dt>
+      <dd><%= @category.description_word_count %> of <%= Category::MAX_DESCRIPTION_WORDS %> max words</dd>
+
+      <dt>Created</dt>
+      <dd><%= @category.created_at.strftime('%Y-%m-%d %H:%M') %></dd>
+
+      <dt>Updated</dt>
+      <dd><%= @category.updated_at.strftime('%Y-%m-%d %H:%M') %></dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Videos in this Category (<%= @category.videos.count %>)</h2>
+    <%= link_to '+ Add Video', new_video_path(category_id: @category.id), class: 'btn btn-xs btn-primary' %>
+  </div>
+  <div class="card-body">
+    <% if @category.videos.any? %>
+      <ul style="margin: 0; padding-left: 18px;">
+        <% @category.videos.includes(:channel).each do |video| %>
+          <li style="margin-bottom: 6px;">
+            <%= link_to video.title, video_path(video) %>
+            <span class="metric-sub">· <%= video.channel.handle %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="metric-sub" style="margin: 0;">No videos assigned to <strong><%= @category.name %></strong> yet.</p>
+    <% end %>
+  </div>
+</div>
