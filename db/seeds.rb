@@ -302,3 +302,135 @@ end
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+puts 'Seeding YT-Videos Video & Prompts for l2LzqRTeGc0...'
+
+paper_video = Video.find_or_initialize_by(youtube_video_id: 'l2LzqRTeGc0')
+paper_video.channel ||= lizaai_channel
+paper_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  paper_result = Youtube::VideoFetcher.call('l2LzqRTeGc0')
+  if paper_result.success?
+    paper_video.apply_youtube_data(paper_result.data, overwrite: true)
+    paper_video.channel ||= lizaai_channel
+    paper_video.save!
+    puts "Synced Video live from YouTube: #{paper_video.title} (#{paper_video.formatted_duration}, #{paper_video.view_count} views)"
+  else
+    paper_video.title = paper_video.title.presence || 'I Made VIRAL Paper Animation Videos Using Gemini 4 Neon (FREE Skill File)'
+    paper_video.url = paper_video.url.presence || 'https://www.youtube.com/watch?v=l2LzqRTeGc0'
+    paper_video.duration_seconds ||= 384
+    paper_video.save!
+  end
+else
+  paper_video.title = paper_video.title.presence || 'I Made VIRAL Paper Animation Videos Using Gemini 4 Neon (FREE Skill File)'
+  paper_video.url = paper_video.url.presence || 'https://www.youtube.com/watch?v=l2LzqRTeGc0'
+  paper_video.duration_seconds ||= 384
+  paper_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Step 1: Load Paper Animation Skill File in Gemini 4 Neon',
+    timestamp_seconds: 186,
+    content: 'Load skill.',
+    notes: 'Download the free skill file ("paper-animation-explainer-skill", YAML name: paper-animation-explainer) from Google Drive: https://drive.google.com/drive/folders/13IQWKEgOsTCRNDruooedmKfqJwoOWOuG — Open Google Gemini, switch from Chat to Task, choose Deeper analysis (Gemini 4 Neon), upload the skill file, and send "Load skill." Gemini returns 12 real stories in 2 sections (Section A: trending news from the last 12 months with sources; Section B: evergreen stories).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Step 2a: Select Story Idea from Section A or B',
+    timestamp_seconds: 225,
+    content: "Let's go with idea 4 from Section A, The Day Wall Street Lost $3 Trillion Over AI Data Centers.",
+    notes: "Replace with whichever numbered idea you pick from Gemini's Section A (trending news) or Section B (evergreen stories)."
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Step 2b: Choose Video Length & Narrator Pace',
+    timestamp_seconds: 230,
+    content: '1 minute, fast pace.',
+    notes: 'Specify desired runtime (1 to 12 minutes) and narration pace. Gemini then fact-checks every date and number with sources and drafts the full voiceover script.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Step 2c: Approve Script & Request Clean Voiceover Block',
+    timestamp_seconds: 238,
+    content: 'Approved. Give me the voiceover without tags, in one block, so I can copy it.',
+    notes: 'Outputs a single plaintext narration block without stage/timing tags so you can paste it straight into Fish Audio (public voice "Narrator" demoed at 4:07) or ElevenLabs and download the MP3.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Step 4: Upload Voiceover MP3 & Generate Character Sheet',
+    timestamp_seconds: 261,
+    content: 'This is the voiceover.',
+    notes: 'Upload your generated voiceover MP3 (e.g. narracao-wallstreet.mp3) back into the same Gemini Task chat and send this prompt. Gemini transcribes the audio word-for-word and builds a paper-cutout character sheet (5 real-person characters in the demo). Reply "Approved." (at 4:25) once you like the characters to advance to the storyboard.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Step 5: Approve Storyboard & Render Final 1080p Paper Animation',
+    timestamp_seconds: 278,
+    content: 'Approved.',
+    notes: 'After reviewing the scene-by-scene storyboard (16 scenes with rooms, characters, and on-screen text), send "Approved." to start the automatic render (~8m 25s in the demo for a 73.5s 1920x1080 30 fps H.264 MP4 with -14 LUFS AAC audio).'
+  }
+].each do |attrs|
+  prompt = paper_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video & Prompts for Q4jdvtrZzpI...'
+
+tasks_video = Video.find_or_initialize_by(youtube_video_id: 'Q4jdvtrZzpI')
+tasks_video.channel ||= simpletivity
+tasks_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  tasks_result = Youtube::VideoFetcher.call('Q4jdvtrZzpI')
+  if tasks_result.success?
+    tasks_video.apply_youtube_data(tasks_result.data, overwrite: true)
+    tasks_video.channel ||= simpletivity
+    tasks_video.save!
+    puts "Synced Video live from YouTube: #{tasks_video.title} (#{tasks_video.formatted_duration}, #{tasks_video.view_count} views)"
+  else
+    tasks_video.title = tasks_video.title.presence || 'How to use Gemini Tasks - Tutorial for Beginners'
+    tasks_video.url = tasks_video.url.presence || 'https://www.youtube.com/watch?v=Q4jdvtrZzpI'
+    tasks_video.duration_seconds ||= 519
+    tasks_video.save!
+  end
+else
+  tasks_video.title = tasks_video.title.presence || 'How to use Gemini Tasks - Tutorial for Beginners'
+  tasks_video.url = tasks_video.url.presence || 'https://www.youtube.com/watch?v=Q4jdvtrZzpI'
+  tasks_video.duration_seconds ||= 519
+  tasks_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Audit Recurring Subscriptions, Build Google Sheet & Draft Discount Emails',
+    timestamp_seconds: 184,
+    content: "Search my emails from the past 90 days for recurring subscription payments. Create a Google Sheet showing the service, cost, billing frequency and next renewal date, if available. Create a draft email reply to all of these services inquiring about a discount or loyalty benefit. Don't send.",
+    notes: 'Run in Google Gemini Task mode (after enabling the Google Workspace connector under Customize -> Connectors at 0:37). Adding "Don\'t send." at the end acts as an extra safety protocol so you can proofread the generated Gmail drafts before sending (reviewed at 5:05).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Convert Task into a Monthly Scheduled Task',
+    timestamp_seconds: 387,
+    content: 'Turn this into a scheduled task that runs on the 1st of each month.',
+    notes: 'Follow-up in the same Gemini Task chat to automate the workflow recurringly. Opens the right-hand schedule panel (6:59) where you can edit the Name ("Track monthly recurring subscriptions"), Plan, Repeat (Daily/Weekly/Monthly/Yearly/Once), Day (1st), Time (Daytime/Overnight/Evening), and End date. Manage, pause, run now, or delete later from the left sidebar -> Scheduled (7:29).'
+  }
+].each do |attrs|
+  prompt = tasks_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end

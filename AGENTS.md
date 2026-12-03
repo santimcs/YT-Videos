@@ -45,8 +45,10 @@
   1. `tk4Ljz9p-UI` (*Add THIS Before Every AI Prompt!*) under `@Simpletivity` — 4 prompts: Prompt 1 (`text`, `0:29`), Image 1 (`image`, `1:02`), Prompt 2 (`text`, `2:07` + `/a` clarifying questions + 5 answers at `5:04`), Image 2 (`image`, `5:05`).
   2. `5eqn1MnffLg` (*Stop installing AI skills by hand (Claude Code + Antigravity) | EP2*) under `@Ratana-Nova`, category `Antigravity` — 4 text prompts (`2:18`, `3:28`, `3:44`, `5:09`).
   3. `q-byvKZSEn0` (*Create Viral Historical Animated Shorts With FREE AI Skill (Full Tutorial).*) under `@Marshallai` — 4 text prompts (`1:13`, `1:32`, `1:35`, `2:41`).
+  4. `l2LzqRTeGc0` (*I Made VIRAL Paper Animation Videos Using Gemini 4 Neon (FREE Skill File)*) under `@thelizaai` — 6 text prompts (`3:06`, `3:45`, `3:50`, `3:58`, `4:21`, `4:38`).
+  5. `Q4jdvtrZzpI` (*How to use Gemini Tasks - Tutorial for Beginners*) under `@Simpletivity` — 2 text prompts (`3:04`, `6:27`).
 
 ## 5. Common Commands
 - Start server on port `4444`: `bundle exec rails server`
-- Run full Minitest suite (39 tests, single-worker SQLite): `bundle exec rails test`
+- Run full Minitest suite (40 tests, single-worker SQLite): `bundle exec rails test`
 - Migrate & seed: `bundle exec rails db:migrate db:seed`
