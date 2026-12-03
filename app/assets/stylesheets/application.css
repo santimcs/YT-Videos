@@ -80,8 +80,13 @@ a:hover {
 }
 
 .sidebar-brand {
-  padding: 20px 18px;
+  padding: 16px 18px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
 }
 
 .brand-link {
@@ -195,20 +200,23 @@ a:hover {
   letter-spacing: 0.04em;
 }
 
-.sidebar-footer {
-  padding: 14px 16px;
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
+.sidebar-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .api-pill {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 12px;
   font-weight: 500;
-  padding: 7px 10px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
-  margin-bottom: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .api-pill-ok {
@@ -231,7 +239,7 @@ a:hover {
 .sidebar-meta {
   font-size: 11px;
   color: #64748b;
-  padding-left: 2px;
+  padding: 0 2px;
 }
 
 /* Main Column */
@@ -977,6 +985,11 @@ a:hover {
 
   .sidebar {
     width: 100%;
+  }
+
+  .sidebar-status {
+    align-items: flex-end;
+    text-align: right;
   }
 
   .stats-grid {

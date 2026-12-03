@@ -30,7 +30,7 @@
 - Image entries support both `image_url` and local file uploads saved to `public/uploads/prompts/` (no ActiveStorage dependency).
 
 ### Sidebar Navigation
-- Active sections only: **Master Data** (`Channels`, `Categories`) and **Library** (`Videos`, `Prompts`).
+- Flat active navigation list (`Channels`, `Categories`, `Videos`, `Prompts`) without `Master Data` / `Library` section label rows to save space.
 - **Watchlist** and **Study Notes** placeholders were intentionally removed until needed.
 
 ## 3. YouTube Data API v3 Services
@@ -39,11 +39,12 @@
 - Both gracefully fall back to manual entry when no API key is configured.
 
 ## 4. Seeded Baseline Data (`db/seeds.rb`)
-- **Channels**: `@Simpletivity` (`UCAp3b6zIvS8ct4yci-GwxIg`), `@Ratana-Nova` (`UCdZs44_6Xh_SMoliCaMj9og`).
+- **Channels**: `@Simpletivity` (`UCAp3b6zIvS8ct4yci-GwxIg`), `@Ratana-Nova` (`UCdZs44_6Xh_SMoliCaMj9og`), `@Marshallai` (`UCRAMOlL5lGXi_PRFvMzOa8g`), `@thelizaai` (`UCIknpu_RrTALstlqbq7zYvg`).
 - **Categories**: `Google AI Studio`, `Antigravity`.
 - **Videos & Prompts**:
   1. `tk4Ljz9p-UI` (*Add THIS Before Every AI Prompt!*) under `@Simpletivity` — 4 prompts: Prompt 1 (`text`, `0:29`), Image 1 (`image`, `1:02`), Prompt 2 (`text`, `2:07` + `/a` clarifying questions + 5 answers at `5:04`), Image 2 (`image`, `5:05`).
   2. `5eqn1MnffLg` (*Stop installing AI skills by hand (Claude Code + Antigravity) | EP2*) under `@Ratana-Nova`, category `Antigravity` — 4 text prompts (`2:18`, `3:28`, `3:44`, `5:09`).
+  3. `q-byvKZSEn0` (*Create Viral Historical Animated Shorts With FREE AI Skill (Full Tutorial).*) under `@Marshallai` — 4 text prompts (`1:13`, `1:32`, `1:35`, `2:41`).
 
 ## 5. Common Commands
 - Start server on port `4444`: `bundle exec rails server`

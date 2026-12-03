@@ -62,7 +62,7 @@ module Youtube
 
     def initialize(identifier, api_key: Youtube::ChannelFetcher.api_key, http_get: nil)
       @raw_identifier = identifier.to_s.strip
-      @api_key = api_key.to_s.strip
+      @api_key = Youtube::ChannelFetcher.normalize_api_key(api_key).to_s
       @http_get = http_get
     end
 

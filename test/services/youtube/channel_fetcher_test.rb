@@ -12,6 +12,13 @@ module Youtube
       assert_match(/not configured/i, result.error)
     end
 
+    test 'treats placeholder API keys as not configured' do
+      assert_nil ChannelFetcher.normalize_api_key('your_youtube_data_api_v3_key_here')
+      result = ChannelFetcher.new('@Simpletivity', api_key: 'your_youtube_data_api_v3_key_here').call
+      assert_not result.success?
+      assert_match(/not configured/i, result.error)
+    end
+
     test 'parses handle and maps YouTube API v3 payload' do
       captured_uri = nil
       http_get = lambda do |uri|

@@ -11,6 +11,7 @@ module Youtube
     API_BASE_URL = 'https://www.googleapis.com/youtube/v3/channels'
     OPEN_TIMEOUT = 5
     READ_TIMEOUT = 10
+    PLACEHOLDER_KEY_PATTERN = /\A(?:your_.*key.*|replace_.*|changeme|<.*>)\z/i
 
     Result = Struct.new(:success, :data, :error, keyword_init: true) do
       def success?
@@ -18,10 +19,15 @@ module Youtube
       end
     end
 
+    def self.normalize_api_key(value)
+      cleaned = value.to_s.strip
+      return nil if cleaned.empty? || cleaned.match?(PLACEHOLDER_KEY_PATTERN)
+
+      cleaned
+    end
+
     def self.api_key
-      key = ENV['YOUTUBE_DEVELOPER_KEY'].to_s.strip
-      key = ENV['YOUTUBE_API_KEY'].to_s.strip if key.empty?
-      key.empty? ? nil : key
+      normalize_api_key(ENV['YOUTUBE_DEVELOPER_KEY']) || normalize_api_key(ENV['YOUTUBE_API_KEY'])
     end
 
     def self.configured?
@@ -34,7 +40,7 @@ module Youtube
 
     def initialize(identifier, api_key: self.class.api_key, http_get: nil)
       @raw_identifier = identifier.to_s.strip
-      @api_key = api_key.to_s.strip
+      @api_key = self.class.normalize_api_key(api_key).to_s
       @http_get = http_get
     end
 

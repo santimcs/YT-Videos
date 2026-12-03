@@ -136,6 +136,35 @@ if ratana_channel.nil?
   ratana_channel.save!
 end
 
+marshallai_channel = Channel.where('LOWER(handle) = ?', '@marshallai').first ||
+                     Channel.find_by(youtube_channel_id: 'UCRAMOlL5lGXi_PRFvMzOa8g')
+
+if marshallai_channel.nil?
+  marshallai_channel = Channel.new(
+    handle: '@Marshallai',
+    name: 'Marshall ai',
+    youtube_channel_id: 'UCRAMOlL5lGXi_PRFvMzOa8g',
+    url: 'https://www.youtube.com/@Marshallai'
+  )
+  marshallai_channel.save!
+  puts "Seeded Channel: #{marshallai_channel.handle} (#{marshallai_channel.name})"
+end
+
+lizaai_channel = Channel.where('LOWER(handle) = ?', '@thelizaai').first ||
+                 Channel.find_by(youtube_channel_id: 'UCIknpu_RrTALstlqbq7zYvg')
+
+if lizaai_channel.nil?
+  lizaai_channel = Channel.new(
+    handle: '@thelizaai',
+    name: 'Liza AI',
+    youtube_channel_id: 'UCIknpu_RrTALstlqbq7zYvg',
+    url: 'https://www.youtube.com/@thelizaai',
+    description: 'Liza AI shows you how to make AI videos and images, step by step. In every video I test one complete workflow on screen, from the idea to the finished file, and share the skill file I used for free.'
+  )
+  lizaai_channel.save!
+  puts "Seeded Channel: #{lizaai_channel.handle} (#{lizaai_channel.name})"
+end
+
 antigravity_category = Category.where('LOWER(name) = ?', 'antigravity').first
 
 ep2_video = Video.find_or_initialize_by(youtube_video_id: '5eqn1MnffLg')
@@ -199,6 +228,76 @@ end
   }
 ].each do |attrs|
   prompt = ep2_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video & Prompts for q-byvKZSEn0...'
+
+historical_video = Video.find_or_initialize_by(youtube_video_id: 'q-byvKZSEn0')
+historical_video.channel ||= marshallai_channel
+historical_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  hist_result = Youtube::VideoFetcher.call('q-byvKZSEn0')
+  if hist_result.success?
+    historical_video.apply_youtube_data(hist_result.data, overwrite: true)
+    historical_video.channel ||= marshallai_channel
+    historical_video.save!
+    puts "Synced Video live from YouTube: #{historical_video.title} (#{historical_video.formatted_duration}, #{historical_video.view_count} views)"
+  else
+    historical_video.title = historical_video.title.presence || 'Create Viral Historical Animated Shorts With FREE AI Skill (Full Tutorial).'
+    historical_video.url = historical_video.url.presence || 'https://www.youtube.com/watch?v=q-byvKZSEn0'
+    historical_video.duration_seconds ||= 265
+    historical_video.save!
+  end
+else
+  historical_video.title = historical_video.title.presence || 'Create Viral Historical Animated Shorts With FREE AI Skill (Full Tutorial).'
+  historical_video.url = historical_video.url.presence || 'https://www.youtube.com/watch?v=q-byvKZSEn0'
+  historical_video.duration_seconds ||= 265
+  historical_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Upload & Activate Skill File in Gemini Task Mode',
+    timestamp_seconds: 73,
+    content: 'upload this skill file',
+    notes: 'Attach either skill file from Google Drive (https://drive.google.com/file/d/1jfg00MBxnqZ4_qV3dHN37gAjwz-ppgLJ/view?usp=drive_link — "skill.md 1st Video Style.rar" or "skill.md 2nd Video Style.zip") in Google Gemini Task mode with Gemini 4 Neon (deeper analysis enabled). Spoken voiceover at 1:06 says "use the skill file"; verbatim on-screen prompt at 1:13 is "upload this skill file".'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Generate 10 Viral Historical Map Animation Ideas',
+    timestamp_seconds: 92,
+    content: 'Give me 10 viral historical map animation ideas for a vertical short" or "Create a timed script and storyboard for a 2.5D historical map video about the Battle of Red Cliffs.',
+    notes: 'Shown in the Gemini prompt bubble at 1:32 right above Gemini\'s list of 10 historical topic concepts (copied from the skill file\'s example prompts).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Generate Timed Script & 12-Scene Storyboard from Selected Topic',
+    timestamp_seconds: 95,
+    content: <<~TEXT.strip,
+      How One Giant Iron Chain Accidentally Burned an Entire Empire's Navy (Battle of Red Cliffs, 208 AD)
+      Cold-Open Hook (00:00–00:10): Cao Cao's northern soldiers were so seasick on the Yangtze that he bolted his entire fleet together—turning his invincible navy into one giant floating bonfire.
+      Visual Map & Sprite Gag: Seasick green-tinted peg-doll soldiers wobbling on rocking river warships while iron chain links sequentially snap-lock hull to hull, followed by covered fire-boats gliding across moonlit water and alpha-composited flame clusters sweeping the locked hulls.
+    TEXT
+    notes: 'Copy and paste your chosen topic from Gemini\'s generated list (or highlight and click "Ask Gemini") to automatically generate the full timed voiceover script, narration text, and 12-scene storyboard.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Upload ElevenLabs Voiceover & Render Final Video',
+    timestamp_seconds: 161,
+    content: 'HERE IS THE VOICE OVER RENDER THE VIDEO',
+    notes: 'First generate and download the voiceover MP3 in ElevenLabs (demo uses "Josh - Teacher for Kids" with Eleven v4 at 2:20), upload the MP3 in Gemini Task mode, then send this prompt (spoken at 2:36 as "here\'s the voice over. Render the video"). Repeat the same workflow with the 2nd skill file (3:59) for the alternate character style.'
+  }
+].each do |attrs|
+  prompt = historical_video.prompts.find_or_initialize_by(position: attrs[:position])
   prompt.assign_attributes(attrs)
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
