@@ -39,7 +39,7 @@
 - Both gracefully fall back to manual entry when no API key is configured.
 
 ## 4. Seeded Baseline Data (`db/seeds.rb`)
-- **Channels**: `@Simpletivity` (`UCAp3b6zIvS8ct4yci-GwxIg`), `@Ratana-Nova` (`UCdZs44_6Xh_SMoliCaMj9og`), `@Marshallai` (`UCRAMOlL5lGXi_PRFvMzOa8g`), `@thelizaai` (`UCIknpu_RrTALstlqbq7zYvg`).
+- **Channels**: `@Simpletivity` (`UCAp3b6zIvS8ct4yci-GwxIg`), `@Ratana-Nova` (`UCdZs44_6Xh_SMoliCaMj9og`), `@Marshallai` (`UCRAMOlL5lGXi_PRFvMzOa8g`), `@thelizaai` (`UCIknpu_RrTALstlqbq7zYvg`), `@AI2Play` (`UCULYTrFvN-HXakYXMHclCzQ`).
 - **Categories**: `Google AI Studio`, `Antigravity`.
 - **Videos & Prompts**:
   1. `tk4Ljz9p-UI` (*Add THIS Before Every AI Prompt!*) under `@Simpletivity` — 4 prompts: Prompt 1 (`text`, `0:29`), Image 1 (`image`, `1:02`), Prompt 2 (`text`, `2:07` + `/a` clarifying questions + 5 answers at `5:04`), Image 2 (`image`, `5:05`).
@@ -47,6 +47,8 @@
   3. `q-byvKZSEn0` (*Create Viral Historical Animated Shorts With FREE AI Skill (Full Tutorial).*) under `@Marshallai` — 4 text prompts (`1:13`, `1:32`, `1:35`, `2:41`).
   4. `l2LzqRTeGc0` (*I Made VIRAL Paper Animation Videos Using Gemini 4 Neon (FREE Skill File)*) under `@thelizaai` — 6 text prompts (`3:06`, `3:45`, `3:50`, `3:58`, `4:21`, `4:38`).
   5. `Q4jdvtrZzpI` (*How to use Gemini Tasks - Tutorial for Beginners*) under `@Simpletivity` — 2 text prompts (`3:04`, `6:27`).
+  6. `Gb2338YH_d8` (*Gemini Skills: Full Tutorial for Beginners + Free Skills*) under `@AI2Play` — 10 text prompts (`2:22`, `4:01`, `4:36`, `4:52`, `6:41`, `6:56`, `7:14`, `8:55`, `10:25`, `10:36`).
+  7. `-jWRjgzTXpI` (*Invent Creatures That Don't Exist: 4 Free Gemini Skills*) under `@AI2Play` — 9 text prompts (`2:16`, `3:11`, `3:41`, `4:06`, `4:27`, `5:52`, `6:10`, `6:45`, `7:08`).
 
 ## 5. Common Commands
 - Start server on port `4444`: `bundle exec rails server`

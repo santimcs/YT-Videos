@@ -165,6 +165,21 @@ if lizaai_channel.nil?
   puts "Seeded Channel: #{lizaai_channel.handle} (#{lizaai_channel.name})"
 end
 
+ai2play_channel = Channel.where('LOWER(handle) = ?', '@ai2play').first ||
+                  Channel.find_by(youtube_channel_id: 'UCULYTrFvN-HXakYXMHclCzQ')
+
+if ai2play_channel.nil?
+  ai2play_channel = Channel.new(
+    handle: '@AI2Play',
+    name: 'AI2Play',
+    youtube_channel_id: 'UCULYTrFvN-HXakYXMHclCzQ',
+    url: 'https://www.youtube.com/@AI2Play',
+    description: "Fusion of Innovation and Imagination.\nPlaying with AI tools, Transforming Concepts into Reality! At AI2Play, we explore the incredible possibilities of artificial intelligence through creative projects in art, music, animations, and more."
+  )
+  ai2play_channel.save!
+  puts "Seeded Channel: #{ai2play_channel.handle} (#{ai2play_channel.name})"
+end
+
 antigravity_category = Category.where('LOWER(name) = ?', 'antigravity').first
 
 ep2_video = Video.find_or_initialize_by(youtube_video_id: '5eqn1MnffLg')
@@ -430,6 +445,245 @@ end
   }
 ].each do |attrs|
   prompt = tasks_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video & Prompts for Gb2338YH_d8...'
+
+skills_video = Video.find_or_initialize_by(youtube_video_id: 'Gb2338YH_d8')
+skills_video.channel ||= ai2play_channel
+skills_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  skills_result = Youtube::VideoFetcher.call('Gb2338YH_d8')
+  if skills_result.success?
+    skills_video.apply_youtube_data(skills_result.data, overwrite: true)
+    skills_video.channel ||= ai2play_channel
+    skills_video.save!
+    puts "Synced Video live from YouTube: #{skills_video.title} (#{skills_video.formatted_duration}, #{skills_video.view_count} views)"
+  else
+    skills_video.title = skills_video.title.presence || 'Gemini Skills: Full Tutorial for Beginners + Free Skills'
+    skills_video.url = skills_video.url.presence || 'https://www.youtube.com/watch?v=Gb2338YH_d8'
+    skills_video.duration_seconds ||= 700
+    skills_video.save!
+  end
+else
+  skills_video.title = skills_video.title.presence || 'Gemini Skills: Full Tutorial for Beginners + Free Skills'
+  skills_video.url = skills_video.url.presence || 'https://www.youtube.com/watch?v=Gb2338YH_d8'
+  skills_video.duration_seconds ||= 700
+  skills_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Your First Skill: Watercolor Lighthouse (@painting-studio)',
+    timestamp_seconds: 142,
+    content: '@painting-studio a lighthouse on a cliff on a stormy evening, watercolor',
+    notes: 'Download the 8 free skills pack + template ("my-first-skill") from https://ai2play.net/gemini-skills.html (painting-studio, photo-studio, card-maker, flow-prompt-helper, room-makeover, product-photo, old-photo-restore, headshot). Upload the ZIP under More -> Customize -> Skills -> Create -> Upload, then invoke with @ in a New chat.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Test Custom Skill (@coloring-pages)',
+    timestamp_seconds: 241,
+    content: '@coloring-pages a cat in a garden',
+    notes: 'Tested with v1 instructions (4:01, came out too wide and detailed) and again with revised v2 instructions (4:39, produced the clean 3:4 vertical cat with sunflowers and bold lines).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Build Your Own Skill: coloring-pages (v2 Instructions)',
+    timestamp_seconds: 276,
+    content: <<~TEXT.strip,
+      Name: coloring-pages
+      Description: Makes black and white coloring pages for children. Use it when I ask for a coloring page.
+
+      Instructions:
+      You make one coloring page for young children to print and color.
+      - A tall portrait page, 3:4, like a sheet of paper.
+      - Bold, thick black outlines on white, like a coloring book for five-year-olds.
+      - One big cute subject that fills the middle of the page, with only two or three simple things around it.
+      - Big, simple shapes with wide empty spaces inside them, ready to color.
+    TEXT
+    notes: 'Created via Skills -> Create -> Create manually. Refined from v1 (4:17) by making the 3:4 aspect ratio, bold outlines, and wide empty spaces concrete and plain.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Auto-Trigger Test (Without @ Skill Tag)',
+    timestamp_seconds: 292,
+    content: 'Paint me a cosy cottage with a flower garden, in impasto.',
+    notes: 'Testing whether Gemini auto-triggers a matching skill from its description without @. Creator notes auto-triggering did not clearly happen, so always type @ to be sure.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Free Skills Pack: @photo-studio (Hot Chocolate)',
+    timestamp_seconds: 401,
+    content: '@photo-studio a cup of hot chocolate with marshmallows on a snowy windowsill',
+    notes: 'Uses the photo-studio skill (10 photo styles: portrait, food, product, landscape, etc.). At 5:45, the creator also shows editing SKILL.md in Notepad to change "Wide 16:9" to "Vertical 9:16" for phone photos.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Free Skills Pack: @card-maker (Birthday Card)',
+    timestamp_seconds: 416,
+    content: '@card-maker A birthday card for my granddaughter Emma, she turns 6 and she loves foxes.',
+    notes: 'Generates birthday cards, invitations, and holiday cards with accurate spelling. Also note the 4 photo-editing skills shown at 7:46-8:21 (upload a photo with +): room-makeover ("warm Japandi"), product-photo (2 clean shop photos on white + real place), old-photo-restore ("natural colour"), and headshot.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Free Skills Pack: @flow-prompt-helper (Google Flow Prompt)',
+    timestamp_seconds: 434,
+    content: '@flow-prompt-helper a fox reading a book under an apple tree',
+    notes: 'Outputs a detailed plaintext image prompt ready to copy and paste into Google Flow (Image) instead of generating the image directly in Gemini.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Combine Skills (Stacking): @painting-studio + @card-maker',
+    timestamp_seconds: 535,
+    content: '@painting-studio @card-maker A birthday card for my granddaughter Emma, she turns 6 and she loves foxes. Paint it in watercolor.',
+    notes: 'Stacks two skills in one message: @card-maker handles card layout and accurate text spelling while @painting-studio brings the vertical watercolor painting style.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Follow-Up Fix #1: Remove Frame, Sign & Signature',
+    timestamp_seconds: 625,
+    content: 'Remove the wooden frame, the sign and the signature. Keep everything else the same.',
+    notes: 'Where skills struggle: when @painting-studio ignores its "no frame and no signature" rule, send a direct follow-up fix. Removed the wooden frame and sign text, leaving only the tiny corner signature.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Follow-Up Fix #2: Remove Remaining Corner Signature',
+    timestamp_seconds: 636,
+    content: 'Remove only the small signature in the bottom right corner. Keep everything else the same.',
+    notes: 'Focused second follow-up when a multi-part edit misses one small detail; cleanly removed the remaining signature. Note: Create video, Create music, Canvas, Deep Research, and Guided Learning do not support skills yet (10:43).'
+  }
+].each do |attrs|
+  prompt = skills_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video & Prompts for -jWRjgzTXpI...'
+
+creatures_video = Video.find_or_initialize_by(youtube_video_id: '-jWRjgzTXpI')
+creatures_video.channel ||= ai2play_channel
+creatures_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  creatures_result = Youtube::VideoFetcher.call('-jWRjgzTXpI')
+  if creatures_result.success?
+    creatures_video.apply_youtube_data(creatures_result.data, overwrite: true)
+    creatures_video.channel ||= ai2play_channel
+    creatures_video.save!
+    puts "Synced Video live from YouTube: #{creatures_video.title} (#{creatures_video.formatted_duration}, #{creatures_video.view_count} views)"
+  else
+    creatures_video.title = creatures_video.title.presence || "Invent Creatures That Don't Exist: 4 Free Gemini Skills"
+    creatures_video.url = creatures_video.url.presence || 'https://www.youtube.com/watch?v=-jWRjgzTXpI'
+    creatures_video.duration_seconds ||= 510
+    creatures_video.save!
+  end
+else
+  creatures_video.title = creatures_video.title.presence || "Invent Creatures That Don't Exist: 4 Free Gemini Skills"
+  creatures_video.url = creatures_video.url.presence || 'https://www.youtube.com/watch?v=-jWRjgzTXpI'
+  creatures_video.duration_seconds ||= 510
+  creatures_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Roll the Dice: Invent a Creature (@wildlife-from-another-world)',
+    timestamp_seconds: 136,
+    content: "@wildlife-from-another-world 6 2 5 4. Follow the skill's steps.",
+    notes: 'Download all 4 free creature skills from https://ai2play.net/gemini-creature-skills.html (wildlife-from-another-world, same-creature-new-shot, plants-from-another-world, field-guide-page). Always start a new chat, type @ to pick the skill, and end with "Follow the skill\'s steps." so Gemini does not ignore the skill. Dice 1-4 pick Body, Skin/Size, Head, and Home.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Describe Your Own Creature Idea (No Dice)',
+    timestamp_seconds: 191,
+    content: "@wildlife-from-another-world A cute and majestic furry mammal that looks like no animal on Earth: soft lilac fur with dark stripes like a tiger, big dark eyes, ears like open fans, and a long tail that ends in a fan of feathers. Follow the skill's steps.",
+    notes: 'Your own words override the dice. You can also name a custom planet (e.g. "a swamp planet") or ask to mix two animals (e.g. an owl and a lion).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Troubleshooting Example: Blank Reply or Text Over Image',
+    timestamp_seconds: 221,
+    content: <<~TEXT.strip,
+      @wildlife-from-another-world A cute and majestic furry creature. 1 1 4 6. Follow the skill's steps.
+
+      (Floating variant at 3:55):
+      @wildlife-from-another-world A cute and majestic furry creature that floats. 6 1 4 6. Follow the skill's steps.
+    TEXT
+    notes: 'If Gemini returns no image/blank reply (3:41) or prints the description text over the image (3:55), DO start a new chat and send the exact same message again—DO NOT retry in the same chat because Gemini may forget the skill.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'In-Chat Fix: Replace One Wrong Detail (Alien Plants)',
+    timestamp_seconds: 246,
+    content: <<~TEXT.strip,
+      Keep everything exactly the same: the animal, its pose, the camera and the light.
+
+      Change only the purple mushrooms in front: make them plants that do not grow on Earth.
+    TEXT
+    notes: 'When only one detail in the generated image looks too Earth-like, send a targeted follow-up in the same chat telling Gemini exactly what to keep and what to change.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Same Creature, New Shot (@same-creature-new-shot)',
+    timestamp_seconds: 267,
+    content: "@same-creature-new-shot Show it hunting. Follow the skill's steps.",
+    notes: 'Start a new chat and attach your original generated creature image via + (always start from the first image, not a copy of a copy). Other prompt options shown at 4:48: "A close-up.", "With its young.", "A herd.", "Running at the camera.", "At night."'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Plants From Another World (@plants-from-another-world)',
+    timestamp_seconds: 352,
+    content: "@plants-from-another-world 2 5 1 4, but it grows in a misty jungle full of mossy branches. Follow the skill's steps.",
+    notes: "Uses the same 4-dice system (Shape, Surface, Behavior/Lives, Home) while overriding Die 4 with your creature's habitat so animal and plant images match the same alien world."
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: "Explorer's Notebook Illustration (@field-guide-page)",
+    timestamp_seconds: 370,
+    content: "@field-guide-page Make a field guide page. Follow the skill's steps.",
+    notes: "Start a new chat, attach your original creature image via +, and run @field-guide-page to generate a watercolor-and-ink explorer's notebook page. Proofread the AI-generated handwriting before printing."
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Create Your Own Copy of a Skill (Edit with Gemini)',
+    timestamp_seconds: 405,
+    content: 'Make a copy of this skill called my-creatures. Keep everything the same, but change the six HOME lines of DIE 4 to these six places, written in the same style: 1 floating islands held up by giant roots, 2 a canyon of pink salt, 3 a forest of giant blue mushrooms, 4 a black sand beach under two moons, 5 hot springs steaming in the snow, 6 a field of red grass under a purple sky.',
+    notes: 'Open the three-dot menu next to wildlife-from-another-world -> Edit with Gemini to customize a copy with your own dice options while keeping the original skill untouched.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Test Your Custom Skill Copy (@my-creatures)',
+    timestamp_seconds: 428,
+    content: "@my-creatures 6 2 5 4. Follow the skill's steps.",
+    notes: 'Reuses the same dice roll (6 2 5 4) from Skill 1: dice 1-3 keep the same body/skin/head while Die 4 now pulls from your custom HOME list ("a black sand beach under two moons").'
+  }
+].each do |attrs|
+  prompt = creatures_video.prompts.find_or_initialize_by(position: attrs[:position])
   prompt.assign_attributes(attrs)
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
