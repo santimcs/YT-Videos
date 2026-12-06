@@ -8867,3 +8867,698 @@ end
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+puts 'Seeding YT-Videos Channel & Video for OH8k069FERs...'
+
+claydesk_channel = Channel.where('LOWER(handle) = ?', '@claydesk').first ||
+                   Channel.find_by(youtube_channel_id: 'UCqtyfC2dK5gmoQZuuIbGjgA')
+
+if claydesk_channel.nil?
+  claydesk_channel = Channel.new(
+    handle: '@claydesk',
+    name: 'ClayDesk E-Learning',
+    youtube_channel_id: 'UCqtyfC2dK5gmoQZuuIbGjgA',
+    url: 'https://www.youtube.com/@claydesk',
+    description: 'Practical software, cloud and AI training from ClayDesk, led by Dr. Syed Raza.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    claydesk_channel_result = Youtube::ChannelFetcher.call('UCqtyfC2dK5gmoQZuuIbGjgA')
+    claydesk_channel.apply_youtube_data(claydesk_channel_result.data, overwrite: true) if claydesk_channel_result.success?
+  end
+  claydesk_channel.save!
+  puts "Seeded Channel: #{claydesk_channel.handle} (#{claydesk_channel.name})"
+end
+
+antigravity_full_course_video = Video.find_or_initialize_by(youtube_video_id: 'OH8k069FERs')
+antigravity_full_course_video.channel ||= claydesk_channel
+antigravity_full_course_video.category ||= antigravity_category
+antigravity_full_course_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  antigravity_full_course_result = Youtube::VideoFetcher.call('OH8k069FERs')
+  if antigravity_full_course_result.success?
+    antigravity_full_course_video.apply_youtube_data(antigravity_full_course_result.data, overwrite: true)
+    antigravity_full_course_video.channel ||= claydesk_channel
+    antigravity_full_course_video.category ||= antigravity_category
+    antigravity_full_course_video.save!
+    puts "Synced Video live from YouTube: #{antigravity_full_course_video.title} (#{antigravity_full_course_video.formatted_duration}, #{antigravity_full_course_video.view_count} views)"
+  else
+    antigravity_full_course_video.title = antigravity_full_course_video.title.presence || 'Google Antigravity Full Course 2026 | Antigravity 2.0 App, CLI, SDK & AI Agents'
+    antigravity_full_course_video.url = antigravity_full_course_video.url.presence || 'https://www.youtube.com/watch?v=OH8k069FERs'
+    antigravity_full_course_video.duration_seconds ||= 18_465
+    antigravity_full_course_video.save!
+  end
+else
+  antigravity_full_course_video.title = antigravity_full_course_video.title.presence || 'Google Antigravity Full Course 2026 | Antigravity 2.0 App, CLI, SDK & AI Agents'
+  antigravity_full_course_video.url = antigravity_full_course_video.url.presence || 'https://www.youtube.com/watch?v=OH8k069FERs'
+  antigravity_full_course_video.duration_seconds ||= 18_465
+  antigravity_full_course_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'First Agent Task: Welcome Script (CLI)',
+    timestamp_seconds: 1923,
+    content: 'Create welcome.py for Harbourlight Coffee. It prints a short welcome message and the opening hours. Then run it.',
+    notes: 'Plain English with three jobs: the goal, the file contents, and a run so the output becomes evidence. The agent invents the opening hours, so supply real facts in real work.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Follow-Up: Add a Promo Line',
+    timestamp_seconds: 2016,
+    content: 'Add a promo line to the greeting, use the code FRESH10 for 10% off your first order, and run it again.',
+    notes: 'Sent in the same conversation, so the agent knows the file without being told. In Auto mode it edits and reruns with no approval prompt.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Read-Only Project Recon Prompt',
+    timestamp_seconds: 2432,
+    content: "List the project's test command and its main entry file, explain how it found each, and don't edit anything.",
+    notes: 'A safe read-only prompt for watching the agent loop: inspect, plan, call a tool, read the result, iterate. Press Control+O in the CLI to expand tool details.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Compact with a Focus (/compact)',
+    timestamp_seconds: 2741,
+    content: '/compact keep the key decisions and file paths',
+    notes: 'Summarises earlier turns into a checkpoint so the agent continues from a smaller context. Run /context afterwards to see the saved tokens.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Goal + Scope + Constraints + Verification',
+    timestamp_seconds: 3094,
+    content: "In the Kestrel Fitness class-booking app, a booked-out class should show a Class full label. Goal: show the label on the class card. Scope: only the class card file and its test. Constraints: no new dependencies, and keep the prop names. Check: add a test, then run it.",
+    notes: 'The four-part prompt the video teaches. The runnable check is the point: it lets the agent prove the label renders without being asked.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Layered Verification Prompt',
+    timestamp_seconds: 3403,
+    content: 'Run the unit tests, start the dev server, and use /browser to verify the main page loads with no console errors. Check for horizontal overflow at desktop and phone widths too. Show me the test diffs first.',
+    notes: 'Verification in layers: tests, a live browser check, and a review of test diffs. Naming the evidence (zero console errors, no overflow) is what makes the check objective.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Browser Check with Saved Screenshot',
+    timestamp_seconds: 6975,
+    content: "Open it in the browser, click the main flow, and save a screenshot to the conversation's artifacts.",
+    notes: 'Unit tests cannot see a blank render. Saving the screenshot as an artifact lets you select a region and comment on it before committing.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Generate a PreToolUse Safety Hook (/agy-customizations)',
+    timestamp_seconds: 8272,
+    content: '/agy-customizations Create a PreToolUse hook that blocks git push --force.',
+    notes: 'The command loads the customization guide so the agent writes hooks.json in the documented format. Check it with /hooks, then test a force push in a scratch repo.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Scaffold an MCP App (/mcp-app development)',
+    timestamp_seconds: 8908,
+    content: '/mcp-app development Build a release checklist tracker with an inline card and a side panel board.',
+    notes: 'Scaffolds an MCP App against the exact host requirements. UI resources are fetched on mount, so close and reopen the view after editing the HTML.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Debug a Skill That Will Not Load',
+    timestamp_seconds: 9481,
+    content: '/agy-customizations My deploy skill never shows up as /deploy. Figure out why.',
+    notes: 'Loads the customization guide first, then checks documented locations, folder depth, the SKILL.md name and its frontmatter. Also run /skills reload in the CLI.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Add a Function and Let the House Rule Apply',
+    timestamp_seconds: 9707,
+    content: 'Add a function status_message to intake.py telling the client the organization has received their form and will reply within two working days.',
+    notes: 'The house-style rule is always on, so the agent adds a one-line docstring and uses British spelling even though the prompt says organization with a z. Check the diff for proof.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Run a Skill as a Slash Command (/write-intake-summary)',
+    timestamp_seconds: 9762,
+    content: '/write-intake-summary',
+    notes: 'Runs the workspace skill that writes a four-heading intake summary (Client, Matter, Urgency, Next step) with no legal advice. The CLI turns every skill into a slash command.'
+  },
+  {
+    position: 13,
+    prompt_type: 'text',
+    title: 'Explain Rule vs Skill Locations',
+    timestamp_seconds: 9799,
+    content: '/agy-customizations Which of my two files is the rule, which is the skill, and where does each live?',
+    notes: 'The built-in skill loads the customization guide before answering. Use it whenever a rule or skill fails to load.'
+  },
+  {
+    position: 14,
+    prompt_type: 'text',
+    title: 'Parallel Code Review Workflow (/run-workflow)',
+    timestamp_seconds: 10503,
+    content: '/run-workflow List the changed files in the Harbourlight Coffee checkout, review each in parallel, and log one verdict per file.',
+    notes: 'The agent writes a Python script that fans out one reviewer per file and returns only the verdicts. Read the script before you approve it.'
+  },
+  {
+    position: 15,
+    prompt_type: 'text',
+    title: 'One-Time Deploy Check Timer (/schedule)',
+    timestamp_seconds: 10806,
+    content: '/schedule In ten minutes, check whether the deploy to staging finished, and summarise any errors.',
+    notes: 'A conversation-scoped timer. The agent ends its turn instead of sleeping, so you can keep chatting; /tasks lists and cancels it.'
+  },
+  {
+    position: 16,
+    prompt_type: 'text',
+    title: 'Recurring CI Poll (/schedule)',
+    timestamp_seconds: 10812,
+    content: '/schedule Every two minutes, for the next thirty minutes, poll the CI status for a pull request, and say when it goes green.',
+    notes: 'A recurring cron-style schedule with an optional iteration cap. Use /automation instead for jobs that must survive restarts.'
+  },
+  {
+    position: 17,
+    prompt_type: 'text',
+    title: 'Swarm Lab: Tests and Docstrings per Module',
+    timestamp_seconds: 11473,
+    content: '/swarm Create a unittest file for each module (pricing, inventory, orders), add a docstring to every function, and remove the TODO line. Use one worker per module, and a verifier that runs python3 -m unittest at the end.',
+    notes: 'A good swarm prompt names the split, the job and the check. The verifier runs the suite after all workers finish; still run the tests yourself.'
+  },
+  {
+    position: 18,
+    prompt_type: 'text',
+    title: 'First CLI Task: Fetch Page Text',
+    timestamp_seconds: 11999,
+    content: 'Write a simple Python script to fetch web page text.',
+    notes: 'First task in an empty practice folder. The agent indexes the workspace, creates main.py, and asks you to approve the file.'
+  },
+  {
+    position: 19,
+    prompt_type: 'text',
+    title: 'Run the Script and Show Output',
+    timestamp_seconds: 12011,
+    content: 'Run the script and show the output.',
+    notes: 'Follow-up in the same conversation. In Auto mode the command runs inside the terminal sandbox without prompting.'
+  },
+  {
+    position: 20,
+    prompt_type: 'text',
+    title: 'Headless Diagnosis (No Edits)',
+    timestamp_seconds: 13683,
+    content: 'Diagnose why the ten-bags test fails. Diagnose only; do not edit any files.',
+    notes: 'Run headless with agy -p. Check git status to confirm the diagnosis changed nothing, then continue the conversation with agy -c.'
+  },
+  {
+    position: 21,
+    prompt_type: 'text',
+    title: 'Continue the Conversation and Fix the Bug',
+    timestamp_seconds: 13800,
+    content: 'Fix that bug, then run the tests.',
+    notes: 'Continues the headless conversation with agy -c, so the agent already knows which bug. Review the one-line change with /diff and run the tests yourself.'
+  },
+  {
+    position: 22,
+    prompt_type: 'text',
+    title: 'Migrate Another Agent Setup',
+    timestamp_seconds: 16830,
+    content: 'Import my setup from Claude Code into Antigravity.',
+    notes: 'Writes everything into one reversible plugin under .gemini/config/plugins and never touches the original Claude Code files. Review the summary before confirming.'
+  },
+  {
+    position: 23,
+    prompt_type: 'text',
+    title: 'Capstone Plan Brief: Promo Codes (/plan)',
+    timestamp_seconds: 17737,
+    content: '/plan SPRING10 gives 10% off the subtotal. Codes are case-insensitive. An expired or unknown code is refused with a clear message. A code cannot be used twice in one cart.',
+    notes: 'Capstone brief. The agent explores first, interviews you on open decisions, then writes an implementation plan and waits for approval.'
+  },
+  {
+    position: 24,
+    prompt_type: 'text',
+    title: 'Correct the Plan and Build',
+    timestamp_seconds: 17907,
+    content: 'The plan looks right. Use one promo code per cart, no stacking. Go ahead and implement it with tests.',
+    notes: 'Overrules the interview recommendation in words. The agent edits cart.py, adds eight tests, and runs the suite.'
+  },
+  {
+    position: 25,
+    prompt_type: 'text',
+    title: 'Follow-Up Documentation Request',
+    timestamp_seconds: 18066,
+    content: 'Add a short promo codes section to the README, with a usage example.',
+    notes: 'A small follow-up as its own request. The agent edits only the README but still reruns the tests, which the message did not ask for.'
+  }
+].each do |attrs|
+  prompt = antigravity_full_course_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for 92Fcxr1XEFw...'
+
+james_advanced_video = Video.find_or_initialize_by(youtube_video_id: '92Fcxr1XEFw')
+james_advanced_video.channel ||= jamesnocode_channel
+james_advanced_video.category ||= antigravity_category
+james_advanced_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  james_advanced_result = Youtube::VideoFetcher.call('92Fcxr1XEFw')
+  if james_advanced_result.success?
+    james_advanced_video.apply_youtube_data(james_advanced_result.data, overwrite: true)
+    james_advanced_video.channel ||= jamesnocode_channel
+    james_advanced_video.category ||= antigravity_category
+    james_advanced_video.save!
+    puts "Synced Video live from YouTube: #{james_advanced_video.title} (#{james_advanced_video.formatted_duration}, #{james_advanced_video.view_count} views)"
+  else
+    james_advanced_video.title = james_advanced_video.title.presence || 'Learn 90% of Google Antigravity\'s Advanced Features in Under 25 Minutes (2026)'
+    james_advanced_video.url = james_advanced_video.url.presence || 'https://www.youtube.com/watch?v=92Fcxr1XEFw'
+    james_advanced_video.duration_seconds ||= 1516
+    james_advanced_video.save!
+  end
+else
+  james_advanced_video.title = james_advanced_video.title.presence || 'Learn 90% of Google Antigravity\'s Advanced Features in Under 25 Minutes (2026)'
+  james_advanced_video.url = james_advanced_video.url.presence || 'https://www.youtube.com/watch?v=92Fcxr1XEFw'
+  james_advanced_video.duration_seconds ||= 1516
+  james_advanced_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Build the Tiny Museum Skeleton',
+    timestamp_seconds: 342,
+    content: 'Create a small museum website called Tiny Museum. Add a home page and three empty room pages: kitchen, desk, and garage. Set up the shared colors and fonts, and do not add any objects yet.',
+    notes: 'Keeps the first step small so the structure is visible before helpers fill it in. The agent lists the five files it made: the home page, three room pages, and a colors/fonts file.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Fan Out One Sub-Agent per Room',
+    timestamp_seconds: 440,
+    content: 'Create one sub-agent per room: kitchen, desk, and garage. Each room needs four everyday objects. Give every object a museum label, the year it was acquired, and one fun fact. Keep each helper focused only on its own room.',
+    notes: 'Naming how many helpers you want and what each owns is what makes the main agent split the job. Three curator cards run at once; each helper only reads its own room files.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Create a Custom Copy-Editor Sub-Agent',
+    timestamp_seconds: 567,
+    content: 'Create a custom sub-agent called museum-copy-editor. Description: use this after any museum label is written or changed. It reads the museum labels, fixes spelling and grammar, keeps every label under 40 words, does not add objects or touch the design, and finishes with a list of what changed.',
+    notes: 'A custom sub-agent is just a text file in .agents/agents. The description is the trigger the main agent uses to decide when to delegate, so write it in the words you would use in a request.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Run the Copy Editor on the Kitchen',
+    timestamp_seconds: 611,
+    content: 'Run the museum-copy-editor sub-agent on the kitchen room.',
+    notes: 'A card called museum copy editor appears while it works. It only edits label text; it does not add objects or change the design.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Create the Museum Label Voice Skill',
+    timestamp_seconds: 770,
+    content: 'Create a skill called museum-label-voice. Description: use whenever the agent writes text for an object page. Instructions: write like a real museum label: calm, a little grand, and slightly too serious for the object. Start with the object name in bold, then the year acquired, then two sentences of description, then one fun fact. No exclamation marks, and never more than 40 words.',
+    notes: 'Only the name and description load until a matching task appears. The 40-word rule also matches the copy editor: the skill tells the writer the rule, the editor checks it.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Add Desk Objects Without Naming the Skill',
+    timestamp_seconds: 843,
+    content: 'Add two objects to the desk room, a paperclip and a sticky note.',
+    notes: 'The skill is not mentioned. The agent sees the request is about an object page, loads museum-label-voice on its own, and follows the bold name, year acquired, two sentences, and fun fact structure.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Add a Guardrail Hook Before Deletions',
+    timestamp_seconds: 965,
+    content: 'Create a hook called protect-rooms-deletion that runs before any file deletion inside the rooms folder and asks me first. Write it to .agents/hooks.json and explain every line in plain English.',
+    notes: 'Hooks check what the agent is about to do and can allow, ask, or block. The hook runs a small script, protect_rooms; if a delete targets the rooms folder, it asks before continuing.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Dry-Run Test the Deletion Guardrail',
+    timestamp_seconds: 989,
+    content: 'Test the protect-rooms-deletion hook with a pretend delete inside the rooms folder. Do not actually delete anything.',
+    notes: 'The agent runs a dry run through the script to prove the guardrail fires. Do this before handing an agent any job that runs unattended.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Automate the Object of the Day',
+    timestamp_seconds: 1232,
+    content: 'Pick one everyday object that isn\'t in the museum yet. Add it to the right room using the museum label skill, and put it on the home page as the object of the day.',
+    notes: 'An automation is a prompt plus a timer. Schedule it every 10 minutes in the Automations panel to watch the first run, then turn it off. Every run starts a fresh agent on the flash model and keeps its own conversation.'
+  }
+].each do |attrs|
+  prompt = james_advanced_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for 7YHTQ7hwj40...'
+
+james_commands_video = Video.find_or_initialize_by(youtube_video_id: '7YHTQ7hwj40')
+james_commands_video.channel ||= jamesnocode_channel
+james_commands_video.category ||= antigravity_category
+james_commands_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  james_commands_result = Youtube::VideoFetcher.call('7YHTQ7hwj40')
+  if james_commands_result.success?
+    james_commands_video.apply_youtube_data(james_commands_result.data, overwrite: true)
+    james_commands_video.channel ||= jamesnocode_channel
+    james_commands_video.category ||= antigravity_category
+    james_commands_video.save!
+    puts "Synced Video live from YouTube: #{james_commands_video.title} (#{james_commands_video.formatted_duration}, #{james_commands_video.view_count} views)"
+  else
+    james_commands_video.title = james_commands_video.title.presence || 'Learn 90% of Google Antigravity 2 in Under 25 Minutes (2026 Update)'
+    james_commands_video.url = james_commands_video.url.presence || 'https://www.youtube.com/watch?v=7YHTQ7hwj40'
+    james_commands_video.duration_seconds ||= 1561
+    james_commands_video.save!
+  end
+else
+  james_commands_video.title = james_commands_video.title.presence || 'Learn 90% of Google Antigravity 2 in Under 25 Minutes (2026 Update)'
+  james_commands_video.url = james_commands_video.url.presence || 'https://www.youtube.com/watch?v=7YHTQ7hwj40'
+  james_commands_video.duration_seconds ||= 1561
+  james_commands_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Plan the Daily 5 Game (/plan)',
+    timestamp_seconds: 393,
+    content: '/plan Build a daily five-letter word game called Daily 5. Each guess is five letters. A letter turns green if it is in the right spot, yellow if it is in the word but in the wrong spot, and gray if it is not in the word at all. Players get six tries.
+
+Repeated letters: a letter can only light up as many times as it appears in the answer. Example: if the answer is CRANE and the guess is EERIE, only the last E is green because it is in the right spot; the first two are gray because CRANE has only one E.
+
+Create a list of answer words, and accept any real five-letter word as a guess. For now, choose a new random answer word every game; we will make it daily later.
+
+Done when the app builds and the tests pass, including a test for the CRANE and EERIE repeated-letters example.',
+    notes: 'The plan is the reason this build worked on the first try. Notice it stops at an implementation plan card; nothing is written until you approve it.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Approve the Plan and Build',
+    timestamp_seconds: 560,
+    content: 'Looks good, go ahead.',
+    notes: 'A /plan request always waits for approval. If the plan were wrong, you would reply and it would fix the plan before touching any code.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Explain the Trickiest Logic',
+    timestamp_seconds: 730,
+    content: 'Explain the trickiest part of the scoring logic in plain English, including why greens are assigned before yellows and where that code lives.',
+    notes: 'A 30-second habit on every build. If the agent cannot explain the tricky part simply, that is a warning sign. It is also the best debugging tool: ask for an explanation before asking for a fix.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Turn It into a Daily Game (/goal)',
+    timestamp_seconds: 907,
+    content: '/goal Make Daily 5 a real daily game. Work out the answer word from the date with no server: count days since January 1, 2026 as puzzle 1, and use that number to pick from the word list so everyone gets the same word on the same day. Save the current game so a reload keeps the guesses and colors. Add a stats panel for games played, win rate, and streak. The streak counts back-to-back days only, and a loss or a skipped day resets it to zero. Done when tests for the date, save, and streak rules pass and the build passes.',
+    notes: 'Goal is for when you already know what you want and the question is whether it is really finished. The agent keeps working until the tests and build pass, then stops.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Add Sharing and Phone Layout',
+    timestamp_seconds: 1156,
+    content: 'Add a share button that copies the result as a grid of colored squares with no letters, plus the puzzle number and the score out of six. Make the board and keyboard fit a 390px-wide phone screen with no scrolling, and keep the stats panel working.',
+    notes: 'For a small, clear change you do not need /plan or /goal. Naming a real width (390px) gives the agent something checkable instead of a vague mobile-friendly request.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Schedule a Test and Build Check (/schedule)',
+    timestamp_seconds: 1328,
+    content: '/schedule In 2 minutes, run the full test suite and the build, and report the results.',
+    notes: 'A one-time timer. It appears as a running task above the message box; when it fires, the agent reports back on its own.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Monthly Word-List Check (/schedule)',
+    timestamp_seconds: 1406,
+    content: '/schedule On the first day of each month, check that the answer word list still has enough words for the coming year, and warn me if it does not.',
+    notes: 'Recurring schedules live under Scheduled Tasks. This is the kind of check you would never remember to run by hand.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Save Project Rules (/learn)',
+    timestamp_seconds: 1426,
+    content: '/learn Remember these project rules: the project is already set up, so do not reinstall packages. Run the tests once at the end, not after every change. Do not click through the app in the browser; I will check it myself.',
+    notes: '/learn looks back at the corrections you made, proposes rules, and saves nothing until you approve. It writes them to agents.md so future prompts can be shorter.'
+  }
+].each do |attrs|
+  prompt = james_commands_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for EB4-udhgVaY...'
+
+james_beginners_video = Video.find_or_initialize_by(youtube_video_id: 'EB4-udhgVaY')
+james_beginners_video.channel ||= jamesnocode_channel
+james_beginners_video.category ||= antigravity_category
+james_beginners_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  james_beginners_result = Youtube::VideoFetcher.call('EB4-udhgVaY')
+  if james_beginners_result.success?
+    james_beginners_video.apply_youtube_data(james_beginners_result.data, overwrite: true)
+    james_beginners_video.channel ||= jamesnocode_channel
+    james_beginners_video.category ||= antigravity_category
+    james_beginners_video.save!
+    puts "Synced Video live from YouTube: #{james_beginners_video.title} (#{james_beginners_video.formatted_duration}, #{james_beginners_video.view_count} views)"
+  else
+    james_beginners_video.title = james_beginners_video.title.presence || 'Google Antigravity 2.0 Tutorial for Beginners: Learn 90% Of Antigravity in Under 25 Minutes'
+    james_beginners_video.url = james_beginners_video.url.presence || 'https://www.youtube.com/watch?v=EB4-udhgVaY'
+    james_beginners_video.duration_seconds ||= 1359
+    james_beginners_video.save!
+  end
+else
+  james_beginners_video.title = james_beginners_video.title.presence || 'Google Antigravity 2.0 Tutorial for Beginners: Learn 90% Of Antigravity in Under 25 Minutes'
+  james_beginners_video.url = james_beginners_video.url.presence || 'https://www.youtube.com/watch?v=EB4-udhgVaY'
+  james_beginners_video.duration_seconds ||= 1359
+  james_beginners_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Recommend the Safest Stack',
+    timestamp_seconds: 791,
+    content: 'Recommend the safest stack for a new browser-based local favorites app. The app should be mobile-first, run locally in the browser, persist data in local storage, and use Leaflet with OpenStreetMap tiles for a real map without an API key.',
+    notes: 'Use a strong thinking model for planning; the video uses Gemini 3.1 Pro High so the foundation is right. The reply recommends React, TypeScript, React Router, Leaflet, and local storage.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Run the Setup Commands',
+    timestamp_seconds: 861,
+    content: 'Go ahead and run these setup commands.',
+    notes: 'With a good plan in place, switch to low thinking for setup. The agent just needs to run the commands, not reason hard.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Plan the Local Favorites Build',
+    timestamp_seconds: 895,
+    content: 'The app is called Local Favorites, a mobile-first web app for saving personal places, with a places list, place detail, collections, and a real Leaflet map using OpenStreetMap tiles without an API key. Do not edit files yet. Plan the build for a new Local Favorites app using React and TypeScript.',
+    notes: 'The key phrase is "Do not edit files yet." It forces a plan first, which is cheaper to fix than code. Switch back to high thinking for this step.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Create the App Shell',
+    timestamp_seconds: 946,
+    content: 'Create the Local Favorites app shell from the empty project using the chosen React and TypeScript stack. Build the navigation and responsive layout, add demo data, and wire up local-storage persistence.',
+    notes: 'Stay on the planning model. Get the shell, routing, demo data, and persistence in place before adding real screens.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Fix the Console Syntax Error',
+    timestamp_seconds: 985,
+    content: 'Fix this error. Here is the exact message from the browser console: <paste the error here>.',
+    notes: 'Habit from the video: open the browser console, copy the exact error, and paste it. Keep a strong model for the fix.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Build the Places and Add Place Pages',
+    timestamp_seconds: 1010,
+    content: 'Build the places page and the add place page. Users should be able to search, filter, and add a place, and the saved data must still be there after a refresh. Keep the mobile-first layout.',
+    notes: 'Build the first real user flow and check local storage by refreshing the page. Switch to low thinking; this is straightforward.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Tell It to Continue',
+    timestamp_seconds: 1033,
+    content: 'Continue.',
+    notes: 'When the agent stalls for a few minutes with no file changes, stop it and send "Continue" instead of rewriting the whole prompt.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Build the Place Detail Page',
+    timestamp_seconds: 1110,
+    content: 'Build the place detail page with edit and delete actions, full notes, tags, rating, coordinates, and status controls. Add collections so places can be grouped.',
+    notes: 'This turns the list into a multi-page flow without any backend. Detail, edit, delete, and collections all run in the browser.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Add the Leaflet Map',
+    timestamp_seconds: 1192,
+    content: 'Install and wire Leaflet or React Leaflet. Build the map page using OpenStreetMap tile URLs with proper attribution. Verify the pins, refresh persistence, and the responsive layout before calling it done.',
+    notes: 'Use the high thinking model here; Leaflet has a known default marker icon bug that the agent should fix. An optional review pass can use Claude Sonnet thinking.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Debug the Map Error',
+    timestamp_seconds: 1247,
+    content: 'Debug this error. Here is the exact message from the browser console: <paste the error here>.',
+    notes: 'Same debugging habit as before. Copy the console error, paste it, and let the agent find and fix the bug before you trust the map.'
+  }
+].each do |attrs|
+  prompt = james_beginners_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for 0IPMke6hi1Y...'
+
+james_twenty_video = Video.find_or_initialize_by(youtube_video_id: '0IPMke6hi1Y')
+james_twenty_video.channel ||= jamesnocode_channel
+james_twenty_video.category ||= antigravity_category
+james_twenty_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  james_twenty_result = Youtube::VideoFetcher.call('0IPMke6hi1Y')
+  if james_twenty_result.success?
+    james_twenty_video.apply_youtube_data(james_twenty_result.data, overwrite: true)
+    james_twenty_video.channel ||= jamesnocode_channel
+    james_twenty_video.category ||= antigravity_category
+    james_twenty_video.save!
+    puts "Synced Video live from YouTube: #{james_twenty_video.title} (#{james_twenty_video.formatted_duration}, #{james_twenty_video.view_count} views)"
+  else
+    james_twenty_video.title = james_twenty_video.title.presence || 'Learn 90% of Google Antigravity in Under 20 Minutes (2026 Update)'
+    james_twenty_video.url = james_twenty_video.url.presence || 'https://www.youtube.com/watch?v=0IPMke6hi1Y'
+    james_twenty_video.duration_seconds ||= 1162
+    james_twenty_video.save!
+  end
+else
+  james_twenty_video.title = james_twenty_video.title.presence || 'Learn 90% of Google Antigravity in Under 20 Minutes (2026 Update)'
+  james_twenty_video.url = james_twenty_video.url.presence || 'https://www.youtube.com/watch?v=0IPMke6hi1Y'
+  james_twenty_video.duration_seconds ||= 1162
+  james_twenty_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Render Data as Generative UI',
+    timestamp_seconds: 544,
+    content: 'Here is my monthly software spend by tool: <paste the numbers>. Render this inline as a generative UI bar chart and tell me which tool is the largest monthly expense.',
+    notes: 'Generative UI renders a real interactive mini app inside the conversation, not an image. The chart calculated that dev tools lead the monthly spend at $88 a month.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Plan the Subscription Tracker',
+    timestamp_seconds: 684,
+    content: 'Build a small subscription tracker web app from this empty folder.
+
+Goal: track subscriptions with a running monthly total, a true annual total, and upcoming renewals.
+
+Context: local-first, no backend. Data persists in browser local storage. Use React, TypeScript, and Vite with React Router.
+
+Constraints: keep it small; do not add a backend or auth.
+
+Done when: the app builds, the routes work, data survives a refresh, and a manual test checklist passes.
+
+Do not edit files yet. Plan first and show me the files, data model, and risks.',
+    notes: 'Start in plan mode. The reply stops with an implementation plan artifact and asks for confirmation before writing any files.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Build the App Shell and Data Foundation',
+    timestamp_seconds: 763,
+    content: 'Build the app shell and data foundation only. No feature pages yet. Create the React, TypeScript, and Vite scaffold with React Router, a responsive layout with navigation for subscriptions, settings, and overview, and the data layer and types with seeded demo data. Verify the build.',
+    notes: 'Foundation first: scaffold, navigation, and data layer. This is where the seeded demo data comes from, and it gives the later screens something solid to sit on.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Build the Subscriptions Pages',
+    timestamp_seconds: 809,
+    content: 'Build the subscriptions page and the add/edit subscription page. The subscriptions list shows every subscription with a running monthly total. Users can add, edit, and delete a subscription, and local storage must still hold after a refresh.',
+    notes: 'The first real user flow. This is where you confirm that local storage actually persists by refreshing the page.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Chart the Seeded Spend Inline',
+    timestamp_seconds: 851,
+    content: 'Chart the seeded subscription spend by category inline as a generative UI bar chart so I can eyeball it before we trust the numbers.',
+    notes: 'A quick visual check before trusting the overview math. Generative UI makes the numbers easy to inspect without building a report.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Build the Overview Page',
+    timestamp_seconds: 856,
+    content: 'Build the overview page, an upcoming renewals list, subscriptions due in the next 30 days, and a spend by category breakdown drawn as simple CSS bars.',
+    notes: 'A first pass on the cross-cycle math is allowed to be roughly right; the next step hands the hard part to a stronger command.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Fix the Money Math with /boost',
+    timestamp_seconds: 930,
+    content: '/boost The subscription cost math is wrong for non-monthly plans and the upcoming renewals list is incomplete. Normalize everything to a true monthly cost and a true annual total, fix the upcoming renewals list to handle multi-occurrence renewals, and add focused unit tests for the date and cost math.',
+    notes: 'Boost fires a multi-agent reasoning pass at the hardest step. Weekly, monthly, quarterly, and yearly plans all have to normalize against each start date, which a single pass usually gets subtly wrong.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Start the App',
+    timestamp_seconds: 1014,
+    content: 'Start the app on localhost.',
+    notes: 'A one-line follow-up to launch the verified app. The agent starts it on localhost and the Sub Tracker dashboard is ready to use.'
+  }
+].each do |attrs|
+  prompt = james_twenty_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
