@@ -14635,4 +14635,110 @@ CONTENT_8
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
 
+# Channel: AI XENTRA (@AI.XENTRA)
+ai_xentra_channel = Channel.where('LOWER(handle) = ?', '@ai.xentra').first ||
+                    Channel.find_by(youtube_channel_id: 'UCkiW9eWmNqL7gcR-9ET0ZJg')
+
+if ai_xentra_channel.nil?
+  ai_xentra_channel = Channel.new(
+    handle: '@AI.XENTRA',
+    name: 'AI XENTRA',
+    youtube_channel_id: 'UCkiW9eWmNqL7gcR-9ET0ZJg',
+    url: 'https://www.youtube.com/@AI.XENTRA',
+    description: 'AI Xentra explores artificial intelligence and emerging technologies, delivering clear, practical insights into tools, automation, and the future of innovation.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    ai_xentra_channel_result = Youtube::ChannelFetcher.call('UCkiW9eWmNqL7gcR-9ET0ZJg')
+    ai_xentra_channel.apply_youtube_data(ai_xentra_channel_result.data, overwrite: true) if ai_xentra_channel_result.success?
+  end
+  ai_xentra_channel.save!
+  puts "Seeded Channel: #{ai_xentra_channel.handle} (#{ai_xentra_channel.name})"
+end
+
+# Video: I Created VIRAL 3D Explainer Videos Using Gemini 4 NEON (Full Tutorial) (_bheDuWmUhQ)
+puts 'Seeding AI Xentra 3D explainer video...'
+explainer_3d_video = Video.find_or_initialize_by(youtube_video_id: '_bheDuWmUhQ')
+explainer_3d_video.channel ||= ai_xentra_channel
+explainer_3d_video.category ||= ai_studio_category
+explainer_3d_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  explainer_3d_result = Youtube::VideoFetcher.call('_bheDuWmUhQ')
+  if explainer_3d_result.success?
+    explainer_3d_video.apply_youtube_data(explainer_3d_result.data, overwrite: true)
+    explainer_3d_video.channel ||= ai_xentra_channel
+    explainer_3d_video.category ||= ai_studio_category
+    explainer_3d_video.save!
+    puts "Synced Video live from YouTube: #{explainer_3d_video.title} (#{explainer_3d_video.formatted_duration}, #{explainer_3d_video.view_count} views)"
+  end
+end
+
+explainer_3d_video.title = explainer_3d_video.title.presence || 'I Created VIRAL 3D Explainer Videos Using Gemini 4 NEON (Full Tutorial)'
+explainer_3d_video.url = explainer_3d_video.url.presence || 'https://www.youtube.com/watch?v=_bheDuWmUhQ'
+explainer_3d_video.thumbnail_url ||= 'https://i.ytimg.com/vi/_bheDuWmUhQ/maxresdefault.jpg'
+explainer_3d_video.duration_seconds ||= 685
+explainer_3d_video.view_count ||= 4761
+explainer_3d_video.like_count ||= 163
+explainer_3d_video.published_at ||= Time.utc(2026, 12, 5, 13, 38, 15)
+explainer_3d_video.description ||= 'A full tutorial for making viral 3D anatomy, medical, and science explainer videos with a free skill file plus Gemini 4 NEON, including a free Google AI Studio voiceover workflow.'
+explainer_3d_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Activate the 3D Explainer Skill File',
+    timestamp_seconds: 253,
+    content: 'Follow the guidelines outlined in this skill file.',
+    notes: 'Download the free AI Xentra 3D explainer skill file (the video asks you to like, subscribe, and comment for the link), open Google Gemini, switch from Chat to Task, choose Gemini 4 Neon, upload the skill file, then send this. Gemini analyzes the skill and returns 10 viral 3D explainer video ideas.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Ask for More Video Ideas',
+    timestamp_seconds: 299,
+    content: 'more',
+    notes: 'If none of the 10 ideas fit, send "more" to get another batch of 10 fresh ideas. Repeat until you find one worth making.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Pick Story Idea #4 (Snake Jaw Myth)',
+    timestamp_seconds: 318,
+    content: 'Create a 3D explainer video about how a snake can swallow prey wider than its head without unhinging its jaw.',
+    notes: 'The video copies the chosen idea text from the list and sends it directly; the demo picks idea #4, this snake-jaw myth, which becomes the finished 3D explainer shown at 9:35. Gemini then asks for the video duration.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Choose the Video Duration',
+    timestamp_seconds: 356,
+    content: '60 seconds',
+    notes: 'Gemini asks for the duration after the idea is sent; options run from a 30-second video to a 3-minute video or a custom length. The demo uses 60 seconds. Gemini then writes the full story and the complete voiceover script.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in Google AI Studio',
+    timestamp_seconds: 398,
+    content: <<~'CONTENT_5'.strip,
+Paste the full voiceover script into Google AI Studio's Add voiceover tool, pick a voice character, set the accent to American, the pace to Natural, and the speaking style to Newscaster, then click Run and download the audio.
+CONTENT_5
+    notes: 'AI Studio generates the narration for free. The download is a WAV file, so convert it to MP3 with any online converter before uploading it back to Gemini.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Render the Video from the Voiceover',
+    timestamp_seconds: 503,
+    content: 'Use this voiceover to generate the video.',
+    notes: 'Upload the MP3 voiceover in the same Gemini 4 Neon task and send this. Gemini generates the images, scenes, and animations and assembles the complete 3D explainer video. It takes a few minutes; do not interrupt the process.'
+  }
+].each do |attrs|
+  prompt = explainer_3d_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
 
