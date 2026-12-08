@@ -10,6 +10,10 @@
       <%= link_to 'Watch on YouTube ↗', @video.url, target: '_blank', rel: 'noopener noreferrer' %>
       &nbsp;·&nbsp;
       <%= watch_status_badge(@video.watch_status) %>
+      <% if @video.stars.present? %>
+        &nbsp;·&nbsp;
+        <%= star_rating_display(@video.stars) %>
+      <% end %>
       <% if @video.category.present? %>
         <%= link_to @video.category.name, category_path(@video.category), class: 'badge badge-category' %>
       <% end %>
@@ -77,6 +81,12 @@
                     <% end %>
                   </div>
                   <div class="row-actions">
+                    <% if prompt.content.present? %>
+                      <button type="button"
+                              class="btn btn-xs js-copy-prompt"
+                              data-copy-target="prompt-content-<%= prompt.id %>"
+                              aria-label="Copy <%= prompt.title %>">Copy</button>
+                    <% end %>
                     <%= link_to 'Edit', edit_prompt_path(prompt), class: 'btn btn-xs' %>
                     <%= button_to 'Delete',
                                   prompt_path(prompt),
@@ -89,9 +99,9 @@
 
                 <% if prompt.content.present? %>
                   <% if prompt.text? %>
-                    <pre class="prompt-code-block"><%= prompt.content %></pre>
+                    <pre id="prompt-content-<%= prompt.id %>" class="prompt-code-block"><%= prompt.content %></pre>
                   <% else %>
-                    <div class="prose-block"><%= prompt.content %></div>
+                    <div id="prompt-content-<%= prompt.id %>" class="prose-block"><%= prompt.content %></div>
                   <% end %>
                 <% end %>
 
@@ -158,6 +168,12 @@
           <dt>Category</dt>
           <dd><%= @video.category.present? ? link_to(@video.category.name, category_path(@video.category)) : 'Unassigned' %></dd>
 
+          <dt>Stars</dt>
+          <dd><%= star_rating_display(@video.stars) %></dd>
+
+          <dt>Watch Completed</dt>
+          <dd><%= @video.watch_completed_at.present? ? @video.watch_completed_at.strftime('%Y-%m-%d') : '—' %></dd>
+
           <dt>URL</dt>
           <dd><%= link_to @video.url, @video.url, target: '_blank', rel: 'noopener noreferrer' %></dd>
 
@@ -168,3 +184,61 @@
     </div>
   </div>
 </div>
+
+<% if @prompts.any? %>
+  <script>
+    (function() {
+      var buttons = document.querySelectorAll('.js-copy-prompt');
+      if (!buttons.length) return;
+
+      function setButtonLabel(button, label) {
+        if (button._copyResetTimer) {
+          clearTimeout(button._copyResetTimer);
+        }
+        button.textContent = label;
+        button._copyResetTimer = setTimeout(function() {
+          button.textContent = 'Copy';
+          button._copyResetTimer = null;
+        }, 1500);
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          var targetId = button.getAttribute('data-copy-target');
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+
+          var text = target.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+              setButtonLabel(button, 'Copied!');
+            }).catch(function() {
+              setButtonLabel(button, fallbackCopy(text) ? 'Copied!' : 'Copy failed');
+            });
+          } else {
+            setButtonLabel(button, fallbackCopy(text) ? 'Copied!' : 'Copy failed');
+          }
+        });
+      });
+    })();
+  </script>
+<% end %>

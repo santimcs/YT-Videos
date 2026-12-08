@@ -9,6 +9,7 @@ class VideosController < ApplicationController
     @channel_filter = params[:channel_id].to_s.strip
     @category_filter = params[:category_id].to_s.strip
     @watch_status_filter = params[:watch_status].to_s.strip
+    @stars_filter = params[:stars].to_s.strip
     @sort = params[:sort].presence || 'published'
 
     @videos = Video
@@ -17,6 +18,7 @@ class VideosController < ApplicationController
               .by_channel(@channel_filter)
               .by_category(@category_filter)
               .by_watch_status(@watch_status_filter)
+              .by_stars(@stars_filter)
               .sorted_by(@sort)
 
     @stats = {
@@ -137,7 +139,9 @@ class VideosController < ApplicationController
       :view_count,
       :like_count,
       :comment_count,
-      :watch_status
+      :watch_status,
+      :stars,
+      :watch_completed_at
     )
   end
 

@@ -100,23 +100,41 @@
 
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">Tracked Videos (<%= @channel.videos.count %>)</h2>
-        <%= link_to '+ Add Video', new_video_path(channel_id: @channel.id), class: 'btn btn-xs btn-primary' %>
+        <h2 class="card-title">Tracked Videos (<%= @video_filter == 'all' ? @total_videos_count : "#{@videos.size} of #{@total_videos_count}" %>)</h2>
+        <div class="page-actions">
+          <%= form_with url: channel_path(@channel), method: :get, local: true, html: { class: 'inline-form' } do %>
+            <%= select_tag :video_filter,
+                options_for_select([['All', 'all'], ['Not Completed', 'not_completed'], ['Completed', 'completed']], @video_filter),
+                id: 'video_filter',
+                class: 'select',
+                'aria-label': 'Filter tracked videos',
+                style: 'padding: 4px 8px; font-size: 12px; min-width: 130px;',
+                onchange: 'this.form.submit()' %>
+          <% end %>
+          <%= link_to '+ Add Video', new_video_path(channel_id: @channel.id), class: 'btn btn-xs btn-primary' %>
+        </div>
       </div>
       <div class="card-body">
-        <% if @channel.videos.any? %>
+        <% if @videos.any? %>
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            <% @channel.videos.sorted_by('published').each do |video| %>
+            <% @videos.each do |video| %>
               <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-color);">
-                <div style="font-weight: 600;">
-                  <%= link_to video.title, video_path(video) %>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <div style="font-weight: 600;">
+                    <%= link_to video.title, video_path(video) %>
+                  </div>
+                  <%= watch_status_badge(video.watch_status) %>
                 </div>
                 <div class="metric-sub">
-                  <%= video.formatted_duration %> · <%= format_compact_count(video.view_count) %> views · <%= pluralize(video.prompts.count, 'prompt') %>
+                  <%= video.formatted_duration %> · <%= video.published_at.present? ? video.published_at.strftime('%Y-%m-%d') : '—' %> · <%= format_compact_count(video.view_count) %> views · <%= pluralize(video.prompts.size, 'prompt') %>
                 </div>
               </div>
             <% end %>
           </div>
+        <% elsif @total_videos_count.positive? %>
+          <p class="metric-sub" style="margin-top: 0;">
+            No videos match the current filter. <%= link_to 'Show All', channel_path(@channel) %>
+          </p>
         <% else %>
           <p class="metric-sub" style="margin-top: 0;">
             No videos tracked for <strong><%= @channel.handle %></strong> yet.

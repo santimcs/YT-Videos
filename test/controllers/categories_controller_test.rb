@@ -14,6 +14,8 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     get categories_url
     assert_response :success
     assert_includes response.body, 'Google AI Studio'
+    assert_equal %w[Channels Videos Prompts Categories],
+                 css_select('nav.sidebar-nav a span:nth-of-type(2)').map { |node| node.text.strip }
 
     get categories_url, params: { q: 'Gemini' }
     assert_response :success

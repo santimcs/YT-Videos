@@ -42,6 +42,56 @@ class ChannelsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'show displays tracked video publish date between duration and views' do
+    @channel.videos.create!(
+      youtube_video_id: 'dQw4w9WgXcQ',
+      title: 'Dated Video',
+      duration_seconds: 375,
+      published_at: Time.zone.parse('2026-03-15 12:00:00 UTC'),
+      view_count: 12_300
+    )
+    @channel.videos.create!(
+      youtube_video_id: '9bZkp7q19f0',
+      title: 'Undated Video',
+      duration_seconds: 90,
+      published_at: nil,
+      view_count: 500
+    )
+
+    get channel_url(@channel)
+    assert_response :success
+    assert_includes response.body, '6:15 · 2026-03-15 · 12.3K views · 0 prompts'
+    assert_includes response.body, '1:30 · — · 500 views · 0 prompts'
+  end
+
+  test 'show filters tracked videos by all, not_completed, and completed' do
+    @channel.videos.create!(youtube_video_id: 'aaaaaaaaaaa', title: 'Queued Video', watch_status: 'to_watch')
+    @channel.videos.create!(youtube_video_id: 'bbbbbbbbbbb', title: 'Active Video', watch_status: 'watching')
+    @channel.videos.create!(youtube_video_id: 'ccccccccccc', title: 'Finished Video', watch_status: 'completed')
+
+    get channel_url(@channel)
+    assert_response :success
+    assert_includes response.body, 'Tracked Videos (3)'
+    assert_includes response.body, 'Queued Video'
+    assert_includes response.body, 'Active Video'
+    assert_includes response.body, 'Finished Video'
+    assert_select 'select#video_filter option[selected][value="all"]'
+
+    get channel_url(@channel, video_filter: 'not_completed')
+    assert_response :success
+    assert_includes response.body, 'Tracked Videos (2 of 3)'
+    assert_includes response.body, 'Queued Video'
+    assert_includes response.body, 'Active Video'
+    assert_not_includes response.body, 'Finished Video'
+
+    get channel_url(@channel, video_filter: 'completed')
+    assert_response :success
+    assert_includes response.body, 'Tracked Videos (1 of 3)'
+    assert_not_includes response.body, 'Queued Video'
+    assert_not_includes response.body, 'Active Video'
+    assert_includes response.body, 'Finished Video'
+  end
+
   test 'creates a channel manually when auto_fetch is off' do
     assert_difference('Channel.count', 1) do
       post channels_url, params: {

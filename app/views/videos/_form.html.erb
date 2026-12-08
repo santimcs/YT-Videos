@@ -65,6 +65,17 @@
         </div>
 
         <div class="form-field">
+          <%= f.label :stars, 'Stars', class: 'form-label' %>
+          <%= f.select :stars, [['Unrated', '']] + (1..5).map { |n| ["#{'★' * n}#{'☆' * (5 - n)} (#{n})", n] }, {}, class: 'select' %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :watch_completed_at, 'Watch Completed Date', class: 'form-label' %>
+          <%= f.date_field :watch_completed_at, value: video.watch_completed_at&.strftime('%Y-%m-%d'), class: 'input' %>
+          <span class="form-hint">Auto-filled when Watch Status is Completed; cleared otherwise.</span>
+        </div>
+
+        <div class="form-field">
           <%= f.label :url, 'Watch URL', class: 'form-label' %>
           <%= f.url_field :url, class: 'input', placeholder: 'https://www.youtube.com/watch?v=tk4Ljz9p-UI' %>
         </div>
@@ -198,6 +209,36 @@
       .finally(function() {
         btn.disabled = false;
       });
+    });
+  })();
+
+  (function() {
+    var statusEl = document.getElementById('video_watch_status');
+    var dateEl = document.getElementById('video_watch_completed_at');
+    if (!statusEl || !dateEl) return;
+
+    function todayLocalISO() {
+      var now = new Date();
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, '0');
+      var d = String(now.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    statusEl.addEventListener('change', function() {
+      if (statusEl.value === 'completed') {
+        if (!dateEl.value) {
+          dateEl.value = todayLocalISO();
+        }
+      } else {
+        dateEl.value = '';
+      }
+    });
+
+    dateEl.addEventListener('change', function() {
+      if (dateEl.value && statusEl.value !== 'completed') {
+        statusEl.value = 'completed';
+      }
     });
   })();
 </script>

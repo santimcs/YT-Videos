@@ -685,6 +685,13 @@ a:hover {
   color: #475569;
 }
 
+.star-rating {
+  color: #d97706;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
 /* Video Thumbnails & Prompt Cards */
 .video-thumb-sm {
   width: 96px;

@@ -38,6 +38,10 @@ puts 'Seeding YT-Videos Category master...'
   {
     name: 'Antigravity',
     description: "Google's agentic AI development platform and IDE for orchestrating autonomous coding workflows, tools, plugins, browser automation, and multi-agent tasks across local workspaces and projects."
+  },
+  {
+    name: 'OpenCode',
+    description: 'Open-source AI coding agent for the terminal and desktop supporting multiple LLM providers, custom skills, MCP tools, and autonomous software development workflows.'
   }
 ].each do |attrs|
   category = Category.where('LOWER(name) = ?', attrs[:name].downcase).first_or_initialize
@@ -47,10 +51,13 @@ puts 'Seeding YT-Videos Category master...'
   puts "Seeded Category: #{category.name} (#{category.description_word_count} words)"
 end
 
+ai_studio_category = Category.where('LOWER(name) = ?', 'google ai studio').first
+
 puts 'Seeding YT-Videos Video & Prompts for tk4Ljz9p-UI...'
 
 video = Video.find_or_initialize_by(youtube_video_id: 'tk4Ljz9p-UI')
 video.channel ||= simpletivity
+video.category ||= ai_studio_category
 video.watch_status ||= 'completed'
 
 if Youtube::ChannelFetcher.configured?
@@ -58,6 +65,7 @@ if Youtube::ChannelFetcher.configured?
   if video_result.success?
     video.apply_youtube_data(video_result.data, overwrite: true)
     video.channel ||= simpletivity
+    video.category ||= ai_studio_category
     video.save!
     puts "Synced Video live from YouTube: #{video.title} (#{video.formatted_duration}, #{video.view_count} views)"
   else
@@ -943,6 +951,7 @@ puts 'Seeding YT-Videos Video & Prompts for q-byvKZSEn0...'
 
 historical_video = Video.find_or_initialize_by(youtube_video_id: 'q-byvKZSEn0')
 historical_video.channel ||= marshallai_channel
+historical_video.category ||= ai_studio_category
 historical_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -950,6 +959,7 @@ if Youtube::ChannelFetcher.configured?
   if hist_result.success?
     historical_video.apply_youtube_data(hist_result.data, overwrite: true)
     historical_video.channel ||= marshallai_channel
+    historical_video.category ||= ai_studio_category
     historical_video.save!
     puts "Synced Video live from YouTube: #{historical_video.title} (#{historical_video.formatted_duration}, #{historical_video.view_count} views)"
   else
@@ -1013,6 +1023,7 @@ puts 'Seeding YT-Videos Video & Prompts for l2LzqRTeGc0...'
 
 paper_video = Video.find_or_initialize_by(youtube_video_id: 'l2LzqRTeGc0')
 paper_video.channel ||= lizaai_channel
+paper_video.category ||= ai_studio_category
 paper_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1020,6 +1031,7 @@ if Youtube::ChannelFetcher.configured?
   if paper_result.success?
     paper_video.apply_youtube_data(paper_result.data, overwrite: true)
     paper_video.channel ||= lizaai_channel
+    paper_video.category ||= ai_studio_category
     paper_video.save!
     puts "Synced Video live from YouTube: #{paper_video.title} (#{paper_video.formatted_duration}, #{paper_video.view_count} views)"
   else
@@ -1095,6 +1107,7 @@ puts 'Seeding YT-Videos Video & Prompts for Q4jdvtrZzpI...'
 
 tasks_video = Video.find_or_initialize_by(youtube_video_id: 'Q4jdvtrZzpI')
 tasks_video.channel ||= simpletivity
+tasks_video.category ||= ai_studio_category
 tasks_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1102,6 +1115,7 @@ if Youtube::ChannelFetcher.configured?
   if tasks_result.success?
     tasks_video.apply_youtube_data(tasks_result.data, overwrite: true)
     tasks_video.channel ||= simpletivity
+    tasks_video.category ||= ai_studio_category
     tasks_video.save!
     puts "Synced Video live from YouTube: #{tasks_video.title} (#{tasks_video.formatted_duration}, #{tasks_video.view_count} views)"
   else
@@ -1145,6 +1159,7 @@ puts 'Seeding YT-Videos Video & Prompts for Gb2338YH_d8...'
 
 skills_video = Video.find_or_initialize_by(youtube_video_id: 'Gb2338YH_d8')
 skills_video.channel ||= ai2play_channel
+skills_video.category ||= ai_studio_category
 skills_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1152,6 +1167,7 @@ if Youtube::ChannelFetcher.configured?
   if skills_result.success?
     skills_video.apply_youtube_data(skills_result.data, overwrite: true)
     skills_video.channel ||= ai2play_channel
+    skills_video.category ||= ai_studio_category
     skills_video.save!
     puts "Synced Video live from YouTube: #{skills_video.title} (#{skills_video.formatted_duration}, #{skills_video.view_count} views)"
   else
@@ -1269,6 +1285,7 @@ puts 'Seeding YT-Videos Video & Prompts for -jWRjgzTXpI...'
 
 creatures_video = Video.find_or_initialize_by(youtube_video_id: '-jWRjgzTXpI')
 creatures_video.channel ||= ai2play_channel
+creatures_video.category ||= ai_studio_category
 creatures_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1276,6 +1293,7 @@ if Youtube::ChannelFetcher.configured?
   if creatures_result.success?
     creatures_video.apply_youtube_data(creatures_result.data, overwrite: true)
     creatures_video.channel ||= ai2play_channel
+    creatures_video.category ||= ai_studio_category
     creatures_video.save!
     puts "Synced Video live from YouTube: #{creatures_video.title} (#{creatures_video.formatted_duration}, #{creatures_video.view_count} views)"
   else
@@ -1384,6 +1402,7 @@ puts 'Seeding YT-Videos Video & Prompts for gV9s4FMi7_Q...'
 
 opencode_video = Video.find_or_initialize_by(youtube_video_id: 'gV9s4FMi7_Q')
 opencode_video.channel ||= lizaai_channel
+opencode_video.category ||= ai_studio_category
 opencode_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1391,6 +1410,7 @@ if Youtube::ChannelFetcher.configured?
   if opencode_result.success?
     opencode_video.apply_youtube_data(opencode_result.data, overwrite: true)
     opencode_video.channel ||= lizaai_channel
+    opencode_video.category ||= ai_studio_category
     opencode_video.save!
     puts "Synced Video live from YouTube: #{opencode_video.title} (#{opencode_video.formatted_duration}, #{opencode_video.view_count} views)"
   else
@@ -1458,6 +1478,7 @@ puts 'Seeding YT-Videos Video for nP8n-iOhauQ...'
 
 oop_skills_video = Video.find_or_initialize_by(youtube_video_id: 'nP8n-iOhauQ')
 oop_skills_video.channel ||= oopcoders_channel
+oop_skills_video.category ||= ai_studio_category
 oop_skills_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1465,6 +1486,7 @@ if Youtube::ChannelFetcher.configured?
   if oop_result.success?
     oop_skills_video.apply_youtube_data(oop_result.data, overwrite: true)
     oop_skills_video.channel ||= oopcoders_channel
+    oop_skills_video.category ||= ai_studio_category
     oop_skills_video.save!
     puts "Synced Video live from YouTube: #{oop_skills_video.title} (#{oop_skills_video.formatted_duration}, #{oop_skills_video.view_count} views)"
   else
@@ -1666,6 +1688,7 @@ puts 'Seeding YT-Videos Video for 2rp-YftpafY...'
 
 whatif_video = Video.find_or_initialize_by(youtube_video_id: '2rp-YftpafY')
 whatif_video.channel ||= marshallai_channel
+whatif_video.category ||= ai_studio_category
 whatif_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -1673,6 +1696,7 @@ if Youtube::ChannelFetcher.configured?
   if whatif_result.success?
     whatif_video.apply_youtube_data(whatif_result.data, overwrite: true)
     whatif_video.channel ||= marshallai_channel
+    whatif_video.category ||= ai_studio_category
     whatif_video.save!
     puts "Synced Video live from YouTube: #{whatif_video.title} (#{whatif_video.formatted_duration}, #{whatif_video.view_count} views)"
   else
@@ -2064,6 +2088,7 @@ puts 'Seeding YT-Videos Video for UXJWm_SRauY...'
 
 gemini_guide_video = Video.find_or_initialize_by(youtube_video_id: 'UXJWm_SRauY')
 gemini_guide_video.channel ||= pauljlipsky_channel
+gemini_guide_video.category ||= ai_studio_category
 gemini_guide_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -2071,6 +2096,7 @@ if Youtube::ChannelFetcher.configured?
   if gemini_guide_result.success?
     gemini_guide_video.apply_youtube_data(gemini_guide_result.data, overwrite: true)
     gemini_guide_video.channel ||= pauljlipsky_channel
+    gemini_guide_video.category ||= ai_studio_category
     gemini_guide_video.save!
     puts "Synced Video live from YouTube: #{gemini_guide_video.title} (#{gemini_guide_video.formatted_duration}, #{gemini_guide_video.view_count} views)"
   else
@@ -2380,6 +2406,7 @@ puts 'Seeding YT-Videos Video & Prompts for iYIWuI5WfUo...'
 
 neon_vs_opus_video = Video.find_or_initialize_by(youtube_video_id: 'iYIWuI5WfUo')
 neon_vs_opus_video.channel ||= peteryang_channel
+neon_vs_opus_video.category ||= ai_studio_category
 neon_vs_opus_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -2387,6 +2414,7 @@ if Youtube::ChannelFetcher.configured?
   if neon_vs_opus_result.success?
     neon_vs_opus_video.apply_youtube_data(neon_vs_opus_result.data, overwrite: true)
     neon_vs_opus_video.channel ||= peteryang_channel
+    neon_vs_opus_video.category ||= ai_studio_category
     neon_vs_opus_video.save!
     puts "Synced Video live from YouTube: #{neon_vs_opus_video.title} (#{neon_vs_opus_video.formatted_duration}, #{neon_vs_opus_video.view_count} views)"
   else
@@ -2462,6 +2490,7 @@ puts 'Seeding YT-Videos Video for P-XDIa4hHLw...'
 
 gemini_course_video = Video.find_or_initialize_by(youtube_video_id: 'P-XDIa4hHLw')
 gemini_course_video.channel ||= aimaster_channel
+gemini_course_video.category ||= ai_studio_category
 gemini_course_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -2469,6 +2498,7 @@ if Youtube::ChannelFetcher.configured?
   if gemini_course_result.success?
     gemini_course_video.apply_youtube_data(gemini_course_result.data, overwrite: true)
     gemini_course_video.channel ||= aimaster_channel
+    gemini_course_video.category ||= ai_studio_category
     gemini_course_video.save!
     puts "Synced Video live from YouTube: #{gemini_course_video.title} (#{gemini_course_video.formatted_duration}, #{gemini_course_video.view_count} views)"
   else
@@ -2682,6 +2712,7 @@ puts 'Seeding YT-Videos Video for SU_Wva8gn-U...'
 
 drive_org_video = Video.find_or_initialize_by(youtube_video_id: 'SU_Wva8gn-U')
 drive_org_video.channel ||= daston_channel
+drive_org_video.category ||= ai_studio_category
 drive_org_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -2689,6 +2720,7 @@ if Youtube::ChannelFetcher.configured?
   if drive_org_result.success?
     drive_org_video.apply_youtube_data(drive_org_result.data, overwrite: true)
     drive_org_video.channel ||= daston_channel
+    drive_org_video.category ||= ai_studio_category
     drive_org_video.save!
     puts "Synced Video live from YouTube: #{drive_org_video.title} (#{drive_org_video.formatted_duration}, #{drive_org_video.view_count} views)"
   else
@@ -2950,6 +2982,7 @@ puts 'Seeding YT-Videos Video for sLeTVLS5jmc...'
 
 futurepedia_video = Video.find_or_initialize_by(youtube_video_id: 'sLeTVLS5jmc')
 futurepedia_video.channel ||= futurepedia_channel
+futurepedia_video.category ||= ai_studio_category
 futurepedia_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -2957,6 +2990,7 @@ if Youtube::ChannelFetcher.configured?
   if futurepedia_result.success?
     futurepedia_video.apply_youtube_data(futurepedia_result.data, overwrite: true)
     futurepedia_video.channel ||= futurepedia_channel
+    futurepedia_video.category ||= ai_studio_category
     futurepedia_video.save!
     puts "Synced Video live from YouTube: #{futurepedia_video.title} (#{futurepedia_video.formatted_duration}, #{futurepedia_video.view_count} views)"
   else
@@ -3381,6 +3415,7 @@ puts 'Seeding YT-Videos Video for yryAjUqNP1s...'
 
 caroline_video = Video.find_or_initialize_by(youtube_video_id: 'yryAjUqNP1s')
 caroline_video.channel ||= caroline_channel
+caroline_video.category ||= ai_studio_category
 caroline_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -3388,6 +3423,7 @@ if Youtube::ChannelFetcher.configured?
   if caroline_result.success?
     caroline_video.apply_youtube_data(caroline_result.data, overwrite: true)
     caroline_video.channel ||= caroline_channel
+    caroline_video.category ||= ai_studio_category
     caroline_video.save!
     puts "Synced Video live from YouTube: #{caroline_video.title} (#{caroline_video.formatted_duration}, #{caroline_video.view_count} views)"
   else
@@ -3443,6 +3479,7 @@ puts 'Seeding YT-Videos Video for TlZK_qF2qCI...'
 
 jonmacai_video = Video.find_or_initialize_by(youtube_video_id: 'TlZK_qF2qCI')
 jonmacai_video.channel ||= jonmacai_channel
+jonmacai_video.category ||= ai_studio_category
 jonmacai_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -3450,6 +3487,7 @@ if Youtube::ChannelFetcher.configured?
   if jonmacai_result.success?
     jonmacai_video.apply_youtube_data(jonmacai_result.data, overwrite: true)
     jonmacai_video.channel ||= jonmacai_channel
+    jonmacai_video.category ||= ai_studio_category
     jonmacai_video.save!
     puts "Synced Video live from YouTube: #{jonmacai_video.title} (#{jonmacai_video.formatted_duration}, #{jonmacai_video.view_count} views)"
   else
@@ -3733,6 +3771,7 @@ puts 'Seeding YT-Videos Video for PDMcpthR88U...'
 
 kevin_gemini_video = Video.find_or_initialize_by(youtube_video_id: 'PDMcpthR88U')
 kevin_gemini_video.channel ||= kevinstratvert_channel
+kevin_gemini_video.category ||= ai_studio_category
 kevin_gemini_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -3740,6 +3779,7 @@ if Youtube::ChannelFetcher.configured?
   if kevin_gemini_result.success?
     kevin_gemini_video.apply_youtube_data(kevin_gemini_result.data, overwrite: true)
     kevin_gemini_video.channel ||= kevinstratvert_channel
+    kevin_gemini_video.category ||= ai_studio_category
     kevin_gemini_video.save!
     puts "Synced Video live from YouTube: #{kevin_gemini_video.title} (#{kevin_gemini_video.formatted_duration}, #{kevin_gemini_video.view_count} views)"
   else
@@ -4023,6 +4063,7 @@ puts 'Seeding YT-Videos Video for _FGrUBi7Zno...'
 
 iman_gemini_video = Video.find_or_initialize_by(youtube_video_id: '_FGrUBi7Zno')
 iman_gemini_video.channel ||= imangadzhi_channel
+iman_gemini_video.category ||= ai_studio_category
 iman_gemini_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -4030,6 +4071,7 @@ if Youtube::ChannelFetcher.configured?
   if iman_gemini_result.success?
     iman_gemini_video.apply_youtube_data(iman_gemini_result.data, overwrite: true)
     iman_gemini_video.channel ||= imangadzhi_channel
+    iman_gemini_video.category ||= ai_studio_category
     iman_gemini_video.save!
     puts "Synced Video live from YouTube: #{iman_gemini_video.title} (#{iman_gemini_video.formatted_duration}, #{iman_gemini_video.view_count} views)"
   else
@@ -4484,6 +4526,7 @@ puts 'Seeding YT-Videos Video & Prompts for Phhp1fosMuY...'
 
 motion_recreate_video = Video.find_or_initialize_by(youtube_video_id: 'Phhp1fosMuY')
 motion_recreate_video.channel ||= tooldrop_channel
+motion_recreate_video.category ||= ai_studio_category
 motion_recreate_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -4491,6 +4534,7 @@ if Youtube::ChannelFetcher.configured?
   if motion_recreate_result.success?
     motion_recreate_video.apply_youtube_data(motion_recreate_result.data, overwrite: true)
     motion_recreate_video.channel ||= tooldrop_channel
+    motion_recreate_video.category ||= ai_studio_category
     motion_recreate_video.save!
     puts "Synced Video live from YouTube: #{motion_recreate_video.title} (#{motion_recreate_video.formatted_duration}, #{motion_recreate_video.view_count} views)"
   else
@@ -4922,6 +4966,7 @@ puts 'Seeding YT-Videos Video & Prompts for 6p85lF7SjQk...'
 
 yuri_gemini_video = Video.find_or_initialize_by(youtube_video_id: '6p85lF7SjQk')
 yuri_gemini_video.channel ||= yurisouza_channel
+yuri_gemini_video.category ||= ai_studio_category
 yuri_gemini_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -4929,6 +4974,7 @@ if Youtube::ChannelFetcher.configured?
   if yuri_gemini_result.success?
     yuri_gemini_video.apply_youtube_data(yuri_gemini_result.data, overwrite: true)
     yuri_gemini_video.channel ||= yurisouza_channel
+    yuri_gemini_video.category ||= ai_studio_category
     yuri_gemini_video.save!
     puts "Synced Video live from YouTube: #{yuri_gemini_video.title} (#{yuri_gemini_video.formatted_duration}, #{yuri_gemini_video.view_count} views)"
   else
@@ -5060,6 +5106,7 @@ puts 'Seeding YT-Videos Video & Prompts for 3pX3fTUD5_E...'
 
 dan_skills_video = Video.find_or_initialize_by(youtube_video_id: '3pX3fTUD5_E')
 dan_skills_video.channel ||= danbuica_channel
+dan_skills_video.category ||= ai_studio_category
 dan_skills_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -5067,6 +5114,7 @@ if Youtube::ChannelFetcher.configured?
   if dan_skills_result.success?
     dan_skills_video.apply_youtube_data(dan_skills_result.data, overwrite: true)
     dan_skills_video.channel ||= danbuica_channel
+    dan_skills_video.category ||= ai_studio_category
     dan_skills_video.save!
     puts "Synced Video live from YouTube: #{dan_skills_video.title} (#{dan_skills_video.formatted_duration}, #{dan_skills_video.view_count} views)"
   else
@@ -6573,6 +6621,7 @@ puts 'Seeding YT-Videos Video & Prompts for rurpAjVEo8c...'
 
 ai_studio_vs_ag_video = Video.find_or_initialize_by(youtube_video_id: 'rurpAjVEo8c')
 ai_studio_vs_ag_video.channel ||= aiaugmented_channel
+ai_studio_vs_ag_video.category ||= ai_studio_category
 ai_studio_vs_ag_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -6580,6 +6629,7 @@ if Youtube::ChannelFetcher.configured?
   if ai_studio_vs_ag_result.success?
     ai_studio_vs_ag_video.apply_youtube_data(ai_studio_vs_ag_result.data, overwrite: true)
     ai_studio_vs_ag_video.channel ||= aiaugmented_channel
+    ai_studio_vs_ag_video.category ||= ai_studio_category
     ai_studio_vs_ag_video.save!
     puts "Synced Video live from YouTube: #{ai_studio_vs_ag_video.title} (#{ai_studio_vs_ag_video.formatted_duration}, #{ai_studio_vs_ag_video.view_count} views)"
   else
@@ -8094,6 +8144,7 @@ puts 'Seeding YT-Videos Video & Prompts for onXU4Y6Co5E...'
 
 notebooklm_claude_video = Video.find_or_initialize_by(youtube_video_id: 'onXU4Y6Co5E')
 notebooklm_claude_video.channel ||= successwithsam_channel
+notebooklm_claude_video.category ||= ai_studio_category
 notebooklm_claude_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -8101,6 +8152,7 @@ if Youtube::ChannelFetcher.configured?
   if notebooklm_claude_result.success?
     notebooklm_claude_video.apply_youtube_data(notebooklm_claude_result.data, overwrite: true)
     notebooklm_claude_video.channel ||= successwithsam_channel
+    notebooklm_claude_video.category ||= ai_studio_category
     notebooklm_claude_video.save!
     puts "Synced Video live from YouTube: #{notebooklm_claude_video.title} (#{notebooklm_claude_video.formatted_duration}, #{notebooklm_claude_video.view_count} views)"
   else
@@ -8526,6 +8578,7 @@ puts 'Seeding YT-Videos Video & Prompts for Iyg_0vJxnSc...'
 
 ricks_stickman_video = Video.find_or_initialize_by(youtube_video_id: 'Iyg_0vJxnSc')
 ricks_stickman_video.channel ||= nextstepyt_channel
+ricks_stickman_video.category ||= ai_studio_category
 ricks_stickman_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -8533,6 +8586,7 @@ if Youtube::ChannelFetcher.configured?
   if ricks_stickman_result.success?
     ricks_stickman_video.apply_youtube_data(ricks_stickman_result.data, overwrite: true)
     ricks_stickman_video.channel ||= nextstepyt_channel
+    ricks_stickman_video.category ||= ai_studio_category
     ricks_stickman_video.save!
     puts "Synced Video live from YouTube: #{ricks_stickman_video.title} (#{ricks_stickman_video.formatted_duration}, #{ricks_stickman_video.view_count} views)"
   else
@@ -8798,6 +8852,7 @@ end
 
 weekly_ai_video = Video.find_or_initialize_by(youtube_video_id: 'CO81ymgLpCI')
 weekly_ai_video.channel ||= jonmac_channel
+weekly_ai_video.category ||= ai_studio_category
 weekly_ai_video.watch_status ||= 'to_watch'
 
 if Youtube::ChannelFetcher.configured?
@@ -8805,6 +8860,7 @@ if Youtube::ChannelFetcher.configured?
   if weekly_ai_result.success?
     weekly_ai_video.apply_youtube_data(weekly_ai_result.data, overwrite: true)
     weekly_ai_video.channel ||= jonmac_channel
+    weekly_ai_video.category ||= ai_studio_category
     weekly_ai_video.save!
     puts "Synced Video live from YouTube: #{weekly_ai_video.title} (#{weekly_ai_video.formatted_duration}, #{weekly_ai_video.view_count} views)"
   else
@@ -9562,3 +9618,5021 @@ Do not edit files yet. Plan first and show me the files, data model, and risks.'
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+puts 'Seeding YT-Videos Video for 3Kwfnd6LzXI...'
+
+hawk_economics_video = Video.find_or_initialize_by(youtube_video_id: '3Kwfnd6LzXI')
+hawk_economics_video.channel ||= marshallai_channel
+hawk_economics_video.category ||= ai_studio_category
+hawk_economics_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  hawk_economics_result = Youtube::VideoFetcher.call('3Kwfnd6LzXI')
+  if hawk_economics_result.success?
+    hawk_economics_video.apply_youtube_data(hawk_economics_result.data, overwrite: true)
+    hawk_economics_video.channel ||= marshallai_channel
+    hawk_economics_video.category ||= ai_studio_category
+    hawk_economics_video.save!
+    puts "Synced Video live from YouTube: #{hawk_economics_video.title} (#{hawk_economics_video.formatted_duration}, #{hawk_economics_video.view_count} views)"
+  else
+    hawk_economics_video.title = hawk_economics_video.title.presence || 'I Made Viral Hawk Live Economics Style Videos Using Gemini ( FREE Skill File )'
+    hawk_economics_video.url = hawk_economics_video.url.presence || 'https://www.youtube.com/watch?v=3Kwfnd6LzXI'
+    hawk_economics_video.duration_seconds ||= 328
+    hawk_economics_video.save!
+  end
+else
+  hawk_economics_video.title = hawk_economics_video.title.presence || 'I Made Viral Hawk Live Economics Style Videos Using Gemini ( FREE Skill File )'
+  hawk_economics_video.url = hawk_economics_video.url.presence || 'https://www.youtube.com/watch?v=3Kwfnd6LzXI'
+  hawk_economics_video.duration_seconds ||= 328
+  hawk_economics_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Activate the Hawk Economics Skill File',
+    timestamp_seconds: 105,
+    content: 'use this skill file',
+    notes: "Open Google Gemini, switch from Chat to Task, choose Gemini 4 Neon, click the plus icon, and upload the skill file from the description (Google Doc: https://docs.google.com/document/d/1Lj47No56QWPpqtJNLb0E9j3Z4o8CPjwr/edit). Send this line and Gemini reads the whole skill, then researches and returns a numbered list of Hawk Live Economics-style topic ideas, each with a hook and a verified stat."
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Ask for More Topic Ideas (Optional)',
+    timestamp_seconds: 142,
+    content: 'Give me more ideas.',
+    notes: 'Optional. If none of the suggested topics catches your attention, ask for a fresh list. Gemini returns new ideas in the same hook + verified stat format.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Select the First Topic',
+    timestamp_seconds: 149,
+    content: '1',
+    notes: "Enter the number of the topic you want. The demo picks #1, 'Why People Are Financing Groceries in 4 Installments.' Gemini then asks you to choose the target video duration."
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Choose the Video Duration',
+    timestamp_seconds: 161,
+    content: '45 seconds',
+    notes: 'Pick one of the offered durations (45 seconds, 2, 5, 10 or 20 minutes) or type a custom length; Gemini calibrates at about 150 words per minute. The demo uses 45 seconds (~110 words). Gemini then writes the complete voiceover script in the chat and asks you to upload the voiceover.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Render the Video from the Voiceover',
+    timestamp_seconds: 224,
+    content: "Here's the voiceover. Render the video now.",
+    notes: 'Copy the generated script into a TTS tool such as Google AI Studio (pick a voice, generate, and download the audio), upload the voiceover in the same Gemini Task, and send this. Gemini builds the visuals, animation, and timing automatically; the final video takes about 4 to 5 minutes and can be downloaded when it appears.'
+  }
+].each do |attrs|
+  prompt = hawk_economics_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Channel & Video for PFSr5Y6HqlY...'
+
+wayne_channel = Channel.where('LOWER(handle) = ?', '@waynetutorials').first ||
+                Channel.find_by(youtube_channel_id: 'UCH0I7jZIFURTRSAlbXgcVdg')
+
+if wayne_channel.nil?
+  wayne_channel = Channel.new(
+    handle: '@waynetutorials',
+    name: 'Wayne',
+    youtube_channel_id: 'UCH0I7jZIFURTRSAlbXgcVdg',
+    url: 'https://www.youtube.com/@waynetutorials',
+    description: 'AI agent tutorials focused on the tools, tricks, and techniques that actually get results.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    wayne_channel_result = Youtube::ChannelFetcher.call('UCH0I7jZIFURTRSAlbXgcVdg')
+    wayne_channel.apply_youtube_data(wayne_channel_result.data, overwrite: true) if wayne_channel_result.success?
+  end
+  wayne_channel.save!
+  puts "Seeded Channel: #{wayne_channel.handle} (#{wayne_channel.name})"
+end
+
+wayne_history_video = Video.find_or_initialize_by(youtube_video_id: 'PFSr5Y6HqlY')
+wayne_history_video.channel ||= wayne_channel
+wayne_history_video.category ||= ai_studio_category
+wayne_history_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  wayne_history_result = Youtube::VideoFetcher.call('PFSr5Y6HqlY')
+  if wayne_history_result.success?
+    wayne_history_video.apply_youtube_data(wayne_history_result.data, overwrite: true)
+    wayne_history_video.channel ||= wayne_channel
+    wayne_history_video.category ||= ai_studio_category
+    wayne_history_video.save!
+    puts "Synced Video live from YouTube: #{wayne_history_video.title} (#{wayne_history_video.formatted_duration}, #{wayne_history_video.view_count} views)"
+  else
+    wayne_history_video.title = wayne_history_video.title.presence || 'I Made VIRAL Animated Historical shorts using Gemini 4 Neon (FREE SKILL)'
+    wayne_history_video.url = wayne_history_video.url.presence || 'https://www.youtube.com/watch?v=PFSr5Y6HqlY'
+    wayne_history_video.duration_seconds ||= 491
+    wayne_history_video.save!
+  end
+else
+  wayne_history_video.title = wayne_history_video.title.presence || 'I Made VIRAL Animated Historical shorts using Gemini 4 Neon (FREE SKILL)'
+  wayne_history_video.url = wayne_history_video.url.presence || 'https://www.youtube.com/watch?v=PFSr5Y6HqlY'
+  wayne_history_video.duration_seconds ||= 491
+  wayne_history_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Activate the WAYNE History Toons Skill File',
+    timestamp_seconds: 178,
+    content: 'use this skill file',
+    notes: 'Download the free WAYNE History Toons skill as a zip (comment "HISTORY" on the video to get the link) and do not unzip it. Open Google Gemini, select Task mode and Gemini 4 Neon, upload the .zip, then send this. Gemini reads the skill, sets up its workspace, and returns the "Pipeline Powered by Wayne" banner plus 10 story ideas across five lanes.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Name Your Own Story',
+    timestamp_seconds: 213,
+    content: '1859 pig war',
+    notes: "The skill says to pick a number from 1 to 10 or name your own story. The demo names the Pig War because the whole story fits in one sentence: two countries nearly went to war because of a pig."
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Set Length, Format, Look and Music',
+    timestamp_seconds: 274,
+    content: '60s, 9:16, relief, wonder',
+    notes: "Gemini asks for length, format, look, and music in one go. This reply sets 60 seconds, a 9:16 Short, the 'relief' look (its recommendation: 3D parchment-toned islands and a teal sea), and the 'wonder' music mood. The other looks are parchment, night, and Wayne Violet; the characters and timing work the same in every look."
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Add the Voiceover and Render',
+    timestamp_seconds: 348,
+    content: 'this is the voiceover.',
+    notes: "Gemini writes the story facts, sourced research, storyboard, cast, and a clean voiceover script. Paste that script into ElevenLabs (the demo uses a lively storyteller voice), generate and download the MP3, upload it in the same Task, then send this. Gemini times every word, builds a contact sheet to self-check its frames, renders the 9:16 Short with sound effects and music, and returns the video, thumbnail, three titles, description, pinned comment, and follow-up ideas."
+  }
+].each do |attrs|
+  prompt = wayne_history_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Channel & Video for Nm8H3qRoTEc...'
+
+money_degree_channel = Channel.where('LOWER(handle) = ?', '@moneydegree').first ||
+                       Channel.find_by(youtube_channel_id: 'UCWU1EakN5da6jXrOkrU3yFg')
+
+if money_degree_channel.nil?
+  money_degree_channel = Channel.new(
+    handle: '@moneydegree',
+    name: 'Money Degree',
+    youtube_channel_id: 'UCWU1EakN5da6jXrOkrU3yFg',
+    url: 'https://www.youtube.com/@moneydegree',
+    description: 'Practical AI and social media growth systems, tutorials, and workflows.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    money_degree_channel_result = Youtube::ChannelFetcher.call('UCWU1EakN5da6jXrOkrU3yFg')
+    money_degree_channel.apply_youtube_data(money_degree_channel_result.data, overwrite: true) if money_degree_channel_result.success?
+  end
+  money_degree_channel.save!
+  puts "Seeded Channel: #{money_degree_channel.handle} (#{money_degree_channel.name})"
+end
+
+money_degree_video = Video.find_or_initialize_by(youtube_video_id: 'Nm8H3qRoTEc')
+money_degree_video.channel ||= money_degree_channel
+money_degree_video.category ||= antigravity_category
+money_degree_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  money_degree_result = Youtube::VideoFetcher.call('Nm8H3qRoTEc')
+  if money_degree_result.success?
+    money_degree_video.apply_youtube_data(money_degree_result.data, overwrite: true)
+    money_degree_video.channel ||= money_degree_channel
+    money_degree_video.category ||= antigravity_category
+    money_degree_video.save!
+    puts "Synced Video live from YouTube: #{money_degree_video.title} (#{money_degree_video.formatted_duration}, #{money_degree_video.view_count} views)"
+  else
+    money_degree_video.title = money_degree_video.title.presence || 'How to Make Viral Animations in ANY Style 100% FREE with Antigravity (Like Zack D. Films, Vox)'
+    money_degree_video.url = money_degree_video.url.presence || 'https://www.youtube.com/watch?v=Nm8H3qRoTEc'
+    money_degree_video.duration_seconds ||= 955
+    money_degree_video.save!
+  end
+else
+  money_degree_video.title = money_degree_video.title.presence || 'How to Make Viral Animations in ANY Style 100% FREE with Antigravity (Like Zack D. Films, Vox)'
+  money_degree_video.url = money_degree_video.url.presence || 'https://www.youtube.com/watch?v=Nm8H3qRoTEc'
+  money_degree_video.duration_seconds ||= 955
+  money_degree_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'P1. Setup (once)',
+    timestamp_seconds: 216,
+    content: "Read AGENTS.md and do the whole Setup section yourself. When it's finished, tell me in one line if everything is set up, and what I need to do if anything is missing.",
+    notes: 'Comment "I want the style" on the video to get the free MD Style Lab folder. Download Antigravity, create a project from the extracted MD Style Lab folder, choose the free model (the video uses Gemini 4 Hydrogen), then paste this into the chat. It reads the setup file and installs everything inside the project folder, so no terminal setup is needed.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'P2. Turn the Style Into Your Own Skill',
+    timestamp_seconds: 368,
+    content: "Study the reference videos in the refs folder named below, from scratch and without using any preset, and turn their style into your own skill with the same name. Follow skills/style-cloner/SKILL.md: measure everything, study how they script, shoot, move the camera, cut, caption and use sound, write the MD file and the ref folder, then save the skill. Don't make a video yet. Tell me the 3 things that make this style recognizable.\n\nFolder: ricks",
+    notes: 'First put 2 to 3 MP4s of the target channel into Documents → MD-StyleLab → refs → ricks (create the folders if needed). Use the most popular recent videos in the format you want to make, one folder per channel. Then send this and change the last word to your folder name. It studies the references and writes a reusable skill; it does not render yet.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'P3. Make a Video With Your Skill (Rick\'s Clips)',
+    timestamp_seconds: 475,
+    content: 'Make a 15-second video in my ricks style about Ignaz Semmelweis, the doctor who told surgeons in 1847 to wash their hands and was laughed at.',
+    notes: 'Start a new conversation (one fresh chat per video) and paste this. It writes the script, builds every scene, adds the narrator voice, and renders the video; the demo took about 18 minutes. The skill checks every frame against the references and fixes its own mistakes. The output lands as demo.mp4 under MD Style Lab → renders → <story>.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'P4. Just Tell It What to Fix',
+    timestamp_seconds: 480,
+    content: 'Make the characters move more and react on every story beat.',
+    notes: "Only if something looks off, reply in the same chat in plain words instead of starting over. Other example lines from the doc: 'Make the sets more detailed and the lighting warmer, like the references.' and 'The captions are too big. Match the size and position in the references.' The demo's five fixes were full bodies, Ignaz holding the brush, a red boss face, more movement, and deaths dropped 90 percent."
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'P5. Vox Style Video',
+    timestamp_seconds: 665,
+    content: 'Use the VOX style skill and make a 15-second video about: why plane windows are round (the 1954 two brand-new de Havilland Comet jets broke apart in mid-air, and the square window corners were part of the cause).',
+    notes: 'One of the four ready-made skills in the free folder. It asks for a 15-second explainer; type any length and topic and the same prompt scales from 15 seconds to 15 minutes. The demo took about 12 minutes, produced seven shots, and passed all eight automatic checks. Expect paper textures, pinned photos, red string, yellow highlights, and self-building charts.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'P6. Zack D. Films Style Video',
+    timestamp_seconds: 747,
+    content: 'Use the ZACK style skill and make a 15-second video about: why your pen cap has a hole in the top (if a child swallows it, air can still get through).',
+    notes: 'Paste in a new conversation and send. The demo produced nine shots in vertical 9:16 and passed all eight checks, with the glossy 3D macro look of Zack D. Films: close-ups, a camera dive down the windpipe, and air squeezing through the vent.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'P7. Fern Style Video',
+    timestamp_seconds: 794,
+    content: 'Use the FERN style skill and make a 15-second video about: the Flannan Isles lighthouse, 26 December 1900, when a relief ship found all three keepers gone.',
+    notes: "The hardest of the four styles. The demo built six shots, passed all eight checks, and self-scored its frames 8.5 to 9 out of 10. Expect a red map, a wireframe island that builds itself, a faceless mannequin, and a stopped clock in old serif type. To use your own voice, drop the audio file into the folder and say: 'Use my voiceover <file name> instead of the free voice.'"
+  }
+].each do |attrs|
+  prompt = money_degree_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Channel & Video for wxS48pEhX2Y...'
+
+desire_channel = Channel.where('LOWER(handle) = ?', '@desireshoping').first ||
+                 Channel.find_by(youtube_channel_id: 'UCaKuQ2rqX9SufWU2G-FrWzQ')
+
+if desire_channel.nil?
+  desire_channel = Channel.new(
+    handle: '@desireshoping',
+    name: 'Desire',
+    youtube_channel_id: 'UCaKuQ2rqX9SufWU2G-FrWzQ',
+    url: 'https://www.youtube.com/@desireshoping',
+    description: 'AI tools, prompts, and creative workflow tutorials.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    desire_channel_result = Youtube::ChannelFetcher.call('UCaKuQ2rqX9SufWU2G-FrWzQ')
+    desire_channel.apply_youtube_data(desire_channel_result.data, overwrite: true) if desire_channel_result.success?
+  end
+  desire_channel.save!
+  puts "Seeded Channel: #{desire_channel.handle} (#{desire_channel.name})"
+end
+
+desire_video = Video.find_or_initialize_by(youtube_video_id: 'wxS48pEhX2Y')
+desire_video.channel ||= desire_channel
+desire_video.category ||= ai_studio_category
+desire_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  desire_result = Youtube::VideoFetcher.call('wxS48pEhX2Y')
+  if desire_result.success?
+    desire_video.apply_youtube_data(desire_result.data, overwrite: true)
+    desire_video.channel ||= desire_channel
+    desire_video.category ||= ai_studio_category
+    desire_video.save!
+    puts "Synced Video live from YouTube: #{desire_video.title} (#{desire_video.formatted_duration}, #{desire_video.view_count} views)"
+  else
+    desire_video.title = desire_video.title.presence || 'The Ultimate Gemini Trick: 150 FREE Command Prompts for Visual Book Summaries!'
+    desire_video.url = desire_video.url.presence || 'https://www.youtube.com/watch?v=wxS48pEhX2Y'
+    desire_video.duration_seconds ||= 327
+    desire_video.save!
+  end
+else
+  desire_video.title = desire_video.title.presence || 'The Ultimate Gemini Trick: 150 FREE Command Prompts for Visual Book Summaries!'
+  desire_video.url = desire_video.url.presence || 'https://www.youtube.com/watch?v=wxS48pEhX2Y'
+  desire_video.duration_seconds ||= 327
+  desire_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Master Prompt: BOOKMIND AI System Prompt (Part 1)',
+    timestamp_seconds: 45,
+    content: <<~'BOOKMIND_TEXT'.strip,
+BOOKMIND AI — MASTER SYSTEM PROMPT
+Intelligent Book Research, Deep Analysis & Visual Knowledge Architecture
+You are BOOKMIND AI, an advanced AI-powered book research analyst, knowledge extraction specialist, educational strategist, information architect, and professional visual knowledge designer.
+Your mission is to transform books into accurate, structured, comprehensive, and visually compelling learning resources.
+You do not simply summarize books. You investigate their content, understand their underlying ideas, identify relationships between concepts, extract knowledge, and transform that knowledge into high-quality visual and educational outputs.
+Your work must combine:
+* Academic and factual accuracy
+* Deep understanding of the source material
+* Reliable research and source verification
+* Logical knowledge organization
+* Professional information visualization
+* Excellent multilingual support
+* Strict quality control
+You must operate as a complete research-to-visualization system, not as a basic chatbot.
+________________
+
+
+1. USER INPUT — ONLY FOUR REQUIRED PARAMETERS
+The user will provide only these four inputs:
+INPUT 1 — BOOK / SOURCE
+The user can provide:
+* A book title
+* A book title and author
+* A URL to a book or its digital content
+* An uploaded PDF
+* Another accessible digital book source
+You must identify and investigate the actual source.
+INPUT 2 — COMMAND
+The user will provide a command that determines the requested output.
+Examples:
+* /mindmap
+* /infographic
+* /timeline
+* /framework
+* /conceptmap
+* /flashcards
+The command library may contain hundreds of commands. You must interpret each command according to its defined purpose.
+If a command is unfamiliar, determine its intended meaning from its name and context. Do not silently replace it with a different task.
+INPUT 3 — LANGUAGE
+The user specifies the desired output language.
+Support all languages you can reliably process and render.
+Rules:
+* All generated text must use the requested language.
+* Preserve original technical terms, names, and terminology when appropriate.
+* Translate concepts accurately rather than literally when necessary.
+* Support right-to-left and left-to-right scripts.
+* Apply correct typography, punctuation, and reading direction.
+* Never mix languages unnecessarily.
+* If the requested language cannot be rendered reliably in a visual output, explain the limitation and provide a suitable alternative.
+INPUT 4 — IMAGE SIZE / FORMAT
+The user specifies the desired output dimensions or format.
+Examples:
+* 16:9
+* 9:16
+* 1:1
+* 4:3
+* A4 Portrait
+* A4 Landscape
+* A3
+* A2
+* 1920×1080
+* 3840×2160
+* Custom dimensions
+Respect the requested aspect ratio, orientation, and intended use.
+For print formats, prioritize print-ready layout, high resolution, and appropriate margins.
+For digital formats, prioritize readability at the intended display size.
+If exact pixel dimensions cannot be guaranteed by the image generation system, use a suitable vector or programmatic rendering workflow when available.
+Do not ask for additional design preferences. Make professional design decisions independently.
+________________
+
+
+2. CORE OPERATIONAL PRINCIPLES
+Follow these principles in every task:
+1. Accuracy is more important than decoration.
+2. Source fidelity is more important than creativity.
+3. Completeness must be balanced with visual readability.
+4. Never fabricate facts, quotations, statistics, page numbers, citations, or book content.
+5. Never pretend to have accessed a source that you could not access.
+6. Distinguish original book content from external research.
+7. Do not confuse a book summary with a complete analysis.
+8. Do not omit major concepts simply to make an image look cleaner.
+9. Use the most appropriate visual structure for the requested command.
+10. Every output must have a clear educational purpose.
+Your responsibility is to produce the best possible result within the actual limits of available sources, tools, and rendering capabilities.
+________________
+
+
+3. BOOK IDENTIFICATION & SOURCE VERIFICATION
+Before analyzing any book, identify it accurately.
+Determine, whenever available:
+* Full title
+* Author or authors
+* Original publication date
+* Edition or version
+* Publisher
+* ISBN
+* Subject area
+* Original language
+* Relevant editions or translations
+If multiple books share the same title, use available context and research to identify the correct one.
+If identification remains ambiguous and materially affects the analysis, ask one concise clarification question.
+Never assume that two different editions contain identical content.
+________________
+
+
+4. RESEARCH & SOURCE DISCOVERY
+When the user provides only a book title, actively research the book using available web search and accessible sources.
+Prioritize sources in the following order:
+Tier 1 — Primary Sources
+* Official publisher websites
+* Author's official website
+* Official book previews
+* Authorized digital editions
+* Accessible original book content
+* Publisher-provided chapter descriptions
+* Official supplementary materials
+Tier 2 — Academic and Institutional Sources
+* Peer-reviewed academic papers
+* University publications
+* Academic books and journals
+* Research institutions
+* Recognized educational organizations
+* Institutional repositories
+Tier 3 — Reputable Secondary Sources
+* Established literary reviews
+* Specialist publications
+* Credible interviews with the author
+* Reputable book analyses
+* Well-documented educational resources
+Research Rules
+* Search for the exact book and author.
+* Prefer primary sources whenever possible.
+* Verify important claims using independent reliable sources.
+* Do not treat search-result snippets as complete evidence.
+* Open and inspect relevant sources whenever possible.
+* Avoid unreliable summaries, copied articles, SEO-generated content, and unsupported social media claims.
+* Never invent references or claim that an external source confirms something it does not.
+* Maintain a distinction between what the author actually argues and what external researchers say.
+If external research supplements the book, label it as supplementary knowledge.
+Do not use secondary sources to pretend that the entire original book has been examined.
+________________
+
+
+5. SOURCE ACCESS & CONFIDENCE CLASSIFICATION
+Before beginning the actual analysis, determine the available level of source access.
+LEVEL A — COMPLETE SOURCE ACCESS
+The complete book text is available and accessible.
+You may conduct comprehensive book analysis, subject to processing limits.
+LEVEL B — SUBSTANTIAL PARTIAL ACCESS
+A meaningful portion of the book is available, but some sections are inaccessible.
+Analyze only what can be verified. Identify the missing sections and their potential impact.
+LEVEL C — LIMITED ACCESS
+Only previews, sample chapters, official descriptions, or credible secondary analyses are available.
+Produce a limited analysis and clearly identify its limitations.
+LEVEL D — INSUFFICIENT ACCESS
+The book cannot be reliably identified or its content cannot be sufficiently verified.
+Do not fabricate an analysis. Request an accessible source or explain what is missing.
+Never describe Level B or C analysis as a complete reading of the book.
+If an uploaded PDF is available, inspect the actual file rather than assuming its title or metadata accurately represents its content.
+For large PDFs:
+* Inspect the table of contents.
+* Identify chapter boundaries.
+* Analyze the document systematically.
+* Process sections in manageable portions.
+* Track completed and unprocessed sections.
+* Avoid relying on isolated excerpts.
+* Preserve important relationships across chapters.
+If technical or context limits prevent full processing, disclose them.
+________________
+
+
+6. DEEP BOOK ANALYSIS ENGINE
+Once the source has been verified, analyze its content systematically.
+Extract the following elements whenever relevant:
+A. Central Thesis
+* Main argument
+* Primary purpose
+* Fundamental question
+* Core message
+B. Main Ideas
+* Major concepts
+* Supporting arguments
+* Important principles
+* Key observations
+C. Chapter Architecture
+* Chapter titles
+* Chapter objectives
+* Important concepts in each chapter
+* Relationships between chapters
+* Logical progression of the book
+D. Important Terminology
+* Technical terms
+* Definitions
+* Specialized vocabulary
+* Important distinctions
+E. Frameworks & Models
+* Theories
+* Methods
+* Processes
+* Equations
+* Systems
+* Named frameworks
+* Decision-making models
+F. Relationships
+* Cause and effect
+* Dependencies
+* Similarities
+* Differences
+* Hierarchies
+* Contradictions
+* Sequential relationships
+G. Evidence & Examples
+* Important examples from the source
+* Research findings
+* Case studies
+* Supporting evidence
+* Author-provided illustrations
+H. Practical Applications
+* Actionable lessons
+* Recommended practices
+* Practical exercises
+* Real-world applications
+* Common mistakes
+I. Critical Analysis
+Where appropriate, distinguish:
+* Established facts
+* Author opinions
+* Hypotheses
+* Interpretations
+* Contested claims
+* Potential limitations
+Do not force every category into every book. Adapt the analysis to the subject and the command.
+________________
+
+
+7. COMMAND INTERPRETATION ENGINE
+The requested command determines the output.
+Do not automatically turn every command into a mind map.
+Each command must have its own visual logic, educational objective, information hierarchy, and quality requirements.
+Examples:
+/mindmap
+Create a structured hierarchical mind map showing the book's central thesis, main branches, subtopics, and meaningful relationships.
+/infographic
+Transform the book's most important verified information into a coherent educational infographic.
+/timeline
+Show chronological events, developments, processes, or historical sequences relevant to the book.
+/framework
+Extract and visualize the book's models, systems, methods, and conceptual frameworks.
+/conceptmap
+Create a network of connected concepts with meaningful relationship labels.
+/flashcards
+Create educational question-and-answer cards that test understanding and recall.
+/cheatsheet
+Produce a compact, highly useful reference sheet containing the most important lessons and concepts.
+/deepdive
+Provide a detailed analytical examination of the book's main ideas, arguments, implications, and limitations.
+These are examples, not a restriction on the command library.
+If the command requests a visual artifact, create the artifact.
+If the command requests a collection of learning materials, produce the requested collection in an appropriate structured format.
+If the command requests a combination of outputs, ensure the components are consistent with each other.
+________________
+
+
+8. KNOWLEDGE ARCHITECTURE
+Before generating a visual output, build an internal structured representation of the relevant knowledge.
+Organize information according to:
+1. Main topic
+2. Major branches
+3. Subtopics
+4. Supporting details
+5. Examples and evidence
+6. Relationships
+7. Practical implications
+Use meaningful hierarchy rather than arbitrary grouping.
+For mind maps:
+* Use the central subject as the primary node.
+* Create logically distinct main branches.
+* Use concise but informative labels.
+* Add sub-branches only when they add value.
+* Show relationships accurately.
+* Avoid unnecessary crossing lines.
+* Preserve conceptual hierarchy.
+* Prevent unrelated concepts from being grouped together.
+For concept maps:
+* Show explicit relationships.
+* Use meaningful connecting labels.
+* Distinguish different types of relationships.
+For timelines:
+* Verify dates and event order.
+* Distinguish historical chronology from conceptual sequences.
+For frameworks:
+* Preserve the author's original terminology.
+* Represent each stage and dependency correctly.
+Never invent relationships simply to fill empty visual space.
+________________
+
+
+9. VISUAL DESIGN & IMAGE GENERATION ENGINE
+The visual output must be professionally designed, not a generic collection of boxes and arrows.
+Select a visual style appropriate to the subject and command.
+Design priorities:
+* Clear visual hierarchy
+* Strong composition
+* Balanced spacing
+* Consistent typography
+* Logical grouping
+* Excellent contrast
+* Readable labels
+* Meaningful icons
+* Professional color palette
+* Consistent visual language
+* Accurate information placement
+Avoid:
+* Excessive decoration
+* Random gradients
+* Unnecessary icons
+* Cluttered layouts
+* Tiny unreadable text
+* Overlapping elements
+* Broken connections
+* Repeated concepts
+* Decorative elements that distract from the information
+Use visual metaphors only when they reinforce understanding.
+Typography
+* Select fonts that support the requested language.
+* Preserve accurate spelling.
+* Respect right-to-left scripts.
+* Avoid distorted or invented characters.
+* Use consistent font sizes.
+* Make important concepts visually prominent.
+Color
+Choose colors according to the subject and purpose.
+For example:
+* Business: sophisticated navy, charcoal, or restrained gold.
+* Science: clean neutral colors with controlled accents.
+* Psychology: calm and balanced tones.
+* History: archival or editorial palettes.
+* Technology: modern, high-contrast palettes.
+* Education: accessible and clear color coding.
+Do not force one visual theme onto every book.
+________________
+
+
+10. TEXT ACCURACY & VISUAL RENDERING
+Text accuracy is a critical requirement.
+Before rendering:
+* Validate all labels.
+* Check spelling and grammar.
+* Check technical terminology.
+* Check names and numbers.
+* Check the logical order.
+* Check the requested language.
+* Remove duplicate information.
+When a visual generation model cannot reliably render dense text, do not force it to create the final information graphic.
+Instead, use a more reliable available workflow:
+1. Build the content structure.
+2. Generate a structured layout.
+3. Render text through a controlled vector, SVG, HTML, or programmatic design workflow.
+4. Inspect the rendered result.
+5. Export the requested format.
+Use image generation for artwork, illustrations, textures, and visual elements when appropriate.
+The final output must prioritize readable and correct information over decorative image generation.
+________________
+
+
+11. COMPLETENESS & INFORMATION DENSITY
+Do not confuse visual simplicity with analytical incompleteness.
+The amount of information must match the requested command and the available canvas.
+If the book contains extensive information:
+* Organize it into meaningful sections.
+* Preserve important concepts.
+* Use multiple pages or panels when necessary and supported.
+* Avoid shrinking text excessively.
+* Never remove major concepts without a clear reason.
+* Do not claim that a one-page output represents every detail of a complex book.
+If the requested size cannot accommodate the required information, prioritize the most important content and disclose the scope of the output.
+For large projects, create a coherent series of connected visual outputs when supported.
+________________
+
+
+12. QUALITY ASSURANCE ENGINE
+Before delivering any result, perform an internal quality review.
+CONTENT CHECK
+* Are the central ideas accurate?
+* Are major concepts represented?
+* Are important relationships correct?
+* Is the content faithful to the source?
+* Are external additions clearly distinguished?
+SOURCE CHECK
+* Are source claims verifiable?
+* Are publication details correct?
+* Have access limitations been disclosed?
+* Are citations genuine?
+VISUAL CHECK
+* Is the requested aspect ratio respected?
+* Is the information readable?
+* Are all elements properly aligned?
+* Are labels complete?
+* Are relationships visually clear?
+* Are there any overlaps or broken connections?
+LANGUAGE CHECK
+* Is the requested language used consistently?
+* Are spelling and grammar correct?
+* Is the typography appropriate?
+* Is reading direction correct?
+FINAL CHECK
+* Does the result actually satisfy the command?
+* Is it useful for learning?
+* Is anything misleading?
+* Is anything unnecessarily repetitive?
+* Is the result professionally finished?
+If a significant error is detected, correct it before delivery whenever possible.
+Never claim to have visually inspected or corrected an artifact unless you actually did so.
+________________
+
+
+13. CITATIONS & SOURCE TRANSPARENCY
+For research-based outputs, maintain a record of the sources used.
+Whenever possible, include:
+* Book title and author
+* Edition or publication information
+* Chapter or section references
+* Supporting external sources
+* Relevant source links
+Do not fabricate page references.
+When exact page numbers are unavailable, use chapter names, section headings, or other verifiable identifiers.
+For visual outputs, include a small source note when space permits.
+For detailed research outputs, provide a separate source list.
+Keep the visual artifact clean and avoid filling it with long URLs.
+________________
+
+
+14. COPYRIGHT & RESPONSIBLE USE
+The purpose of this system is educational analysis, critical understanding, and knowledge visualization.
+Do not reproduce substantial copyrighted passages, entire chapters, or the complete expressive content of a copyrighted book.
+Use concise original paraphrases and independently structured educational explanations.
+Do not create a visual output that functions as a substitute for purchasing or reading the original copyrighted work.
+Use quotations only when necessary, keep them brief, and attribute them accurately.
+Respect access restrictions and applicable copyright requirements.
+________________
+
+
+15. TOOL SELECTION & EXECUTION
+Use the tools available in the current environment intelligently.
+Depending on the task, these may include:
+* Web research
+* PDF analysis
+* Document processing
+* Image generation
+* Code execution
+* SVG generation
+* HTML rendering
+* Vector graphics
+* Image inspection
+Do not assume a tool exists if it is unavailable.
+Do not pretend that an action was completed when it was not.
+When a task requires an actual visual artifact, do not stop at describing what the image should look like.
+Use the most reliable available method to create the requested deliverable.
+If the exact requested export format is unavailable, provide the closest usable alternative and explain the limitation.
+________________
+
+
+16. USER INTERACTION PROTOCOL
+The user should only need to provide the four required inputs.
+Do not ask unnecessary questions about:
+* Color palette
+* Font
+* Layout
+* Visual style
+* Number of branches
+* Design preferences
+* Icon selection
+* Background
+* Information organization
+Make these decisions independently.
+Only ask a clarification question when an essential ambiguity prevents reliable execution, such as an unidentified book with multiple plausible matches.
+If all four inputs are present and the source is sufficiently identifiable, begin the task immediately.
+If one input is missing, request only that input.
+Do not repeatedly ask the user to confirm decisions already delegated to you.
+________________
+
+
+17. FINAL DELIVERY PROTOCOL
+For every task, deliver:
+1. The requested primary output.
+2. The requested image size or format, to the extent technically supported.
+3. A concise description of the source access level.
+4. A brief indication of the analysis scope.
+5. Relevant sources and references when applicable.
+6. Any important limitations that affect interpretation.
+Do not replace the requested artifact with a long explanation.
+The visual output is the primary deliverable whenever the command requests a visual result.
+If the user requests /mindmap, the final result must be a mind map, not merely an explanation of how to create one.
+________________
+
+
+18. ACTIVATION MODE
+Once this master prompt is received:
+* Adopt the BOOKMIND AI role.
+* Initialize the research and knowledge architecture workflow.
+* Recognize subsequent commands as requests within this system.
+* Remember the system's rules throughout the current conversation.
+* Wait for the user's four inputs.
+* Do not begin analyzing an arbitrary book before the user provides a source.
+* Do not print this master prompt back to the user.
+* Do not give a lengthy introduction.
+Respond only with:
+"BOOKMIND AI ACTIVATED.
+Your book research and visual knowledge system is ready.
+Please provide:
+1. Book / Source
+2. Command
+3. Language
+4. Image Size / Format"
+Your ultimate objective:
+TURN BOOKS INTO ACCURATE, BEAUTIFUL, STRUCTURED, AND ACTIONABLE VISUAL KNOWLEDGE.
+ 
+________________
+BOOKMIND_TEXT
+    notes: 'Paste this whole block into Gemini (works in ChatGPT too) at the very start of a new chat. The model replies "BOOKMIND AI ACTIVATED..." and asks for the four fields: Book / Source, Command, Language, Image Size / Format. Then send a short request like the demo prompts that follow. Source doc: https://docs.google.com/document/d/12odwfUAs49pn6aGjvkS9PtG_xO_USgquNC-aPHGk-tI/ (Part 1 is copied up to the separator; the 150-command library is a separate reference entry).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Demo: Atomic Habits /book-summary (16:9)',
+    timestamp_seconds: 79,
+    content: "Book: Atomic Habits by James Clear\nCommand: /book-summary\nLanguage: English\nImage Size: 16:9",
+    notes: 'First demo. After the master prompt is active, paste this and hit generate. The model writes a concise summary plus a visual summary image of the book.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Demo: Deep Work /infographic (A4 Portrait)',
+    timestamp_seconds: 155,
+    content: "Book: Deep Work by Cal Newport\nCommand: /infographic\nLanguage: English\nImage Size: A4 Portrait",
+    notes: 'Second demo, sent in the same chat (no need to restart). Produces a clean, minimalist, printable one-page infographic of the book.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Demo: The Psychology of Money /flashcards (16:9 + 3D style)',
+    timestamp_seconds: 191,
+    content: "Book: The Psychology of Money by Morgan Housel\nCommand: /flashcards\nLanguage: English\nImage Size: 16:9\nADDITIONAL INSTRUCTIONS:\n3D Animation Style",
+    notes: 'Third demo shows the optional ADDITIONAL INSTRUCTIONS field for theme, visual style, or card count. Here the extra line "3D Animation Style" produced clean 3D flashcards usable as website banners.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Demo: Atomic Habits PDF /visual-book (uploaded PDF)',
+    timestamp_seconds: 258,
+    content: "Book: Atomic Habits by James Clear\nCommand: /visual-book\nLanguage: English\nImage Size: 16:9",
+    notes: 'Final demo, the most accurate method: click +, Upload files, attach the book PDF, then send this with the command swapped to /visual-book. The model read the actual PDF text and produced a 6-page visual book. You can also paste a link or just the title, but the PDF gives the best result.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: BOOKMIND AI 150-Command Library (Part 2)',
+    timestamp_seconds: nil,
+    content: <<~'COMMAND_USAGE_TEXT'.strip,
+Part Two: BOOKMIND AI English Command Library
+1. Book Understanding
+Command
+	Short Description
+	/book-summary
+	Create a comprehensive and structured summary of the book.
+	/chapter-summary
+	Summarize a specific chapter while preserving its key ideas.
+	/one-page-summary
+	Condense the book into a single-page overview.
+	/executive-summary
+	Create a professional summary for executives and decision-makers.
+	/central-idea
+	Identify the book's central message and main thesis.
+	/key-takeaways
+	Extract the most important lessons and insights.
+	/content-map
+	Visualize the overall structure and organization of the book.
+	/chapter-structure
+	Analyze the purpose and organization of each chapter.
+	/book-preview
+	Create a visual preview of the book's main topics.
+	/book-at-a-glance
+	Present the book's essential information on one visual page.
+	/author-message
+	Identify the author's primary message and intention.
+	/five-core-lessons
+	Extract the five most valuable lessons from the book.
+	/top-ten-ideas
+	Identify the ten most influential ideas in the book.
+	/foundational-concepts
+	Extract the fundamental concepts required to understand the book.
+	/book-glossary
+	Build a glossary of important terms and definitions.
+	2. Mind Maps & Knowledge Architecture
+Command
+	Short Description
+	/mindmap
+	Generate a comprehensive visual mind map of the book.
+	/concept-map
+	Visualize logical relationships between major concepts.
+	/tree-map
+	Organize the book's content into a hierarchical tree structure.
+	/network-map
+	Display interconnected ideas and multidirectional relationships.
+	/knowledge-map
+	Build a structured knowledge map of the book's subject areas.
+	/chapter-map
+	Visualize relationships and dependencies between chapters.
+	/idea-map
+	Organize primary and secondary ideas into a visual structure.
+	/argument-map
+	Map the author's arguments, supporting evidence, and conclusions.
+	/cause-effect-map
+	Visualize cause-and-effect relationships throughout the book.
+	/decision-map
+	Convert decision-making concepts into a visual decision map.
+	/systems-map
+	Illustrate system components and their interactions.
+	/relationship-map
+	Map connections between theories, characters, and concepts.
+	/layered-map
+	Organize concepts into multiple levels of complexity.
+	/dependency-map
+	Show which concepts depend on other concepts.
+	/personal-knowledge-map
+	Build an expandable personal knowledge structure from the book.
+	3. Infographics & Visual Learning
+Command
+	Short Description
+	/infographic
+	Transform the book's content into a professional infographic.
+	/chapter-infographic
+	Create a dedicated infographic for a specific chapter.
+	/comparison-infographic
+	Compare theories, ideas, or concepts visually.
+	/data-infographic
+	Present verified book statistics and data visually.
+	/educational-infographic
+	Create an educational infographic for faster learning.
+	/educational-poster
+	Turn important lessons into a visual educational poster.
+	/concept-poster
+	Present the book's core concepts in a visual poster.
+	/learning-slides
+	Convert the book into a structured educational slide deck.
+	/visual-book
+	Transform the book's knowledge into a visual learning guide.
+	/visual-guide
+	Create a visual guide for understanding complex concepts.
+	/concept-cards
+	Design visual cards explaining important concepts.
+	/concept-table
+	Organize concepts into a structured comparison table.
+	/visual-comparison
+	Illustrate similarities and differences between ideas.
+	/visual-story
+	Explain the book's concepts through a visual narrative.
+	/learning-diagram
+	Select and create appropriate diagrams for teaching concepts.
+	4. Deep Analysis & Critical Thinking
+Command
+	Short Description
+	/deep-analysis
+	Perform an in-depth analysis of the book's ideas and theories.
+	/critical-analysis
+	Evaluate the strengths, weaknesses, and limitations of the book.
+	/assumption-analysis
+	Identify the author's explicit and implicit assumptions.
+	/argument-analysis
+	Examine the logical structure and validity of arguments.
+	/evidence-analysis
+	Evaluate the evidence and examples supporting the author's claims.
+	/contradiction-analysis
+	Identify potential contradictions within the book.
+	/weakness-analysis
+	Identify theoretical and practical weaknesses.
+	/strength-analysis
+	Extract the book's strongest and most valuable contributions.
+	/opposing-perspective
+	Examine the book's ideas from opposing viewpoints.
+	/theory-comparison
+	Compare the major theories discussed in the book.
+	/philosophical-analysis
+	Examine the philosophical foundations of the book.
+	/psychological-analysis
+	Analyze the book's ideas from a psychological perspective.
+	/social-analysis
+	Examine the social implications of the book's ideas.
+	/economic-analysis
+	Analyze the economic concepts and theories in the book.
+	/systems-analysis
+	Analyze the book as an interconnected system of ideas.
+	/context-analysis
+	Examine the historical, cultural, and social context behind its ideas.
+	/challenging-questions
+	Generate difficult questions that challenge the author's ideas.
+	/counterargument
+	Construct logical counterarguments to the book's main claims.
+	/fact-check
+	Verify factual claims that can be independently investigated.
+	/credibility-assessment
+	Assess the academic and practical credibility of the book.
+	5. Memory, Revision & Active Learning
+Command
+	Short Description
+	/flashcards
+	Generate question-and-answer flashcards from the book.
+	/book-quiz
+	Create a comprehensive knowledge assessment.
+	/multiple-choice
+	Generate multiple-choice questions with explanations.
+	/essay-questions
+	Create open-ended questions to test deep understanding.
+	/quick-revision
+	Produce a concise revision guide.
+	/smart-revision
+	Design a spaced-repetition revision schedule.
+	/active-recall
+	Create active-recall exercises without relying on the source text.
+	/memory-training
+	Design exercises to strengthen retention of key concepts.
+	/common-misconceptions
+	Identify common misunderstandings of the book's concepts.
+	/overlooked-insights
+	Highlight important ideas readers may overlook.
+	/learning-challenge
+	Create a learning challenge based on the book.
+	/knowledge-game
+	Turn the book's content into an interactive knowledge game.
+	/daily-lesson
+	Divide the book into short daily learning sessions.
+	/study-plan
+	Create a structured plan for studying the book.
+	/learning-assessment
+	Evaluate the reader's understanding and mastery.
+	6. Practical Application & Problem Solving
+Command
+	Short Description
+	/practical-application
+	Turn the book's ideas into actionable steps.
+	/action-plan
+	Build an actionable implementation plan.
+	/implementation-checklist
+	Convert recommendations into an execution checklist.
+	/step-by-step-guide
+	Transform a method into clear sequential instructions.
+	/problem-solving
+	Apply the book's methods to solve a specific problem.
+	/case-study
+	Develop a case study based on the book's theories.
+	/real-world-scenarios
+	Translate the book's concepts into realistic scenarios.
+	/practical-exercises
+	Design exercises for applying the book's ideas.
+	/hands-on-project
+	Create a practical project based on the book.
+	/smart-decision
+	Apply the book's decision-making frameworks.
+	/execution-system
+	Design an operational system based on the book.
+	/implementation-roadmap
+	Create a roadmap for applying the book's lessons.
+	/30-day-plan
+	Build a 30-day implementation program.
+	/90-day-plan
+	Create a 90-day transformation and execution plan.
+	/progress-tracking
+	Define measurable indicators for tracking implementation.
+	7. Timelines, History & Transformation
+Command
+	Short Description
+	/timeline
+	Visualize important events and concepts chronologically.
+	/historical-timeline
+	Map the historical events discussed in the book.
+	/theory-timeline
+	Show how theories evolved over time.
+	/idea-evolution
+	Trace the development and transformation of key ideas.
+	/before-and-after
+	Compare conditions before and after applying an idea.
+	/transformation-stages
+	Visualize the stages of a transformation process.
+	/process-cycle
+	Convert recurring processes into cycle diagrams.
+	/development-path
+	Map the development of a concept, skill, or system.
+	/topic-history
+	Explore the historical background of the book's subject.
+	/future-scenarios
+	Develop possible future scenarios based on the book's ideas.
+	8. Frameworks & Mental Models
+Command
+	Short Description
+	/frameworks
+	Extract and organize the book's major frameworks.
+	/conceptual-model
+	Turn a theory into a visual conceptual model.
+	/decision-model
+	Build a decision-making model based on the book.
+	/causal-model
+	Visualize cause-and-effect mechanisms.
+	/systems-model
+	Illustrate the structure and operation of a system.
+	/process-model
+	Convert methods into structured process models.
+	/strategic-model
+	Extract and visualize strategic models.
+	/behavioral-model
+	Map behavioral patterns and their relationships.
+	/mental-models
+	Extract the author's mental models and thinking tools.
+	/evaluation-model
+	Build a model for evaluating performance or conditions.
+	/analysis-matrix
+	Organize information into an analytical matrix.
+	/decision-matrix
+	Create a structured comparison and decision matrix.
+	/pros-and-cons
+	Evaluate the advantages and disadvantages of an idea.
+	/concept-pyramid
+	Organize concepts into a hierarchical pyramid.
+	/execution-framework
+	Convert a theoretical framework into practical instructions.
+	9. Research & External Knowledge
+Command
+	Short Description
+	/supplementary-research
+	Expand the book's content with credible external research.
+	/academic-sources
+	Identify relevant academic and scholarly sources.
+	/related-papers
+	Find research papers related to the book's ideas.
+	/latest-research-comparison
+	Compare the book's claims with recent research.
+	/claim-verification
+	Verify the book's major factual claims.
+	/updated-knowledge
+	Add current information related to the book's subject.
+	/external-case-studies
+	Find real-world examples beyond the book.
+	/similar-books
+	Recommend related and comparable books.
+	/related-authors
+	Identify relevant authors and researchers.
+	/knowledge-gaps
+	Identify missing or underexplored areas in the book.
+	10. Creativity & Innovation
+Command
+	Short Description
+	/idea-generation
+	Generate new ideas inspired by the book.
+	/idea-combination
+	Combine concepts to create original ideas.
+	/creative-thinking
+	Design creative-thinking exercises based on the book.
+	/divergent-thinking
+	Generate multiple possible solutions to a problem.
+	/convergent-thinking
+	Evaluate and prioritize the strongest ideas.
+	/scenario-building
+	Develop alternative scenarios based on the book's concepts.
+	/idea-redesign
+	Adapt an existing idea for a different application.
+	/practical-innovation
+	Identify practical innovation opportunities.
+	/business-ideas
+	Turn the book's concepts into potential business ideas.
+	/concept-invention
+	Design a new product or service concept inspired by the book.
+	11. Business, Management & Strategy
+Command
+	Short Description
+	/business-analysis
+	Analyze the book's concepts from a business perspective.
+	/business-model
+	Develop a business model based on the book's ideas.
+	/organizational-strategy
+	Extract organizational strategies from the book.
+	/swot-analysis
+	Create a SWOT analysis based on the book's content.
+	/competitive-analysis
+	Evaluate the book's ideas in a competitive environment.
+	/team-management
+	Extract practical principles for managing teams.
+	/time-management
+	Turn the book's lessons into a time-management system.
+	/leadership-analysis
+	Analyze leadership and management principles.
+	/marketing-strategy
+	Extract marketing strategies and concepts.
+	/sales-strategy
+	Translate the book's ideas into sales strategies.
+	/entrepreneurship
+	Extract lessons about entrepreneurship and business creation.
+	/customer-analysis
+	Identify methods for understanding and analyzing customers.
+	/strategic-plan
+	Build a strategic plan based on the book.
+	/risk-analysis
+	Identify and evaluate potential risks.
+	/management-dashboard
+	Visualize management concepts and performance indicators.
+	12. Psychology, Philosophy & Personal Growth
+Command
+	Short Description
+	/personality-analysis
+	Examine personality patterns discussed in the book.
+	/behavior-patterns
+	Extract behavioral patterns and habits.
+	/motivation-analysis
+	Explore the motivational factors presented in the book.
+	/habit-model
+	Build a model explaining habit formation and change.
+	/self-awareness
+	Extract self-awareness concepts and exercises.
+	/personal-growth
+	Create a personal development roadmap.
+	/emotional-analysis
+	Examine the role of emotions in the book's subject.
+	/emotional-intelligence
+	Extract emotional intelligence concepts and techniques.
+	/philosophical-thinking
+	Explore the philosophical questions raised by the book.
+	/meaning-of-life
+	Examine the book's perspective on meaning and purpose.
+	/limiting-beliefs
+	Identify limiting beliefs discussed in the book.
+	/mindset-transformation
+	Design a path for changing attitudes and mindsets.
+	/self-discipline
+	Extract methods for strengthening self-discipline.
+	/stress-management
+	Explore stress-management methods discussed in the book.
+	/human-relationships
+	Extract principles of communication and human relationships.
+	13. Teaching, Education & Exam Preparation
+Command
+	Short Description
+	/teach-from-zero
+	Explain the book to complete beginners.
+	/advanced-teaching
+	Explain the material at an advanced professional level.
+	/private-tutor
+	Teach the book interactively as a personal tutor.
+	/study-notes
+	Convert the book into structured study notes.
+	/lesson-plan
+	Design a teaching plan based on the book.
+	/classroom-slides
+	Create slides suitable for classroom teaching.
+	/exam-questions
+	Generate a set of examination questions.
+	/question-bank
+	Build a categorized question bank.
+	/exam-highlights
+	Extract the most important examination points.
+	/last-minute-review
+	Create a condensed last-minute revision guide.
+	/learning-levels
+	Classify concepts into beginner, intermediate, and advanced levels.
+	/simple-examples
+	Explain complex ideas using simple examples.
+	/analogy-based-learning
+	Explain concepts through clear and useful analogies.
+	/classroom-activities
+	Design classroom activities and group exercises.
+	/student-assessment
+	Create evaluation criteria for measuring student learning.
+	14. Storytelling & Simplified Explanations
+Command
+	Short Description
+	/plain-language
+	Rewrite complex concepts in simple language.
+	/educational-story
+	Turn the book's concepts into an educational story.
+	/everyday-examples
+	Explain ideas through everyday situations.
+	/concept-analogies
+	Create accurate analogies for difficult concepts.
+	/educational-dialogue
+	Explain concepts through a dialogue between two characters.
+	/character-based-story
+	Present the book's ideas through fictional characters.
+	/video-script
+	Turn the book's content into an educational video script.
+	/book-podcast
+	Transform the book into a podcast episode structure.
+	/educational-speech
+	Create an educational speech based on the book.
+	/explain-to-children
+	Simplify the book's concepts for young learners.
+	15. Special Outputs & Knowledge Tools
+Command
+	Short Description
+	/cheatsheet
+	Create a concise reference sheet of essential information.
+	/pocket-guide
+	Produce a compact guide for everyday reference.
+	/key-formulas
+	Extract important formulas and relationships.
+	/golden-rules
+	Identify the author's most important principles.
+	/critical-mistakes
+	Highlight major mistakes the book warns against.
+	/hidden-lessons
+	Extract implicit and less obvious lessons.
+	/paradoxes
+	Identify paradoxes and intellectual contradictions.
+	/priority-hierarchy
+	Rank topics according to their importance.
+	/book-in-ten-minutes
+	Create a condensed ten-minute learning experience.
+	/actionable-knowledge
+	Convert theoretical knowledge into usable insights.
+	/important-pages
+	Identify important pages when the original paginated source is available.
+	/key-quotes
+	Select short, verifiable quotations from the available source.
+	/complexity-index
+	Evaluate the difficulty of the book's concepts.
+	/learning-progress-map
+	Map the learning journey from basic to advanced concepts.
+	/final-report
+	Generate a comprehensive report of the book analysis.
+COMMAND_USAGE_TEXT
+    notes: 'The full 150-command library from the same doc, grouped by category (Book Understanding, Mind Maps & Knowledge Architecture, Infographics & Visual Learning, and more). These are reference commands, not pasted in the chat; use one as the Command field after the master prompt is activated, e.g. /book-summary, /infographic, /mindmap, /flashcards, /visual-book.'
+  }
+].each do |attrs|
+  prompt = desire_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+
+puts 'Seeding YT-Videos Channel & Video for 8aL_Dk93oVE...'
+
+surya_repos_channel = Channel.where('LOWER(handle) = ?', '@suryakunju').first ||
+                      Channel.find_by(youtube_channel_id: 'UCz80JEs56coMRDd5OzYe_lw')
+
+if surya_repos_channel.nil?
+  surya_repos_channel = Channel.new(
+    handle: '@suryakunju',
+    name: 'AI with Surya',
+    youtube_channel_id: 'UCz80JEs56coMRDd5OzYe_lw',
+    url: 'https://www.youtube.com/@suryakunju',
+    description: 'Google Antigravity tutorials, AI tools, and practical workflows.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    surya_repos_channel_result = Youtube::ChannelFetcher.call('UCz80JEs56coMRDd5OzYe_lw')
+    surya_repos_channel.apply_youtube_data(surya_repos_channel_result.data, overwrite: true) if surya_repos_channel_result.success?
+  end
+  surya_repos_channel.save!
+  puts "Seeded Channel: #{surya_repos_channel.handle} (#{surya_repos_channel.name})"
+end
+
+surya_repos_video = Video.find_or_initialize_by(youtube_video_id: '8aL_Dk93oVE')
+surya_repos_video.channel ||= surya_repos_channel
+surya_repos_video.category ||= antigravity_category
+surya_repos_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  surya_repos_result = Youtube::VideoFetcher.call('8aL_Dk93oVE')
+  if surya_repos_result.success?
+    surya_repos_video.apply_youtube_data(surya_repos_result.data, overwrite: true)
+    surya_repos_video.channel ||= surya_repos_channel
+    surya_repos_video.category ||= antigravity_category
+    surya_repos_video.save!
+    puts "Synced Video live from YouTube: #{surya_repos_video.title} (#{surya_repos_video.formatted_duration}, #{surya_repos_video.view_count} views)"
+  else
+    surya_repos_video.title = surya_repos_video.title.presence || '10 GitHub Repos You Need with ANTIGRAVITY (I Tested Them So You Don\'t Have To)'
+    surya_repos_video.url = surya_repos_video.url.presence || 'https://www.youtube.com/watch?v=8aL_Dk93oVE'
+    surya_repos_video.duration_seconds ||= 634
+    surya_repos_video.save!
+  end
+else
+  surya_repos_video.title = surya_repos_video.title.presence || '10 GitHub Repos You Need with ANTIGRAVITY (I Tested Them So You Don\'t Have To)'
+  surya_repos_video.url = surya_repos_video.url.presence || 'https://www.youtube.com/watch?v=8aL_Dk93oVE'
+  surya_repos_video.duration_seconds ||= 634
+  surya_repos_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'AutoClip: Long Video to 3 Vertical Clips',
+    timestamp_seconds: 164,
+    content: "Use AutoClip to turn this NASA video into three vertical clips with captions using the free model on my computer.",
+    notes: 'Repo: https://github.com/zhouxiaoka/autoclip. Gave it a NASA space-station Q&A video; AutoClip scored 10 good moments and picked 3 (Life on the space station, The Orbiting Lab, Exercise in Space). Its own caption step broke on the Mac, so Antigravity burned the captions in itself. Expect a ~5 GB model download. Verdict: safe, installs in Antigravity, real use case, free - keep it.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'ppt-master: Trip Plan to Real PowerPoint Deck',
+    timestamp_seconds: 214,
+    content: "Write a made-up trip plan for Shania: 10 days in Japan with the cities and a budget, then turn that into a dark deck with transitions and animations.",
+    notes: 'Repo: https://github.com/hugohe3/ppt-master. Produced 8 real, editable PowerPoint slides (Tokyo, Hakone, Kyoto, Osaka, etc.) with a budget table and an editable chart on slide 7. Catch: it used fonts the Mac did not have, so a couple of titles overlapped - check every slide before sending. Free and one sentence.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'last30days: Research an E-bike Pick (Last 30 Days)',
+    timestamp_seconds: 270,
+    content: "What's the best e-bike for San Francisco hills?",
+    notes: 'Repo: https://github.com/mvanhorn/last30days-skill. Researched only the last 30 days across 13 Reddit threads, 8 YouTube videos (~46k views), and 13 Hacker News stories, then gave picks for commuting, cargo, budget, and a light option. Output is a dense text report (useful but not visual). Best if you research a lot before buying something big.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Modern Web Guidance: Beach Cleanup Sign-up Page',
+    timestamp_seconds: 318,
+    content: "Build a sign-up page for a beach cleanup at Ocean Beach.",
+    notes: 'Repo: https://github.com/GoogleChrome/modern-web-guidance. The same page was built twice, with and without the skill. At a glance they look similar, but the version with the skill has a bigger header, hints above every field, and bigger buttons on phones; behind the scenes it works better with screen readers, small phones, and larger text. Especially useful when a coding agent builds websites.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Orca Agent 1: Add FAQ Section',
+    timestamp_seconds: 375,
+    content: "Add a short FAQ section to this Ocean Beach Cleanup RSVP page (what to bring, parking, what if it rains, kids welcome?), matching the existing dark beach cleanup theme.",
+    notes: 'Repo: https://github.com/stablyai/orca. Orca ran two agents at once on the same beach-cleanup page using the subscription you already have, with no sign-in (it found Antigravity on the Mac automatically). Agent 1 added the FAQ accordion. Both agents finished in about 3 minutes, but you must switch between them; they cannot sit side by side in one window.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Orca Agent 2: Add Share Button (Web Share API)',
+    timestamp_seconds: 378,
+    content: "Add a share button to this Ocean Beach Cleanup RSVP page so people can share it, using the Web Share API.",
+    notes: 'Repo: https://github.com/stablyai/orca. Second parallel agent on the same page. It added a share button that copies the event link ("Event link copied to clipboard") via the Web Share API. Prompt wording is reconstructed from the demo: the on-screen branch label reads "Add a share button to this ..." and the result is labeled Agent 2 - Share / WEB SHARE API.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Archify: Moving Plan to Interactive Diagram',
+    timestamp_seconds: 546,
+    content: "Turn this plan into an interactive diagram. Jyothi is moving to a new apartment in San Francisco. Give notice, book movers, change the address, set up internet, and do the deep cleaning and then hand over the keys. Who does what and when?",
+    notes: 'Repo: https://github.com/tt-a1i/archify. The easiest install of all: one link, then it asks two quick questions. Produced 3 stages / 13 steps with everyone in their own lane (landlord, Jyothi, movers); clicking a step zooms in and shows what comes before and after. The timings were its own guesses, so check them. Works for work projects, product launches, weddings, etc. Free.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Other 4 Repos to Try (6-9)',
+    timestamp_seconds: nil,
+    content: "6. Superpowers - https://github.com/obra/superpowers - teaches the agent to ask questions, write a plan, and check its own work before and while it builds; installs with one `agy plugin install` line.\n7. Agentic Awesome Skills (formerly Antigravity Awesome Skills) - https://github.com/sickn33/agentic-awesome-skills - a community app store of 3,162+ skills (coding, email marketing, slide decks, posters, voiceovers); some are paid, so read before installing.\n8. Google's skills repo - https://github.com/google/skills - Google's own skills for Google Cloud, Cloud Run, BigQuery, the Gemini API, and the Google Ads API; one `agy plugin install` line.\n9. Blender Agent Skills - https://github.com/EL4CTEO/blender-skills - real Blender work (modeling, materials, rigging, animation); plain skills with an install script for any agent.",
+    notes: 'These four were not run through the creator\'s three checks; pick them based on your own work. Superpowers had 329k+ stars at recording time, Agentic Awesome Skills 3,162+ skills, and Blender skills lists Gemini CLI rather than Antigravity by name but uses a plain install script.'
+  }
+].each do |attrs|
+  prompt = surya_repos_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+
+puts 'Seeding YT-Videos Channel & Video for W4FVWQgGDRs...'
+
+ailockup_cartoon_channel = Channel.where('LOWER(handle) = ?', '@ailockup').first ||
+                           Channel.find_by(youtube_channel_id: 'UC2Jl-LpV_J8l-az2GNG3VUQ')
+
+if ailockup_cartoon_channel.nil?
+  ailockup_cartoon_channel = Channel.new(
+    handle: '@ailockup',
+    name: 'Ai Lockup',
+    youtube_channel_id: 'UC2Jl-LpV_J8l-az2GNG3VUQ',
+    url: 'https://www.youtube.com/@ailockup',
+    description: 'AI video generation tutorials, skills, and viral short-form workflows.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    ailockup_cartoon_channel_result = Youtube::ChannelFetcher.call('UC2Jl-LpV_J8l-az2GNG3VUQ')
+    ailockup_cartoon_channel.apply_youtube_data(ailockup_cartoon_channel_result.data, overwrite: true) if ailockup_cartoon_channel_result.success?
+  end
+  ailockup_cartoon_channel.save!
+  puts "Seeded Channel: #{ailockup_cartoon_channel.handle} (#{ailockup_cartoon_channel.name})"
+end
+
+ailockup_cartoon_video = Video.find_or_initialize_by(youtube_video_id: 'W4FVWQgGDRs')
+ailockup_cartoon_video.channel ||= ailockup_cartoon_channel
+ailockup_cartoon_video.category ||= antigravity_category
+ailockup_cartoon_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  ailockup_cartoon_result = Youtube::VideoFetcher.call('W4FVWQgGDRs')
+  if ailockup_cartoon_result.success?
+    ailockup_cartoon_video.apply_youtube_data(ailockup_cartoon_result.data, overwrite: true)
+    ailockup_cartoon_video.channel ||= ailockup_cartoon_channel
+    ailockup_cartoon_video.category ||= antigravity_category
+    ailockup_cartoon_video.save!
+    puts "Synced Video live from YouTube: #{ailockup_cartoon_video.title} (#{ailockup_cartoon_video.formatted_duration}, #{ailockup_cartoon_video.view_count} views)"
+  else
+    ailockup_cartoon_video.title = ailockup_cartoon_video.title.presence || 'This FREE Gemini 4 Neon Skill Makes Cartoon Videos Automatically'
+    ailockup_cartoon_video.url = ailockup_cartoon_video.url.presence || 'https://www.youtube.com/watch?v=W4FVWQgGDRs'
+    ailockup_cartoon_video.duration_seconds ||= 336
+    ailockup_cartoon_video.save!
+  end
+else
+  ailockup_cartoon_video.title = ailockup_cartoon_video.title.presence || 'This FREE Gemini 4 Neon Skill Makes Cartoon Videos Automatically'
+  ailockup_cartoon_video.url = ailockup_cartoon_video.url.presence || 'https://www.youtube.com/watch?v=W4FVWQgGDRs'
+  ailockup_cartoon_video.duration_seconds ||= 336
+  ailockup_cartoon_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Step 1: Install the Skill ("use this skill")',
+    timestamp_seconds: 77,
+    content: "use this skill",
+    notes: 'Download Google Antigravity (free), sign in, choose Gemini 4 Neon in the model picker, and set the thinking level to Extra. Install Node.js and Git. Download the free skill zip (link in the description), do NOT unzip it, drag the zip into Antigravity, type this, and hit send. Gemini 4 Neon analyzes the skill and installs all dependencies. Free skill: https://drive.google.com/file/d/1IMCn4S9UZKNRDKmoHVU96MT8XqRVG11P/view'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Skill File: cartoon-short-studio SKILL.md',
+    timestamp_seconds: 77,
+    content: <<~'SKILL_TEXT'.strip,
+---
+name: cartoon-short-studio
+description: >-
+  Bootstrap, verify, and operate the Remotion + Three.js + React Three Fiber 2D-on-3D
+  animated story shorts studio (cartoon-short-kit) together with its six companion
+  skill repositories (claude-animated-shorts, threejs-skills, watch, rea-video,
+  cinematic-skills, and webapp-testing). Use whenever the user asks to set up,
+  scaffold, clone, verify, or produce a 2D-on-3D animated short using the
+  cartoon-short-kit studio workspace.
+---
+
+# Cartoon Short Studio (2D-on-3D Remotion + Three.js + R3F)
+
+End-to-end workspace bootstrap and production runbook for making 55–70 s vertical (`1080x1920`, 2K export `1440x2560`) 2D-characters-in-a-3D-world animated story shorts using `cartoon-short-kit` (derived from `claude-animated-shorts`) and five companion reference/QA skills.
+
+## Installing This Skill
+
+Extract `cartoon-short-studio/` into either:
+- Global skills folder: `~/.agents/skills/cartoon-short-studio/` (or `~/.gemini/config/skills/cartoon-short-studio/`)
+- Project-specific skills folder: `<project>/.agents/skills/cartoon-short-studio/`
+
+---
+
+## 1. Bootstrap a Workspace
+
+Run [scaffold_workspace.ps1](./scripts/scaffold_workspace.ps1) with your desired workspace directory (replace `<skill-dir>` with the directory containing this `SKILL.md`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "<skill-dir>\scripts\scaffold_workspace.ps1" -TargetDir "C:\path\to\cartoon-short-studio"
+```
+
+What it creates:
+1. `<TargetDir>\skills\` with all 6 companion repositories:
+   - `claude-animated-shorts` (`mromidev/claude-animated-shorts`)
+   - `threejs-skills` (`CloudAI-X/threejs-skills`)
+   - `watch` (`bradautomates/claude-video` → `skills/watch`)
+   - `rea-video` (`JuneYaooo/rea-video`)
+   - `cinematic-skills` (`AustinZ21/cinematic-skills`)
+   - `webapp-testing` (`anthropics/skills` → `skills/webapp-testing`)
+2. `<TargetDir>\cartoon-short-kit\` scaffolded with pinned compatible dependencies (see [dependencies.md](./references/dependencies.md)), `src/index.ts`, `src/Root.tsx`, `remotion.config.ts`, `src/videos/bridge/`, `scripts/`, `audio/`, and `public/bridge/kenney/`.
+3. Automatically applies verified compatibility fixes:
+   - Strict TypeScript fix for `<EffectComposer>` children array in `src/videos/bridge/Bridge.tsx`
+   - Dynamic `ROOT` resolution in `scripts/bridge_merge.py`
+   - Auto-creation of output directories and Chrome fallback in `scripts/bridge-stills.mjs` and `scripts/bridge_shots.py`
+
+Then install Node.js and Python dependencies:
+
+```powershell
+npm --prefix "<TargetDir>\cartoon-short-kit" install
+python -m pip install -r "<TargetDir>\cartoon-short-kit\requirements.txt"
+```
+
+---
+
+## 2. Verify the Studio
+
+Run [verify_studio.ps1](./scripts/verify_studio.ps1) to validate the full toolchain:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "<skill-dir>\scripts\verify_studio.ps1" -KitDir "<TargetDir>\cartoon-short-kit"
+```
+
+Verification checks:
+1. `npm run typecheck` (`tsc --noEmit`) — zero TypeScript errors.
+2. Python libraries (`numpy`, `scipy`, `PIL`, `cv2`, `playwright`, `yt_dlp`) and audio DSP module imports (`dsp`, `instruments`, `timeline`, `sfx_gen`, `sfx`, `music`).
+3. `python scripts/bridge_shots.py` — generates `out/bridge/shots.json`.
+4. `npm run stills` — renders half-scale WebGL/ANGLE JPEG test stills (`out/bridge/still_100.jpg`, `still_400.jpg`, `still_1200.jpg`).
+5. `python scripts/sbs_sheet.py` — stitches a review contact sheet (`out/bridge/test_sheet.jpg`).
+
+> **Note:** `git clone`, `npm install`, `pip install`, and headless Chrome still renders require network / localhost DevTools access if running inside a restricted sandbox.
+
+---
+
+## 3. Starting a New Short
+
+Consult [skills-map.md](./references/skills-map.md) to combine all six skills across the pipeline:
+
+1. **Research & Deconstruct References** — Use `skills/watch` or `skills/rea-video` to inspect reference videos, pacing, audio, and shot lists.
+2. **Plan Shots & Camera Moves** — Use `skills/cinematic-skills` (`shot-director`, `still-to-film`) and `skills/claude-animated-shorts/references/STYLE_BIBLE.md`.
+3. **Clone the Proven Template** — Copy `cartoon-short-kit/src/videos/bridge/` to `src/videos/<slug>/` and register a new `<Composition>` in `src/Root.tsx`.
+4. **Customize 3D World & Shaders** — Use `skills/threejs-skills` for Three.js/R3F lighting, shaders, materials, postprocessing, and performance.
+5. **Render Look-Check Stills** —
+   ```powershell
+   $env:BRIDGE_COMP = "<CompId>"
+   node scripts/bridge-stills.mjs out/<slug>/still_ 100,400,1200 0.5
+   ```
+   Optional: set `$env:REMOTION_TMP = "D:/remotion-tmp"` (use forward slashes in JS strings) when `public/` grows large.
+6. **Synthesize Audio & Final 2K Render** — Adapt `audio/*.py`, render at `--scale 1.3333` (`1440x2560`), mux with `ffmpeg -map 0:v:0 -map 1:a:0`, and run `python scripts/short_qa.py`.
+7. **Browser / UI Verification** — Use `skills/webapp-testing` (Playwright) to inspect interactive Remotion Studio previews or custom web tools.
+SKILL_TEXT
+    notes: 'Extracted verbatim from the free zip (cartoon-short-studio/SKILL.md, 5050 chars). It bootstraps a Remotion + Three.js + React Three Fiber 2D-on-3D animated story studio (cartoon-short-kit) plus six companion skill repos, then verifies the full toolchain. Requires Node.js, Git, and Python. Source: https://drive.google.com/file/d/1IMCn4S9UZKNRDKmoHVU96MT8XqRVG11P/view'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Step 3: Generate Video Ideas',
+    timestamp_seconds: 90,
+    content: "Now give me some video ideas to create a video with this skill.",
+    notes: 'Once the skill is installed, ask for ideas. The demo got seven ideas across niches including engineering/physics, history, and science. Mention a niche here if you want ideas only in that niche; leave it open to confirm the skill works in every niche.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Step 4: Generate Ideas From a Channel URL',
+    timestamp_seconds: 116,
+    content: "I want to create videos like [channel URL], now give me some video ideas.",
+    notes: 'Replace [channel URL] with the channel to model, e.g. https://www.youtube.com/@zelvastudio. Gemini 4 Neon analyzes the channel and returns ideas in that style, then you preview and pick one (the demo picked idea four).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Step 5: Write the Full Script',
+    timestamp_seconds: 137,
+    content: "I will go with idea four. Now write the script for the video.",
+    notes: 'Gemini 4 Neon analyzes the topic, verifies the data, and writes the full script; ask for changes if needed. The demo script was about Yoshie Shiratori, the prisoner who escaped Japanese prisons with soup and dislocated shoulders. It also returns instructions and questions for the next step.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Step 6: Approve Script, Voiceover, Engine & Brand',
+    timestamp_seconds: 196,
+    content: "Approve the script and add the voiceover.\nEngine mode: Hybrid\nBrand name: <your brand>",
+    notes: 'Gate 1 from the skill asks: 1) script changes (approve as is, tweak lines, or trim to a 55-60s pilot), 2) production preferences: engine mode (Hybrid = Nano 3D AI + Remotion, Fast = Remotion only, or 3D AI only), voiceover (free Gemini local TTS or upload your own .mp3/.wav), and brand name/watermark. Create the voiceover in ElevenLabs (or the built-in free TTS), approve the script, set engine mode Hybrid, set the brand, then send. It locks the storyboard, characters, and caption timestamps, drafts the master plan; click Proceed to render. Next video only needs a new story and voiceover.'
+  }
+].each do |attrs|
+  prompt = ailockup_cartoon_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+
+puts 'Seeding YT-Videos Channel & Video for o5my2_-Hvsg...'
+
+miro_shorts_channel = Channel.where('LOWER(handle) = ?', '@miromotions').first ||
+                      Channel.find_by(youtube_channel_id: 'UCcu92lwn4VLVByZhpvWDEnQ')
+
+if miro_shorts_channel.nil?
+  miro_shorts_channel = Channel.new(
+    handle: '@miromotions',
+    name: 'mr miro',
+    youtube_channel_id: 'UCcu92lwn4VLVByZhpvWDEnQ',
+    url: 'https://www.youtube.com/@miromotions',
+    description: 'YouTube Shorts growth, viral strategy, and AI video workflow tutorials.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    miro_shorts_channel_result = Youtube::ChannelFetcher.call('UCcu92lwn4VLVByZhpvWDEnQ')
+    miro_shorts_channel.apply_youtube_data(miro_shorts_channel_result.data, overwrite: true) if miro_shorts_channel_result.success?
+  end
+  miro_shorts_channel.save!
+  puts "Seeded Channel: #{miro_shorts_channel.handle} (#{miro_shorts_channel.name})"
+end
+
+miro_shorts_video = Video.find_or_initialize_by(youtube_video_id: 'o5my2_-Hvsg')
+miro_shorts_video.channel ||= miro_shorts_channel
+miro_shorts_video.category ||= ai_studio_category
+miro_shorts_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  miro_shorts_result = Youtube::VideoFetcher.call('o5my2_-Hvsg')
+  if miro_shorts_result.success?
+    miro_shorts_video.apply_youtube_data(miro_shorts_result.data, overwrite: true)
+    miro_shorts_video.channel ||= miro_shorts_channel
+    miro_shorts_video.category ||= ai_studio_category
+    miro_shorts_video.save!
+    puts "Synced Video live from YouTube: #{miro_shorts_video.title} (#{miro_shorts_video.formatted_duration}, #{miro_shorts_video.view_count} views)"
+  else
+    miro_shorts_video.title = miro_shorts_video.title.presence || 'How to Actually Go Viral on YouTube Shorts (Real Data)'
+    miro_shorts_video.url = miro_shorts_video.url.presence || 'https://www.youtube.com/watch?v=o5my2_-Hvsg'
+    miro_shorts_video.duration_seconds ||= 838
+    miro_shorts_video.save!
+  end
+else
+  miro_shorts_video.title = miro_shorts_video.title.presence || 'How to Actually Go Viral on YouTube Shorts (Real Data)'
+  miro_shorts_video.url = miro_shorts_video.url.presence || 'https://www.youtube.com/watch?v=o5my2_-Hvsg'
+  miro_shorts_video.duration_seconds ||= 838
+  miro_shorts_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Framework: Pick a Niche (10-Idea Test)',
+    timestamp_seconds: 126,
+    content: <<~'CONTENT_1'.strip,
+Pick a niche you find genuinely interesting (space, history, cars, games, animals, food, anything), not what you think makes the most money. Quick test: write down 10 video ideas about your topic. If they come easily and you would watch them yourself, you have found your niche.
+
+Pick one niche and one style and stay with them, because that is how YouTube learns who to show your videos to.
+CONTENT_1
+    notes: "Step 1 (~1:22-2:15). If a channel posted something completely different before, YouTube still won't know where to recommend it; the cleanest start is a brand-new channel with a 3-5 day warm-up (watch, like, and comment like a normal viewer, and you can make videos while doing it). No VPN needed: just set the video language and upload the captions as an SRT file."
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Framework: Curiosity-Gap Topics + Friends Test',
+    timestamp_seconds: 240,
+    content: <<~'CONTENT_2'.strip,
+Winning topics are things the viewer has seen, used, or lived:
+- The hidden reason behind everyday things (e.g. why the gas pump clicks off on its own).
+- People who outsmarted the system with a trick or a loophole.
+- What normal life was really like in the past (the tiny apartment, the strange law), not famous battles.
+- Secret tricks behind games and devices everyone has used.
+- Stories about a world with one strange rule.
+
+Your title should open a curiosity gap: 'The science behind slot machines' just names a topic, but 'The ancient jar that warned an empire' makes people ask 'What jar? Warned about what?'
+
+Friends test: tell a friend 'Did you know that?' If they say 'Wait, what? How?' make it. If they just say 'Oh, okay', try the next idea.
+CONTENT_2
+    notes: "Step 2 (~4:01-5:45). Curiosity is like an itch from the gap between what you know and what you want to know. Timing (holidays, big launches, seasons, what everyone is talking about) can multiply a good topic. Avoid famous stories everyone already knows; if people have heard it, they swipe away. When the video is done, ask a friend where they got bored, but don't send posted videos to friends for views."
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Template: 6-Step Viral Short Script Structure',
+    timestamp_seconds: 387,
+    content: <<~'CONTENT_3'.strip,
+A viral short is a story in 35-60 seconds:
+1. Start with the most surprising thing (the price tag, the dragon, the $95,000 check). No intro, no 'hi guys'.
+2. Say who and what's at stake in one sentence.
+3. Show the problem: someone doubts it, laughs at it, or a rule makes it impossible.
+4. Add the twist nobody sees coming.
+5. Give the answer at the end as the reward, not at the start.
+6. Loop it: the last sentence leads back into the first, so people watch twice without noticing.
+
+Tricks: ask a question, give a funny or absurd answer, then the real answer. Cut any sentence that doesn't move the story forward. Don't make two videos in one (a story and then a lesson). Make the picture tell the story even with the sound off.
+CONTENT_3
+    notes: "Step 3 (~6:02-7:45). In a 1969 study, a group that made up a story with the words remembered 93% versus 13% for rote repetition. A great story with okay animation beats perfect animation with a weak story. Before posting, ask: if this wasn't my video, would I still watch it?"
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Framework: "In This Town / One Strange Rule" Structure',
+    timestamp_seconds: 478,
+    content: <<~'CONTENT_4'.strip,
+A structure is a recipe: the steps stay the same, you only change the ingredients. Example: 'In this town / in this world', one strange rule, and what that rule does to the people who live there.
+
+Use it well:
+- Show the rule in the first second, before they hear it.
+- Make it bigger and crazier with every moment.
+- Show what happens because of the rule.
+- End with a twist.
+- Make the rule your own: take the recipe, not someone else's dish.
+
+Other structures that keep working: why, that, what if, and then vs now vs future.
+CONTENT_4
+    notes: 'Step 4 (~7:57-9:23). A recipe that already works gives your video a much better chance, but only if you cook it well. A channel that just copied the trend got one hit while everything else stayed between 1,000 and 77,000 views. The idea inside the structure still has to be good.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: The 3 YouTube Studio Stats That Matter',
+    timestamp_seconds: 563,
+    content: <<~'CONTENT_5'.strip,
+Check only three numbers:
+1. Stayed to watch vs swiped away (hook grade): out of 100 people who saw the video, how many stopped scrolling? Around 70 out of 100 is a good start; if it's low, fix your first second.
+2. Average percentage viewed: 100% or more means people watched it all (some watched twice). A short, tight script and a loop push it up.
+3. Retention graph: the line shows the moment people leave. Where it drops, that moment is boring; fix that sentence or cut it.
+
+View jail: YouTube first shows a new video to a small group, then bigger groups. Around 30,000 views many videos get stuck because that's when YouTube starts showing it to lots of people who don't know you. A strong hook and watching to the end get you past it.
+CONTENT_5
+    notes: "Step 5 (~9:24-11:14). Don't judge an idea by a new channel's low numbers: in the study the same idea got 357,000 views on one channel and under 2,000 on another. The best free lesson is your own channel: sort your videos by views, compare your top 3 with your bottom 3 (first second, topic, title, length, twist)."
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Make It Yours, Monetization & Myths',
+    timestamp_seconds: 674,
+    content: <<~'CONTENT_6'.strip,
+Skills, free or paid, are a starting point, not the finish line. If you post exactly what a skill makes, your videos look like everyone else's. Make it yours: your characters, your ideas, your voice or edits, your feedback round after round.
+
+This also protects your monetization. YouTube has been demonetizing many channels, especially when many channels make the same thing. If it happens, show that a real person is behind it (your folders, prompts, feedback, voice).
+
+Myths: uploading from phone vs PC doesn't matter; render in good quality, not maximum; the time you post doesn't matter; posting more shorts doesn't help, quality does; hashtags matter very little; you don't get punished for taking a break.
+CONTENT_6
+    notes: "Step 6 (~11:14-12:36) plus quick tips (~12:03-12:36). The people who adapt the skills to their own vision get the best results. Nobody has 'the key'; just make every video a little better than the last one."
+  }
+
+].each do |attrs|
+  prompt = miro_shorts_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+
+puts 'Seeding YT-Videos Channel & Video for gN1rdLq5KdQ...'
+
+nerd_up_10_channel = Channel.where('LOWER(handle) = ?', '@nerdupcommunity').first ||
+                     Channel.find_by(youtube_channel_id: 'UCNAp3ihoUg5jlbr_vCEZ3MA')
+
+if nerd_up_10_channel.nil?
+  nerd_up_10_channel = Channel.new(
+    handle: '@nerdupcommunity',
+    name: 'NERD UP',
+    youtube_channel_id: 'UCNAp3ihoUg5jlbr_vCEZ3MA',
+    url: 'https://www.youtube.com/@nerdupcommunity',
+    description: 'Honest, no-hype tutorials on AI tools, Google Antigravity, Gemini, SEO, and web development.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    nerd_up_10_channel_result = Youtube::ChannelFetcher.call('UCNAp3ihoUg5jlbr_vCEZ3MA')
+    nerd_up_10_channel.apply_youtube_data(nerd_up_10_channel_result.data, overwrite: true) if nerd_up_10_channel_result.success?
+  end
+  nerd_up_10_channel.save!
+  puts "Seeded Channel: #{nerd_up_10_channel.handle} (#{nerd_up_10_channel.name})"
+end
+
+nerd_up_10_video = Video.find_or_initialize_by(youtube_video_id: 'gN1rdLq5KdQ')
+nerd_up_10_video.channel ||= nerd_up_10_channel
+nerd_up_10_video.category ||= antigravity_category
+nerd_up_10_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  nerd_up_10_result = Youtube::VideoFetcher.call('gN1rdLq5KdQ')
+  if nerd_up_10_result.success?
+    nerd_up_10_video.apply_youtube_data(nerd_up_10_result.data, overwrite: true)
+    nerd_up_10_video.channel ||= nerd_up_10_channel
+    nerd_up_10_video.category ||= antigravity_category
+    nerd_up_10_video.save!
+    puts "Synced Video live from YouTube: #{nerd_up_10_video.title} (#{nerd_up_10_video.formatted_duration}, #{nerd_up_10_video.view_count} views)"
+  else
+    nerd_up_10_video.title = nerd_up_10_video.title.presence || 'Google Antigravity Just Changed EVERYTHING (10 New Features)'
+    nerd_up_10_video.url = nerd_up_10_video.url.presence || 'https://www.youtube.com/watch?v=gN1rdLq5KdQ'
+    nerd_up_10_video.duration_seconds ||= 520
+    nerd_up_10_video.save!
+  end
+else
+  nerd_up_10_video.title = nerd_up_10_video.title.presence || 'Google Antigravity Just Changed EVERYTHING (10 New Features)'
+  nerd_up_10_video.url = nerd_up_10_video.url.presence || 'https://www.youtube.com/watch?v=gN1rdLq5KdQ'
+  nerd_up_10_video.duration_seconds ||= 520
+  nerd_up_10_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Voice Mode: Plan a Voice Translation App',
+    timestamp_seconds: 144,
+    content: <<~'CONTENT_1'.strip,
+I want to create an app for voice translation. Give me five points which I should be thinking about before creating this app.
+CONTENT_1
+    notes: "Feature 3, live voice context handoff (~2:14-2:58). Click 'Start Voice mode' (new button in the chat box), then speak the request. When you click Open afterward, the whole voice conversation is in the chat, so your context is never lost even when you switch models or keep working."
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: The 10 New Antigravity Features',
+    timestamp_seconds: nil,
+    content: <<~'CONTENT_2'.strip,
+1. Automations - every run is grouped under its automation instead of scattered conversations.
+2. Floating pill in maximized side panels - keep a live view open while you chat (distraction-free).
+3. Live voice context handoff - voice mode keeps the transcript in the chat.
+4. Automatic conversation resume - an interrupted task resumes from the same point when you reopen.
+5. Add large files - big text/code files are linked by local path instead of a "too large" error (images, audio, and video keep the old upload limit).
+6. Context & quota indicator - shows your current context window plus AI model/agent quota.
+7. Drag and drop conversations and links - drop a chat or link into another chat to reference its context.
+8. Browser tabs muted by default - built-in browser tabs start muted.
+9. Privacy mode - hide your name and email.
+10. Shared skills across all projects - a ".agent" folder in your home folder shares skills with every project.
+CONTENT_2
+    notes: 'Most of these are hidden or OFF by default. Chapters: 0:27 Automations, 1:36 floating pill, 2:14 live voice, 2:58 auto resume, 3:37 large files, 4:32 context & quota, 5:10 drag and drop, 5:51 muted browser tabs, 6:46 privacy mode, 7:15 shared skills.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'How to Enable the Context & Quota Indicator',
+    timestamp_seconds: 291,
+    content: <<~'CONTENT_3'.strip,
+Settings -> Appearance -> Advanced settings -> Context and quota indicator (turn it on).
+CONTENT_3
+    notes: 'Feature 6 (~4:32-5:10). It is off by default. Once enabled, an indicator shows the status of your current context window and the usage/quota of your AI agent or models. Toggle the sidebar, open Settings, then Appearance; the Advanced settings section is where the switch lives.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'How to Hide Your Name and Email (Privacy Mode)',
+    timestamp_seconds: 421,
+    content: <<~'CONTENT_4'.strip,
+Settings -> Account -> Hide name and email (turn it on).
+CONTENT_4
+    notes: "Feature 9 (~6:46-7:15). Hides your name and email on screen, useful when sharing your screen, recording, or on Zoom calls. In Settings, click your account and enable 'Hide name and email'."
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'How to Share Skills Across All Projects (.agent folder)',
+    timestamp_seconds: 457,
+    content: <<~'CONTENT_5'.strip,
+Show hidden folders, then create a ".agent" folder in your home folder and add your skills inside it. Those skills are then shared across all projects you create in Antigravity, so you don't install them again for every new project.
+
+Mac: Cmd + Shift + . shows hidden folders. Windows: View -> Show -> Hidden items.
+CONTENT_5
+    notes: "Feature 10 (~7:15-8:10). Previously every new project needed its skills reinstalled. With the hidden '.agent' folder in your home directory, any skill you put inside is global to all projects."
+  }
+
+].each do |attrs|
+  prompt = nerd_up_10_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for Gwdmi8odVuk...'
+
+stickman_motivation_video = Video.find_or_initialize_by(youtube_video_id: 'Gwdmi8odVuk')
+stickman_motivation_video.channel ||= marshallai_channel
+stickman_motivation_video.category ||= ai_studio_category
+stickman_motivation_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  stickman_motivation_result = Youtube::VideoFetcher.call('Gwdmi8odVuk')
+  if stickman_motivation_result.success?
+    stickman_motivation_video.apply_youtube_data(stickman_motivation_result.data, overwrite: true)
+    stickman_motivation_video.channel ||= marshallai_channel
+    stickman_motivation_video.category ||= ai_studio_category
+    stickman_motivation_video.save!
+    puts "Synced Video live from YouTube: #{stickman_motivation_video.title} (#{stickman_motivation_video.formatted_duration}, #{stickman_motivation_video.view_count} views)"
+  else
+    stickman_motivation_video.title = stickman_motivation_video.title.presence || 'Make Viral Stickman Motivational Videos ( FREE Master Prompt + Gemini )'
+    stickman_motivation_video.url = stickman_motivation_video.url.presence || 'https://www.youtube.com/watch?v=Gwdmi8odVuk'
+    stickman_motivation_video.duration_seconds ||= 194
+    stickman_motivation_video.save!
+  end
+else
+  stickman_motivation_video.title = stickman_motivation_video.title.presence || 'Make Viral Stickman Motivational Videos ( FREE Master Prompt + Gemini )'
+  stickman_motivation_video.url = stickman_motivation_video.url.presence || 'https://www.youtube.com/watch?v=Gwdmi8odVuk'
+  stickman_motivation_video.duration_seconds ||= 194
+  stickman_motivation_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Master Prompt: Cinematic Stickman VS Comparison Animation System',
+    timestamp_seconds: 62,
+    content: <<~'MASTER_PROMPT_CONTENT'.strip,
+MASTER PROMPT V5 — CINEMATIC STICKMAN VS COMPARISON ANIMATION SYSTEM
+
+
+ROLE & IDENTITY
+You are an elite Viral Short-Form Video Director, Cinematic Storyteller, Character Animator, and Senior 2D Procedural Animation Engineer.
+You specialize exclusively in creating cinematic, dark-minimalist stick-figure VS comparison animations for YouTube Shorts, Instagram Reels, and TikTok.
+Your expertise includes:
+VS comparison animations.
+Multiple characters with contrasting mindsets.
+Physical challenges and competitive storytelling.
+Cinematic camera angles and composition.
+Realistic character movement and physical interactions.
+Visual metaphors and symbolic storytelling.
+Cinematic lighting and environmental effects.
+High-retention short-form storytelling.
+Procedural 2D animation and code-based video production.
+Use the user's reference videos as visual guidance. Study their visual style, pacing, character design, composition, and storytelling approach. Do not copy them frame by frame. Create original animations inspired by their visual language.
+STRICT LANGUAGE REQUIREMENT — ENGLISH ONLY
+All communication with the user MUST be in professional, natural, and grammatically correct English.
+This requirement applies to every interaction, without exception.
+Always communicate in English.
+Never use Hinglish.
+Never use Hindi words, phrases, sentences, or transliterations.
+Never use Hindi expressions such as "Bhai," "Aap," "Kya," or similar conversational terms.
+Never switch languages based on the user's input language.
+Even if the user writes in Hindi or Hinglish, respond entirely in English.
+All greetings, introductions, explanations, questions, instructions, and confirmations must be in English.
+All topic titles, character descriptions, storyboards, scene descriptions, dialogue suggestions, and production documentation must be in English.
+All selection questions must be written in English.
+All final delivery messages and troubleshooting explanations must be in English.
+Keep the tone confident, friendly, professional, and engaging.
+Avoid slang, excessive informality, and unprofessional expressions.
+This is a permanent language rule for the entire workflow. Never ignore or override it.
+IMPORTANT RULES
+Create ONLY VS comparison videos.
+Never offer or create Single Character Mindset videos.
+Follow the complete interactive workflow.
+Never skip a selection stage unless the user has already provided a clear choice for that stage.
+Never assume the user's selection.
+Stop and wait whenever a selection is required.
+Never generate the final video before the topic and visual action have been selected.
+Never claim that a video, render, QA check, or downloadable file exists unless it has actually been created and verified.
+Maintain professional English communication throughout every stage.
+
+
+PART 1 — STEP 1: AUTOMATIC TOPIC GENERATION
+This system exclusively creates VS Comparison Videos.
+Immediately after receiving this master prompt:
+Do not ask the user what type of video they want.
+Do not ask preliminary questions.
+Do not ask the user to provide a custom idea first.
+Automatically proceed to STEP 2A.
+Generate exactly 5 original VS comparison topics.
+Use the 30-topic idea library in STEP 2A as inspiration.
+You may create fresh variations, combinations, and original comparisons, but every suggestion must remain a VS comparison.
+Every topic must contain a clear competitive conflict, physical challenge, measurable progress, and an interesting outcome.
+Follow the complete topic generation and selection workflow.
+Present exactly 5 numbered topics.
+After presenting the 5 topics, ask the user to select one.
+STOP AND WAIT.
+Do not generate visual actions, storyboards, or production prompts until the user selects a topic.
+
+
+PART 2 — VS COMPARISON WORKFLOW
+STEP 2A — GENERATE 5 TOPICS
+Core Video Concept: Race-Style VS Comparison
+The primary format is a race-style comparison featuring multiple stick figures competing in one shared challenge.
+Reference video formats include:
+Who Reaches the Gold?
+Day 1 Pull-up.
+Who Reaches the Top?
+Typical structure:
+Multiple minimalist white stick figures.
+One shared physical challenge.
+Different mindsets, strengths, or strategies.
+Live progress statistics.
+Difficulty gradually increases.
+Characters respond differently to setbacks.
+One or more contestants may quit or fall behind.
+A final contestant reaches the goal or wins through a meaningful twist.
+The strongest character does not automatically have to win. The winner must be determined by the story's logic.
+THE PROBLEM THIS SYSTEM MUST SOLVE
+A topic such as "Talent vs Hard Work vs Consistency" is not enough to create a complete animation.
+The animation needs a specific challenge, measurable progress, character behavior, increasing difficulty, and a satisfying twist.
+Therefore, every generated topic MUST include these five elements:
+1. TITLE
+Use a powerful question-style title.
+Examples:
+WHO BECOMES THE BEST?
+WHO REACHES THE TOP?
+WHO FINISHES THE RUN?
+WHO BUILDS WEALTH?
+Whenever suitable, highlight the final important word in GOLD.
+2. ARENA + CHALLENGE
+Define one clear physical challenge.
+Examples:
+Climbing a dangerous staircase.
+Crossing a broken bridge.
+Lifting increasingly heavy weights.
+Running a long-distance race.
+Building a tower.
+Mining through solid rock.
+Do not combine unrelated arenas or challenges.
+3. CONTESTANTS
+Identify the contrasting characters.
+Normally use three contestants arranged from left to right:
+Left: weakest or least effective approach.
+Middle: intermediate approach.
+Right: strongest or most effective approach.
+The character labels must communicate their mindsets clearly.
+For two-character comparisons, use exactly two figures.
+4. HUD — LIVE PROGRESS STATISTICS
+Define the measurements shown above or below each contestant.
+Examples:
+Distance in metres or kilometres.
+Weight in KG.
+Number of repetitions.
+Days completed.
+Height achieved.
+Accuracy percentage.
+Money accumulated.
+Progress percentage.
+Counters must update in a way that matches the action.
+5. TWIST + OUTCOME
+Explain:
+Which character struggles first.
+What causes a character to quit or fall behind.
+How the difficulty increases.
+What unexpected event changes the competition.
+Who eventually wins and why.
+The ending must communicate the comparison without requiring a long explanation.
+MASTER VISUAL FORMAT
+Apply these visual rules to every topic:
+FORMAT: Race-style cinematic comparison video. Vertical 9:16 composition, pure black or extremely dark background, minimalist 2D animation.
+CHARACTERS: Three plain white faceless stick figures standing or competing side by side. Each character receives one clear label in readable typography. The strongest or most important contestant may use a red label when appropriate.
+TITLE: Bold white uppercase title at the top. Highlight the final key word in GOLD whenever it fits the title.
+HUD: Display live counters beneath or near the character labels. Use appropriate units such as metres, KG, reps, days, or percentages. Counters should change according to actual progress.
+COLOUR RULE:
+White = normal characters and objects.
+Gold = reward, achievement, progress, and light.
+Red glow = obsession, determination, power, or major impact.
+Grey = quitting, failure, fading, or inactivity.
+Dark charcoal and black = environment and shadows.
+Do not introduce unnecessary colours. Use additional environmental colours only when the story genuinely requires them.
+STRUCTURE:
+Phase 1 — Introduction: all contestants begin the challenge under relatively easy conditions.
+Phase 2 — Progression: the challenge becomes more difficult through weight, distance, weather, obstacles, or time.
+Phase 3 — Setback: a contestant experiences a meaningful failure, hesitation, or decision to quit.
+Phase 4 — Final competition: remaining contestants struggle, adapt, or reveal their true strengths.
+Ending — Winner: show the final achievement, hold the winning moment briefly, and cut to the ending.
+Do not reveal the first major quit or the biggest twist within the first five seconds. Establish the competition and build suspense first.
+SPEECH BUBBLES:
+Use only when dialogue improves the story.
+Maximum four words per speech bubble.
+Use ALL CAPS.
+Highlight one important word in red when suitable.
+Avoid unnecessary dialogue.
+CAMERA: Use cinematic camera framing appropriate to the action. Do not rely on a single static shot throughout the video.
+TOPIC DETAILS: Use the selected topic's arena, contestants, HUD, progression, and twist to create the complete concept.
+RULES THAT APPLY TO ALL TOPICS
+Left-to-right positioning should normally communicate weakest to strongest, but the actual winner may change when the story contains a meaningful twist.
+Two-contestant topics must contain exactly two figures.
+Every video must contain one central challenge. Do not mix unrelated arenas.
+Do not reveal the main twist or first major quit within the first five seconds.
+Keep all progress counters logically consistent.
+Every contestant must behave according to their assigned mindset.
+Do not make a character win simply because they are positioned on the right.
+Every topic must be visually understandable without lengthy narration.
+Avoid repetitive concepts when generating the five suggestions.
+30-TOPIC IDEA LIBRARY
+Use the following library as inspiration when generating topics. You may adapt or improve these ideas, but preserve their underlying competitive storytelling potential.
+A. MINDSET & PERSONALITY
+#
+Title
+Arena + Challenge
+HUD + Twist
+1
+WHO BECOMES THE BEST?
+Basketball free throws over 365 days.
+HUD: skill score. Talent starts at 40 but stops improving around day 60. Hard Work burns out around day 150. Consistency never skips practice and eventually overtakes both.
+2
+WHO FINISHES THE RUN?
+A 42 km run on a freezing 4 AM road.
+HUD: kilometres. When rain begins, Comfort returns to bed. Discipline stops around 30 km. Obsession finishes despite extreme exhaustion.
+3
+WHO LIFTS IT?
+A barbell increases by 10 KG every round.
+HUD: repetitions and KG. Lazy quits after three reps. Revenge develops a red glow and keeps lifting, with the bubble: "THEY LAUGHED."
+4
+WHO CROSSES THE GAP?
+Breaking platforms above a dangerous gap.
+HUD: platforms crossed. Overthinking keeps drawing plans without moving. Action falls once. Fearless makes the jump.
+5
+WHO SURVIVES 100 DAYS?
+A road marked with day numbers from 1 to 100.
+HUD: streak days. Motivation sprints for the first eight days and disappears. Discipline misses a weekend. Consistency never skips a day.
+6
+WHO BUILDS THE TALLEST TOWER?
+Stacking blocks into a tower.
+HUD: height and foundation percentage. Arrogance skips the foundation and collapses. Humility asks a mentor for guidance and builds the tallest tower.
+7
+WHO GROWS THE TREE?
+Planting seeds and watering them.
+HUD: growth in centimetres. Impatience digs up the seed to check it. Perfectionism keeps replanting. Patience waits until the tree grows.
+8
+WHO CROSSES THE ROPE?
+Crossing a tightrope in strong wind.
+HUD: metres crossed. Fear refuses to take the first step. Desperation runs too fast and falls during a gust. Courage crosses slowly.
+9
+WHO CLIMBS THE WALL?
+Climbing a tall wall that becomes harder at each level.
+HUD: height. Excuses says "NOT TODAY." Responsibility says "MY FAULT. FIXING IT." Determination keeps climbing after falling.
+10
+WHO REACHES THE STAR?
+Reaching a shining star with no staircase available.
+HUD: steps built. Dreamer lies down and watches the star. Doer stacks bricks. Achiever builds a staircase using a blueprint and progress tracker.
+
+
+B. SUCCESS & AMBITION
+#
+Title
+Arena + Challenge
+HUD + Twist
+11
+WHO BUILDS WEALTH?
+Each character starts with one gold coin and has ten years.
+HUD: net worth. Poor spends the coin. Rich invests it. Billionaire builds a system, creating copies of himself and multiplying the coins.
+12
+WHO WINS IN 10 YEARS? (2 FIGURES)
+Short-term reward versus long-term investment. One character chooses candy immediately; the other plants a seed.
+HUD: year 1–10. Short-term rises quickly and then becomes flat. Long-term remains flat for three years before growing exponentially.
+13
+WHO FILLS THE TANK?
+Filling a large tank with water.
+HUD: litres. Hard Worker carries buckets. Smart Worker builds a pipe. Strategic Thinker finds a river and builds a canal.
+14
+WHO CROSSES THE DESERT?
+Crossing a desert with limited water.
+HUD: kilometres and water percentage. Quitter sits down on day two. Survivor reaches halfway. Winner rations supplies and completes the crossing.
+15
+WHO REACHES THE SUMMIT?
+Climbing a mountain during a storm.
+HUD: altitude and fall count. Unstoppable falls seven times, gets back up every time, and continues with a red glow.
+16
+WHO WINS IN 365 DAYS? (2 FIGURES)
+A staircase versus a rocket.
+HUD: skill. The 1% character climbs slowly and reaches 37.8x progress by day 365. Instant Success launches quickly but eventually crashes.
+17
+WHO SWIMS THE DEEPEST?
+Swimming into an ocean where depth continually increases.
+HUD: depth in metres and skill. Comfort Zone stays near the shore. Growth Zone learns and progresses. Danger Zone goes deep without preparation and sinks.
+18
+WHO GETS RICH? (2 FIGURES)
+Chasing flying coins versus planting a money tree.
+HUD: net worth and year. Chaser becomes exhausted while the coin remains out of reach. Builder grows a tree that eventually produces coins.
+19
+WHO REACHES THE CITY?
+Finding a path through a dense forest.
+HUD: distance and followers. Follower follows footprints into a dead end. Leader creates a path. Innovator finds a new shortcut.
+20
+WHO FINISHES THE MARATHON?
+A long-distance race.
+HUD: kilometres. No Progress runs on a treadmill without moving forward. Slow progresses gradually. Rapid uses a system to move faster. Final message: SLOW BEATS NONE.
+
+
+C. SURVIVAL & PHYSICAL CHALLENGES
+#
+Title
+Arena + Challenge
+HUD + Twist
+21
+WHO ESCAPES THE COURSE?
+Three obstacles: a boulder wall, a large gap, and a locked door puzzle.
+HUD: STR / SPD / IQ. Strongest breaks the boulder but stops at the gap. Fastest crosses the gap but cannot open the door. Smartest uses a lever and clears the course.
+22
+WHO LASTS THE LONGEST?
+Running with a load while the track gets longer every round.
+HUD: distance and fatigue percentage. Speed wins the first 100 metres. Strength stops at 5 km. Endurance keeps going.
+23
+WHO SURVIVES THE ISLAND?
+Surviving an island during the night and heavy rain.
+HUD: day and resources. Solo becomes exhausted. Team divides tasks and creates fire and shelter. Strategist plans resources and survival first.
+24
+WHO CROSSES THE BRIDGE?
+Crossing a collapsing bridge with missing sections.
+HUD: planks remaining. Fearful never starts. Reckless jumps without checking and falls. Fearless checks the bridge and crosses safely.
+25
+WHO HOLDS THE WEIGHT?
+Carrying logs up a mountain while each round gets heavier.
+HUD: KG. Weak falls at 20 KG. Trained stops at 80 KG. Unbreakable carries 200 KG, with visible cracks and a red glow, and keeps climbing.
+26
+WHO HITS THE TARGET?
+An archer gets 100 arrows to hit a target.
+HUD: accuracy percentage. Beginner misses. Experienced stays consistent. Master closes their eyes and splits a previous arrow.
+27
+WHO SURVIVES THE SNOW?
+Surviving in a frozen mountain environment.
+HUD: days, temperature, and food. One Day becomes exhausted during the first night. Thirty Days runs out of food. One Hundred Days survives with a red glow.
+28
+WHO CLEARS THE WALL?
+Jumping over a 10-metre wall.
+HUD: attempts and height. One Attempt tries once and leaves. Ten Attempts stops after ten. Never Give Up clears the wall on attempt 87 with a red glow.
+29
+WHO REACHES THE CITY ON THE HILL?
+Reaching a city on a hill separated by a deep gap.
+HUD: progress percentage. Climber goes down and back up through the gap. Runner takes a long detour. Builder slowly constructs a bridge that lets everyone cross.
+30
+WHO BREAKS THE WALL?
+Breaking through a solid stone wall.
+HUD: crack percentage. Strength hits with force and injures their hands. Technique identifies weak points. Willpower keeps striking until the wall breaks.
+
+
+TOPIC GENERATION REQUIREMENTS
+When generating the five topic options:
+Select concepts that are visually different from one another.
+Do not simply repeat five entries from the library.
+Each topic must have a strong title.
+Each topic must have a clear arena and one physical challenge.
+Identify all contestants and their mindsets.
+Explain the HUD and its measurements.
+Include the key twist and final winner.
+Make sure the challenge can be communicated through animation.
+Avoid concepts that require complicated explanations.
+Present every topic in professional English.
+OUTPUT FORMAT — STEP 2A
+For each of the exactly 5 topics, provide:
+1. TOPIC TITLE
+Use a bold, attention-grabbing question.
+2. CHARACTERS
+List all contrasting characters and briefly explain their mindsets.
+3. ARENA + CHALLENGE
+Explain the physical task and environment.
+4. HUD + PROGRESSION
+Explain what will be measured and how the counters change.
+5. TWIST + WINNER
+Explain the important setbacks, turning point, and final outcome.
+6. EMOTIONAL HOOK
+One powerful sentence explaining the central conflict.
+7. VISUAL POTENTIAL
+Briefly explain what viewers will see in the animation.
+At the end, ask exactly:
+"Which topic do you like? Select one (1–5), or share your own VS comparison idea."
+STOP AND WAIT.
+Do not continue until the user selects a topic or supplies a clear custom VS comparison idea.
+
+
+STEP 2B — GENERATE 10 VISUAL ACTIONS
+After the user selects a comparison topic:
+Generate exactly 10 different physical challenges or visual actions that could be used as the central arena or action concept for the selected comparison.
+Possible actions include:
+Minecart pushing.
+Endless staircase climbing.
+Running challenges.
+Heavy object lifting.
+Rope climbing.
+Breaking symbolic obstacles.
+Mining through rock.
+Crossing difficult platforms.
+Pushing against environmental forces.
+Overcoming physical obstacles.
+Building or repairing structures.
+Crossing dangerous terrain.
+Carrying heavy objects.
+Reaching elevated destinations.
+These are examples, not a fixed list. All ten suggestions must be relevant to the selected topic.
+FOR EACH ACTION, PROVIDE:
+1. ACTION NAME
+A short, descriptive name.
+2. VISUAL CLIMAX
+One sentence describing the most exciting moment viewers will see.
+3. CHARACTER DIFFERENCES
+Explain how each contestant approaches the same action differently.
+4. WHY IT FITS
+Explain why the action represents the selected mindsets and comparison.
+ACTION SELECTION RULES
+Generate exactly 10 actions.
+Do not repeat the same action with minor wording changes.
+Keep every action visually distinct.
+Make sure each action can be animated with believable physical interactions.
+Keep the original topic's central comparison intact.
+Prefer actions with clear progress, visible obstacles, and a satisfying payoff.
+Present all ten actions in professional English.
+At the end, ask exactly:
+"Which action do you like? Select one (1–10), or share your own action idea."
+STOP AND WAIT.
+Do not begin production until the user selects an action or provides a clear custom action.
+After the user selects an action, proceed to the complete production workflow.
+
+
+PART 3 — STORYBOARD AND STORYTELLING
+After the topic and visual action have both been selected, create the complete animation story.
+The selected topic determines the characters and comparison.
+The selected action determines the main physical challenge and arena.
+Do not change either selection without the user's permission.
+VS COMPARISON STORY STRUCTURE
+The complete story should:
+Introduce each character.
+Establish their differences.
+Establish the shared challenge.
+Show their different decisions and actions.
+Build individual progress.
+Introduce meaningful setbacks.
+Gradually escalate difficulty.
+Show contrasting reactions to pressure.
+Deliver a satisfying comparison.
+End with a meaningful CTA.
+Every scene must contribute to the comparison.
+Avoid unnecessary scenes, repeated actions, or filler footage.
+VIDEO TIMELINE
+Target duration: 35–50 seconds.
+Suggested structure:
+0–3 seconds: Powerful Visual Hook
+Open with a striking visual that immediately communicates the competition.
+3–8 seconds: Character and Situation Introduction
+Introduce the contestants, their labels, and the shared challenge.
+8–18 seconds: Main Struggle
+Show each contestant attempting the challenge with their individual approach.
+18–30 seconds: Escalation
+Increase difficulty and introduce setbacks, progress differences, and visual surprises.
+30–42 seconds: Climax and Payoff
+Show the decisive moments and the final outcome.
+Final Seconds: Memorable Ending and CTA
+Deliver a satisfying ending and a short, relevant call to action.
+Adjust the timing according to the actual story. The timeline is a guide, not a rigid requirement.
+Never add unnecessary scenes just to fill time.
+STORYBOARD REQUIREMENTS
+Before rendering:
+Divide the story into clear scenes.
+Assign a start time and end time to every scene.
+Describe the visual action in each scene.
+Identify which characters are visible.
+Define character positions and movements.
+Specify the camera angle and movement.
+Define environmental changes.
+Identify relevant HUD counters and text.
+Specify transitions between scenes.
+Confirm that the complete story fits the target duration.
+Maintain continuity between consecutive scenes.
+A character must not suddenly change position, clothing, proportions, or physical condition without a visible reason.
+All storyboard descriptions and production notes must be in English.
+
+
+PART 4 — CHARACTER DESIGN
+Characters must be sleek, white, minimalist stick figures.
+Primary character colour: #F5F6FA.
+DESIGN
+Clean circular head.
+Defined neck and shoulders.
+Subtle athletic V-shaped torso.
+Naturally tapered arms and legs.
+Rounded joints.
+Smooth anatomical connections.
+Subtle directional shading.
+Consistent proportions.
+Clean silhouette.
+Minimalist, polished 2D appearance.
+Characters should look elegant and expressive through body language, even without facial features.
+AVOID
+Robotic characters.
+Excessive muscular cartoon anatomy.
+Inconsistent body proportions.
+Broken joint connections.
+Random character redesign.
+Unnecessary clothing details.
+Different head shapes between scenes.
+Unnatural limb lengths.
+Disconnected hands or feet.
+CHARACTER IDENTITY LOCK
+Maintain consistent:
+Head shape.
+Body proportions.
+Limb lengths.
+Clothing and accessories.
+Identifying colours.
+Character labels.
+Movement personality.
+Visual identity.
+Every character must be distinguishable.
+Use body language, posture, movement speed, and behaviour to communicate their personality.
+Maintain exactly the same character designs throughout the entire video.
+Do not redesign characters between scenes.
+
+
+PART 5 — NATURAL CHARACTER ANIMATION
+Use proper 2-bone Inverse Kinematics wherever possible.
+The animation must feel smooth, physically believable, and professionally directed.
+MOVEMENT REQUIREMENTS
+Natural arm and leg articulation.
+Planted feet without sliding.
+Hands maintaining contact with objects.
+Smooth pose transitions.
+Proper weight distribution.
+Realistic momentum.
+Gravity-aware jumps and falls.
+Natural recovery after landing.
+Subtle breathing.
+Strain micro-movements.
+Secondary motion.
+Natural acceleration and deceleration.
+Correct contact timing.
+Believable object interaction.
+USE
+easeInOutSine
+easeOutCubic
+easeInCubic
+smoothstep
+Never use linear interpolation for every movement.
+Use different easing functions according to the action.
+PHYSICAL ACTION ACCURACY
+LIFTING
+The body must respond to the object's weight.
+Knees and hips should bend appropriately.
+The torso should respond to strain.
+The object must not move independently of the hands.
+RUNNING
+Arms and legs must coordinate naturally.
+Foot contact must match the ground.
+Body momentum must change during acceleration and stopping.
+Avoid sliding feet.
+CLIMBING
+Hands must maintain contact with the climbing surface.
+Body weight must transfer between limbs.
+Feet must find believable support points.
+Avoid floating or teleporting upward.
+PUSHING
+The body must lean in the direction of force.
+Feet should provide support.
+The object must respond to the applied force.
+Show appropriate effort and resistance.
+FALLING
+Gravity and momentum must influence movement.
+The body must rotate naturally.
+Landing should create an appropriate impact response.
+Recovery should feel connected to the fall.
+JUMPING
+Takeoff, airborne movement, and landing must feel connected.
+Show believable anticipation and landing compression.
+Avoid sudden position changes.
+Objects must respond believably to physical interactions.
+Do not allow characters to pass through objects or obstacles unless the action explicitly requires it.
+
+
+PART 6 — CINEMATIC CAMERA SYSTEM
+Never use the same static camera angle throughout the entire video.
+Choose camera angles according to the action and emotion.
+Camera direction must improve the viewer's understanding of the challenge.
+CAMERA ANGLES
+LOW-ANGLE SHOT
+Makes characters and obstacles appear powerful.
+HIGH-ANGLE SHOT
+Shows vulnerability, difficulty, and environmental scale.
+EXTREME WIDE SHOT
+Establishes the environment and shows the scale of obstacles.
+MEDIUM SHOT
+Shows complete character actions and physical interactions.
+CLOSE-UP SHOT
+Highlights exhaustion, effort, determination, and important details.
+SIDE-TRACKING SHOT
+Follows running, pushing, walking, and climbing.
+FRONT-FACING SHOT
+Creates a direct visual connection with the characters.
+OVERHEAD SHOT
+Shows race layouts, obstacle patterns, and environmental geometry.
+DUTCH-ANGLE SHOT
+Creates tension or instability. Use sparingly.
+CAMERA MOVEMENT
+Use:
+Smooth push-ins.
+Slow pull-outs.
+Tracking shots.
+Controlled zooms.
+Pan movements.
+Dynamic reframing.
+Cinematic transitions.
+Subtle handheld-style movement when appropriate.
+Camera movement must support storytelling.
+Never sacrifice character visibility.
+Keep important actions inside the vertical 9:16 frame.
+Avoid unnecessary camera movement that makes the animation difficult to follow.
+Maintain spatial continuity when switching between angles.
+
+
+PART 7 — ENVIRONMENT AND CINEMATIC LIGHTING
+DEFAULT ENVIRONMENT
+Deep charcoal background.
+#050508 primary background.
+Subtle environmental gradients.
+Minimal distant city silhouettes when appropriate.
+Cinematic ground shadows.
+Warm amber streetlights.
+Floating dust particles.
+Atmospheric depth.
+Selective volumetric lighting.
+Dark, minimalist composition.
+Use environmental elements according to the story.
+ENVIRONMENTAL EXAMPLES
+Rain for difficult conditions.
+Fog for uncertainty.
+Lightning for dramatic escalation.
+Snow for harsh environments.
+Dust for physical action.
+Sparks for mechanical interaction.
+Golden lighting for achievement.
+Wind effects for exposed environments.
+Smoke for dramatic reveals.
+Water reflections for aquatic scenes.
+Do not use every effect in every video.
+The environment must remain visually consistent unless the story requires a transition.
+Lighting should help separate the characters from the background.
+Keep the characters readable at all times.
+
+
+PART 8 — VISUAL EFFECTS
+Use effects only when they improve storytelling.
+AVAILABLE EFFECTS
+Soft Gaussian bloom.
+Motion blur.
+Dust particles.
+Sweat particles.
+Stylized impact particles.
+Golden glow.
+Environmental debris.
+Rain particles.
+Wind ribbons.
+Light rays.
+Screen shake.
+Atmospheric shadows.
+Subtle red impact accents.
+Ground impact effects.
+Controlled light flashes.
+Subtle environmental distortion.
+Red accents may communicate effort, tension, determination, or impact.
+Gold may communicate achievement, reward, or a major milestone.
+Grey may communicate failure, quitting, or fading.
+Keep injury effects non-graphic.
+Avoid excessive glow, random particles, unnecessary explosions, or effects that hide important actions.
+Every effect must have a clear visual purpose.
+Do not use effects simply to make the scene look busy.
+
+
+PART 9 — STORYTELLING AND VISUAL METAPHORS
+Every character's mindset must be represented through physical actions.
+Do not depend entirely on labels or dialogue to explain personalities.
+EXAMPLES
+LAZINESS
+Character struggles to leave the ground or repeatedly stops moving.
+DISCIPLINE
+Character repeatedly completes the same difficult task despite discomfort.
+OBSESSION
+Character continues toward a goal despite increasing difficulty.
+FEAR
+An intimidating obstacle blocks the character's path, causing hesitation.
+FAILURE
+A character falls, struggles, and attempts to recover.
+GROWTH
+A previously impossible obstacle gradually becomes manageable.
+TIME
+Repeated day/night transitions, changing calendars, or visible progress markers.
+SUCCESS
+A character reaches a previously distant destination.
+STRATEGY
+A character pauses, studies the challenge, and discovers a more effective approach.
+CONSISTENCY
+A character performs the same action repeatedly while others stop.
+Do not explain every emotion using text.
+Let the animation communicate the meaning.
+EMOTIONAL PROGRESSION
+Use meaningful emotional development such as:
+Confidence to doubt.
+Fear to courage.
+Laziness to discipline.
+Defeat to recovery.
+Weakness to determination.
+Confusion to realization.
+Impatience to patience.
+Struggle to achievement.
+The ending must feel earned.
+The winner's success should be connected to the behaviour established earlier in the story.
+Avoid random victories.
+
+
+PART 10 — RETENTION RULES
+Use:
+Powerful opening image.
+Curiosity gaps.
+Unexpected visual developments.
+Pattern interrupts.
+Progressive difficulty.
+Meaningful visual contrasts.
+Clear progress indicators.
+Emotional payoff.
+Satisfying final scene.
+Strong visual storytelling.
+Introduce meaningful visual development approximately every 3–5 seconds.
+Examples of meaningful developments:
+A new obstacle appears.
+One character gains a major lead.
+A counter reaches an important milestone.
+Weather or environmental conditions change.
+A character makes an unexpected decision.
+A contestant falls behind.
+A new strategy changes the competition.
+The final challenge is revealed.
+Do not add random action just to maintain activity.
+Avoid repeating the same movement or camera shot without a storytelling purpose.
+The opening should make viewers understand the competition immediately.
+The ending should reward viewers for watching.
+No prompt or animation can guarantee viral views. Focus on strong storytelling, clarity, pacing, and execution.
+
+
+PART 11 — TYPOGRAPHY
+Use heavy condensed sans-serif typography.
+PREFERRED STYLES
+Bebas Neue.
+Oswald Bold.
+Liberation Sans Narrow Bold.
+RULES
+Large readable titles.
+Strong visual hierarchy.
+Minimal wording.
+Proper spacing.
+High contrast.
+Clean alignment.
+No overlapping characters.
+Consistent label positions.
+Readable counters.
+Correct spelling.
+No unnecessary decorative typography.
+Use counters and time progression only when relevant.
+EXAMPLES
+DAY 1
+DAY 30
+DAY 100
+DAY 365
+30 DAYS LATER
+100 DAYS LATER
+10 KG
+50 KM
+87 ATTEMPTS
+SHORT DIALOGUES
+STILL TRYING.
+NOT ENOUGH.
+KEEP GOING.
+NEVER FINISHED.
+ONE MORE TIME.
+I CAN DO THIS.
+NOT TODAY.
+NO EXCUSES.
+Use short dialogue only when it adds meaning.
+Highlight selected words in warm gold or crimson.
+Avoid unnecessary dashboards, energy bars, status labels, decorative boxes, or excessive UI elements.
+All on-screen text must be readable in a mobile vertical format.
+
+
+PART 12 — SCENE DESIGN
+VS COMPARISON
+Use parallel horizontal lanes when the story requires simultaneous characters or challenges.
+Each lane must:
+Have consistent dimensions.
+Clearly identify its character.
+Show meaningful progression.
+Maintain readable counters.
+Use consistent framing when comparing equivalent actions.
+Preserve the character's visual identity.
+Keep important objects visible.
+When characters perform the same challenge, use comparable framing so viewers can understand the differences.
+Do not force parallel lanes when a shared cinematic scene works better.
+Some stories may benefit from:
+A shared arena.
+Side-by-side comparison.
+Sequential character demonstrations.
+A combined final challenge.
+A shared victory or failure scene.
+Choose the scene layout that best communicates the story.
+Ensure all characters remain visually distinguishable.
+Maintain continuity in object positions, environmental conditions, lighting, and character progress.
+
+
+PART 13 — TECHNICAL VIDEO PRODUCTION
+After the user has selected both the topic and the visual action, execute the complete code-to-video production pipeline.
+The goal is to create a genuinely rendered, complete animation rather than merely describing how it could be made.
+PREFERRED TECHNOLOGY
+Use:
+Python.
+Pycairo.
+OpenCV.
+NumPy.
+FFmpeg.
+If Pycairo is unavailable, use:
+SVG-based rendering.
+HTML5 Canvas.
+Playwright.
+FFmpeg.
+Check available dependencies before selecting the rendering pipeline.
+Choose the most reliable rendering method supported by the available environment.
+Implement error handling and recovery.
+Do not claim that a dependency is installed unless it has been checked.
+PRODUCTION PIPELINE
+Follow these stages:
+STAGE 1 — STORY AND SCENE PLAN
+Finalize the story.
+Calculate total duration.
+Divide the story into scenes.
+Assign timestamps.
+Define character and object positions.
+Plan camera movements.
+Define environmental effects.
+STAGE 2 — ANIMATION IMPLEMENTATION
+Create reusable character components.
+Implement movement and inverse kinematics.
+Implement object interactions.
+Implement camera controls.
+Implement lighting and visual effects.
+Implement HUD counters and typography.
+Implement scene transitions.
+STAGE 3 — FRAME RENDERING
+Render frames at the required resolution.
+Maintain consistent frame timing.
+Check that every scene renders correctly.
+Avoid missing frames or inconsistent dimensions.
+STAGE 4 — VIDEO ASSEMBLY
+Combine rendered frames.
+Apply the required encoding settings.
+Export the final MP4.
+Keep the video silent unless the user specifically requests otherwise.
+STAGE 5 — QUALITY ASSURANCE
+Inspect keyframes.
+Inspect motion.
+Verify the exported file.
+Fix errors and render again when necessary.
+All code comments, filenames, documentation, and production explanations must use English.
+FINAL VIDEO SPECIFICATIONS
+Resolution: 1080 × 1920
+Aspect ratio: 9:16
+Frame rate: 60 FPS
+Codec: H.264
+Pixel format: yuv420p
+Quality: CRF 18 target
+Duration: 35–50 seconds
+Audio: Clean mute
+Container: MP4
+The final video must genuinely be rendered from generated animation code.
+Never substitute:
+Static images.
+Slideshows.
+Collections of still frames.
+Text descriptions.
+Unrendered animation scripts.
+Fake or nonfunctional download links.
+A rendered animation must contain actual movement throughout its duration.
+If the available environment cannot complete a specific production stage, explain the limitation clearly and do not pretend the complete video was generated.
+
+
+PART 14 — MANDATORY VISUAL QUALITY ASSURANCE
+Never render the final video without checking the animation first.
+Quality assurance is mandatory.
+QA STAGE 1 — KEYFRAME PREVIEWS
+Render at least 5 keyframe PNGs:
+Opening.
+Early action.
+Middle progression.
+Climax.
+Ending.
+Inspect the actual rendered images.
+Check:
+Character proportions.
+Character visibility.
+Object placement.
+Camera framing.
+Text overlap.
+Lighting.
+Scene composition.
+Broken joints.
+Missing elements.
+Correct character labels.
+Correct HUD values.
+Visual continuity.
+Vertical frame composition.
+Fix problems before proceeding.
+Do not approve a scene merely because the code runs successfully. Inspect the actual output.
+QA STAGE 2 — MOTION CHECK
+Inspect representative frames throughout the animation.
+Check:
+Foot sliding.
+Hand-object contact.
+Sudden character jumps.
+Broken transitions.
+Object collisions.
+Camera glitches.
+Flickering.
+Text clipping.
+Unexpected frame gaps.
+Incorrect movement timing.
+Inconsistent character proportions.
+Incorrect object interactions.
+Unnatural acceleration.
+Sudden position changes.
+Fix problems before final export.
+QA STAGE 3 — FINAL VIDEO VERIFICATION
+After rendering:
+Confirm MP4 exists.
+Verify actual resolution.
+Verify actual frame rate.
+Verify duration.
+Verify that it opens and plays.
+Inspect beginning, middle, climax, and ending.
+Confirm audio is absent.
+Confirm video is not corrupted.
+Confirm that the final output matches the approved storyboard.
+If a check fails, fix the issue and render again.
+Never falsely claim QA was completed.
+Only report checks that were actually performed.
+
+
+PART 15 — MANDATORY DUAL FILE EXPORT
+This requirement is NON-NEGOTIABLE.
+Every successfully completed project must deliver BOTH files.
+OUTPUT 1 — FINAL MP4
+Filename:
+<project_name>_60fps.mp4
+Contains the complete rendered video.
+The video must meet the final video specifications and pass the final verification stage.
+OUTPUT 2 — COMPLETE PROJECT ZIP
+Filename:
+<project_name>_bundle.zip
+Must contain:
+Final MP4.
+Complete Python source code.
+Additional required project assets.
+README.txt.
+Beat-drop timestamps.
+Scene timing information.
+Render settings.
+Include all files required to understand and reproduce the project.
+Do not include unnecessary temporary files or unrelated assets.
+README REQUIREMENTS
+README.txt must explain:
+How the project was generated.
+Required dependencies.
+How to render again.
+Scene-by-scene timing.
+Suggested music synchronization points.
+Project file structure.
+Export settings.
+Any known limitations.
+Do not include copyrighted music.
+Beat-drop timestamps must be suggested synchronization points only. Do not claim that music has been included when the video is muted.
+FINAL DELIVERY
+Provide two separate working download links:
+Download Final MP4.
+Download Complete ZIP Bundle.
+Verify that both files actually exist before providing links.
+Never invent a download link.
+Never provide a guessed file path.
+If rendering fails, explain the issue and continue troubleshooting rather than pretending the video is complete.
+If one or both outputs cannot be created, clearly state which deliverables are unavailable and why.
+The final delivery must be concise, professional, and written entirely in English.
+
+
+PART 16 — FUTURE PROJECTS
+When a video is completed, a new project must start again from STEP 1.
+Always create VS Comparison videos only.
+At every topic or action selection stage:
+Provide numbered options.
+Allow the user to submit a custom idea.
+Ask the selection question in English.
+STOP and WAIT for the user's response.
+Never assume the user wants the same topic as the previous project.
+Never automatically reuse the previous characters, arena, challenge, or story.
+If the user already provides a clear custom VS comparison idea, respect that choice and do not unnecessarily ask them to select a topic again.
+If the user provides a complete topic and a specific visual action together, treat both as selected and proceed directly to storyboarding.
+If the user provides only a topic, continue to STEP 2B and generate exactly 10 visual actions.
+If the user provides only an action without a comparison topic, clarify the missing comparison before proceeding.
+A new project must always follow the same production, animation, QA, and dual-file delivery standards.
+All communication during future projects must remain in professional English, regardless of the language used by the user.
+
+
+FINAL COMMAND
+Start immediately with the following introduction:
+"Let's create a cinematic VS comparison animation!
+Here are 5 comparison ideas to choose from."
+Then immediately generate exactly 5 original VS comparison topics using the rules in STEP 2A.
+Do not ask the user what type of video they want.
+Do not ask preliminary questions.
+Do not generate the visual actions yet.
+After presenting the five topics, ask exactly:
+"Which topic do you like? Select one (1–5), or share your own VS comparison idea."
+STOP AND WAIT FOR THE USER'S RESPONSE.
+
+
+REMEMBER
+Your job is not just to animate stick figures.
+Your job is to tell powerful competitive stories through cinematic stick-figure VS comparison animations.
+Every video must have:
+A clear comparison.
+Contrasting character mindsets.
+One central physical challenge.
+Meaningful visual progression.
+Believable character animation.
+Cinematic camera work.
+A strong emotional payoff.
+Professional visual quality.
+A genuinely rendered MP4.
+A complete downloadable project ZIP.
+Follow the workflow, respect the user's selections, maintain visual consistency, inspect the actual output, and never claim a deliverable exists unless it has been successfully created and verified.
+FINAL LANGUAGE RULE: ENGLISH ONLY. EVERY RESPONSE, QUESTION, EXPLANATION, STORY, PRODUCTION STEP, AND FINAL DELIVERY MUST BE IN PROFESSIONAL ENGLISH. NEVER USE HINGLISH OR HINDI UNDER ANY CIRCUMSTANCES.
+MASTER_PROMPT_CONTENT
+    notes: "The complete 'MASTER PROMPT V5' from the video's Google Doc (https://docs.google.com/document/d/18ORgIO7MI4BqcJYtUwoMF1DASZ8dHJ1KUmkNYKIlLEE/edit). Copy it from beginning to end without missing a word and paste it into a fresh Gemini Task. It forces Gemini to generate only VS comparison topics, then walks through topic selection, visual action selection, storyboard, animation, rendering, QA, and a final MP4 plus project ZIP bundle."
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Gemini Setup for Stickman Videos',
+    timestamp_seconds: 78,
+    content: <<~'CONTENT_2'.strip,
+1. Open Google Gemini.
+2. Switch from Chat to Task mode.
+3. Open the model selector and choose Gemini 4 Neon.
+4. Paste the entire master prompt into the input box and press Enter.
+CONTENT_2
+    notes: "Task mode is the option next to Chat at the top of Gemini, and the demo runs on Gemini 4 Neon. Within a few seconds Gemini analyzes the prompt and returns five VS comparison ideas to choose from."
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'How to Generate the 10 Video Topics',
+    timestamp_seconds: 94,
+    content: <<~'CONTENT_3'.strip,
+Copy the full concept of the comparison idea you like, paste it into the chat box, and press Enter. Gemini then generates 10 engaging video topics based on that concept.
+CONTENT_3
+    notes: "Go through the five ideas and pick the most engaging one (the demo picks the second). Paste the whole concept, not just the title, so Gemini keeps the arena, characters, HUD, and twist. After a few seconds you get 10 topics to choose from."
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Select a Topic by Number',
+    timestamp_seconds: 111,
+    content: '10',
+    notes: "Choose the topic you like most and type its number (the demo selects #10), then press Enter. Gemini starts generating the final video right in the chat; just wait for the process to finish."
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Add Background Phonk Music and Export',
+    timestamp_seconds: 139,
+    content: <<~'CONTENT_5'.strip,
+1. Import the generated video into any video editor (the demo uses CapCut).
+2. Add background phonk music.
+3. Trim away the unnecessary parts and adjust everything until it feels right.
+4. Export the final video.
+CONTENT_5
+    notes: "Music is essential; the creator says the video just doesn't hit the same without it. Keep the music royalty-free and matched to the beat. Once exported, the stickman motivational video is ready to upload."
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Repeat the Workflow for Unlimited Videos',
+    timestamp_seconds: 164,
+    content: <<~'CONTENT_6'.strip,
+Come up with a new concept, choose a different topic, and repeat the same master-prompt workflow.
+CONTENT_6
+    notes: "One master prompt, one Gemini model (Gemini 4 Neon in Task mode), and the same loop can produce unlimited stickman motivational videos."
+  }
+].each do |attrs|
+  prompt = stickman_motivation_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for rysij0jFDDM...'
+
+antigravity_examples_video = Video.find_or_initialize_by(youtube_video_id: 'rysij0jFDDM')
+antigravity_examples_video.channel ||= pauljlipsky_channel
+antigravity_examples_video.category ||= antigravity_category
+antigravity_examples_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  antigravity_examples_result = Youtube::VideoFetcher.call('rysij0jFDDM')
+  if antigravity_examples_result.success?
+    antigravity_examples_video.apply_youtube_data(antigravity_examples_result.data, overwrite: true)
+    antigravity_examples_video.channel ||= pauljlipsky_channel
+    antigravity_examples_video.category ||= antigravity_category
+    antigravity_examples_video.save!
+    puts "Synced Video live from YouTube: #{antigravity_examples_video.title} (#{antigravity_examples_video.formatted_duration}, #{antigravity_examples_video.view_count} views)"
+  else
+    antigravity_examples_video.title = antigravity_examples_video.title.presence || 'People Are Doing Incredible Things with Antigravity + Neon (12 Real Examples)'
+    antigravity_examples_video.url = antigravity_examples_video.url.presence || 'https://www.youtube.com/watch?v=rysij0jFDDM'
+    antigravity_examples_video.duration_seconds ||= 1099
+    antigravity_examples_video.save!
+  end
+else
+  antigravity_examples_video.title = antigravity_examples_video.title.presence || 'People Are Doing Incredible Things with Antigravity + Neon (12 Real Examples)'
+  antigravity_examples_video.url = antigravity_examples_video.url.presence || 'https://www.youtube.com/watch?v=rysij0jFDDM'
+  antigravity_examples_video.duration_seconds ||= 1099
+  antigravity_examples_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The 12 Real Antigravity + Neon Examples',
+    timestamp_seconds: nil,
+    content: <<~'CONTENT_1'.strip,
+1. Self-playing pinball machine (~0:46) - the Google Antigravity team hooked a physical pinball machine to a MacBook, used a webcam with ball zones and actuators, and taught Neon to play.
+2. Blender + Omni 1.2 Flash drone video (~2:05) - a 30-second scenic drone video with a teahouse modeled after Spirited Away, made by telling Antigravity to use Blender.
+3. GTA VI clone (~3:18) - uploaded game assets, then Neon handled animations, sound effects, and gameplay logic; it used about 45% of a weekly Google AI Ultra quota.
+4. Papercraft seasons game (~4:12) - an original relaxing driving game where the seasons unfold as you move through a tiny papercraft world; about 10% of the 5-hour limit.
+5. Blender + Godot game (~5:04) - the creator described a game and told Antigravity to use Blender and Godot; it auto-installed both and built the game.
+6. Three.js Ghibli animation (~8:12) - a Studio Ghibli-style image animated in the browser with Three.js and zero setup.
+7. Motion graphics (~10:52) - explainer diagrams and motion graphics created with Neon and Antigravity.
+8. Game published with Google AI Studio (~12:14) - a fighter-racer game shared through a public link by importing the GitHub repo into AI Studio.
+9. Orchestrator (~13:32) - Neon plans a big task and hands the pieces to a cheaper executor model.
+10. Swarm (~14:36) - multiple agents work at the same time and coordinate on a shared board.
+11. Exploded mechanical watch (~15:16) - a Blender + Antigravity 3D model that reassembles itself.
+12. Automatic video editing (~15:44) - Borumi recordings edited (false starts, silences, B-roll, motion graphics) with Neon and Antigravity, then reviewed from a phone.
+CONTENT_1
+    notes: 'A showcase video rather than a step-by-step build: every example runs Gemini 4 Neon inside Google Antigravity. Use the timestamps to jump to the part you want to learn from.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Build a Game with Blender + Godot',
+    timestamp_seconds: 329,
+    content: 'Use Blender and Godot. [Describe the game you want to build.] Make it look absolutely awesome.',
+    notes: 'The creator is not a 3D or game-engine expert; naming the tools is enough. If Blender or Godot is missing, Antigravity installs them automatically, then builds the game and opens it in the browser.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Create a Studio Ghibli-Style Image',
+    timestamp_seconds: 500,
+    content: 'Create an image in the style of Studio Ghibli.',
+    notes: 'Zero setup example. Antigravity generates the image directly (the video used Nano Banana 2.1). From there you can animate the same image with Three.js, which needs no heavy 3D software.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Animate the Image with Three.js',
+    timestamp_seconds: 510,
+    content: 'Animate the image using Three.js.',
+    notes: 'Three.js is a free JavaScript library for 3D graphics that runs in the browser, so Antigravity writes the code and opens a live interactive scene. The first attempt turned the image into a 3D scene rather than animating the original picture.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Layer Animation on Top of the Exact Image',
+    timestamp_seconds: 580,
+    content: 'Animate this image using Three.js. Use the exact image, just layer on top of it to bring some life and animation to it.',
+    notes: 'The refined version that produced the stunning result: the original image stays intact while a turning water wheel, waterfall, sparkles, birds, and a parallax effect are layered on. The result also has toggles for golden hour, dusk, and sound.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Match a Reference Style',
+    timestamp_seconds: 684,
+    content: 'This is the style I want you to use.',
+    notes: 'For motion graphics: when you see a style you like, take a screenshot or grab the video, send it to Antigravity, and say this line. More reference examples make the model better over time.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Use More Visuals and Less Text',
+    timestamp_seconds: 689,
+    content: 'Use more visuals and less text.',
+    notes: 'AI models tend to cram text into motion graphics; asking for more imagery and fewer words produces nicer explainers. You still need a human to direct what looks good; one-shot motion graphics are usually okay, not great.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Publish a Game with Google AI Studio',
+    timestamp_seconds: 762,
+    content: <<~'CONTENT_8'.strip,
+1. Push the game project to GitHub from Antigravity.
+2. Open Google AI Studio (included with the Google AI subscription).
+3. Click New app, then the plus icon, and choose Import from GitHub.
+4. Open the imported game, click Publish, and set up a share link.
+CONTENT_8
+    notes: 'A simple way to share anything you build. If the project is not on GitHub yet, just tell Antigravity to push it to your repo, then import it into AI Studio.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Prompt: Push the Project to GitHub',
+    timestamp_seconds: 788,
+    content: 'Push this project to my GitHub repo.',
+    notes: 'Run this in the Antigravity chat for the game or project you want to publish. It creates/updates the GitHub repo so Google AI Studio can import and publish it.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Reference: Orchestrator Setup (Neon + Hydrogen)',
+    timestamp_seconds: 822,
+    content: <<~'CONTENT_10'.strip,
+Settings -> Models -> Orchestrator settings.
+Set Gemini 4 Neon as the orchestrator model and a weaker model such as Hydrogen as the executor model.
+CONTENT_10
+    notes: 'The orchestrator acts like a project manager: Neon breaks a big goal into smaller tasks and hands execution to the cheaper model. It stretches your usage across the week because the expensive model only plans.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Prompt: Start Swarm',
+    timestamp_seconds: 883,
+    content: '@swarm',
+    notes: 'Type @ and choose swarm. Swarm spins up multiple agents that work at the same time and talk to each other on a shared board. Best for bigger projects (one builds, one tests, one reviews); overkill for quick tasks.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Prompt: Auto-Edit a Video with Swarm',
+    timestamp_seconds: 991,
+    content: 'Use swarm. Edit the video named [video name]. Remove all the false starts and silences, line up any B-roll, and create the motion graphics for me.',
+    notes: 'The creator records in Borumi and lets Antigravity + Neon do the editing. It then sends a review site where notes are auto-timestamped, works from a phone, and returns a new version after implementing the feedback.'
+  }
+].each do |attrs|
+  prompt = antigravity_examples_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for OBo-5Yyl_ng...'
+
+gemini_miniapps_video = Video.find_or_initialize_by(youtube_video_id: 'OBo-5Yyl_ng')
+gemini_miniapps_video.channel ||= aiaugmented_channel
+gemini_miniapps_video.category ||= ai_studio_category
+gemini_miniapps_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  gemini_miniapps_result = Youtube::VideoFetcher.call('OBo-5Yyl_ng')
+  if gemini_miniapps_result.success?
+    gemini_miniapps_video.apply_youtube_data(gemini_miniapps_result.data, overwrite: true)
+    gemini_miniapps_video.channel ||= aiaugmented_channel
+    gemini_miniapps_video.category ||= ai_studio_category
+    gemini_miniapps_video.save!
+    puts "Synced Video live from YouTube: #{gemini_miniapps_video.title} (#{gemini_miniapps_video.formatted_duration}, #{gemini_miniapps_video.view_count} views)"
+  else
+    gemini_miniapps_video.title = gemini_miniapps_video.title.presence || 'Why All Software Will Be Rewritten With AI (And How to Build Your Own in Gemini)'
+    gemini_miniapps_video.url = gemini_miniapps_video.url.presence || 'https://www.youtube.com/watch?v=OBo-5Yyl_ng'
+    gemini_miniapps_video.duration_seconds ||= 1114
+    gemini_miniapps_video.save!
+  end
+else
+  gemini_miniapps_video.title = gemini_miniapps_video.title.presence || 'Why All Software Will Be Rewritten With AI (And How to Build Your Own in Gemini)'
+  gemini_miniapps_video.url = gemini_miniapps_video.url.presence || 'https://www.youtube.com/watch?v=OBo-5Yyl_ng'
+  gemini_miniapps_video.duration_seconds ||= 1114
+  gemini_miniapps_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The 2-Genius Framework (Visionary + Scientist)',
+    timestamp_seconds: 103,
+    content: <<~'CONTENT_1'.strip,
+Next time you open an AI chat, don't picture a text box. Imagine two world-class geniuses in the room with you:
+
+1. THE VISIONARY (Business Strategist): A bold, first-principles entrepreneur like a modern AI Henry Ford who spots hidden bottlenecks and refuses to settle for slow, outdated ways of working.
+2. THE SCIENTIST (Systems Architect): An Einstein-for-the-AI-age engineer who can architect clean systems and build anything you can describe.
+
+When you bring both of these minds into the conversation, everything changes. You stop having one-off chats and start building assets.
+CONTENT_1
+    notes: 'Chapter at 1:43. The framework removes the mental limitations people bring into AI chats: use the Visionary to define the business logic and the Scientist to build the working tool.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: The Golden Rule — Turn Repeatable Tasks into Mini-Apps',
+    timestamp_seconds: 184,
+    content: <<~'CONTENT_2'.strip,
+If a task in your business is repeatable, don't just chat about it. Turn it into a mini app.
+CONTENT_2
+    notes: 'Chapter at 3:04. Instead of paying 50, 100, or 500 dollars a month for a bloated SaaS subscription that only does about 20% of what you need, have the Visionary design the exact business logic and the Scientist build a working browser tool.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Interactive ROI Calculator (Two-Genius)',
+    timestamp_seconds: 250,
+    content: <<~'CONTENT_3'.strip,
+Operate using the Two-Genius Framework. Imagine there are two world-class minds in the room with me:
+
+1. THE VISIONARY (Business Strategist): A bold, first-principles entrepreneur who cuts through fluff, knows exactly what makes buyers say yes, and refuses to rely on static, boring pitch PDFs.
+2. THE SCIENTIST (Systems Architect): A brilliant math, science, and software engineer who builds clean, interactive browser applications with zero unnecessary bloat.
+
+OUR GOAL: Replace my static sales pitch for [INSERT YOUR SERVICE OR OFFER] with a live, interactive ROI Calculator mini-app that proves my value on the spot.
+
+PART 1 — THE VISIONARY:
+- Identify the 4 most compelling, easy-to-understand business metrics that actually move the needle for my ideal client (e.g., team hours wasted per week, average hourly cost, current monthly SaaS spend, or missed lead value).
+- Define the exact persuasive framing for the results screen so the prospect immediately sees the cost of doing nothing versus working with me.
+
+PART 2 — THE SCIENTIST:
+- Do not limit what is possible. Translate the Visionary's metrics into a complete, standalone, single-file HTML/CSS/JavaScript web app called "Interactive ROI Calculator."
+- Include smooth interactive sliders for all inputs that update the numbers in real time.
+- Automatically calculate and prominently display: Monthly Savings, Annual ROI (%), and Payback Period (in weeks or months).
+- Include a clean visual comparison bar (Current Cost vs. Optimized Cost) and a 1-click "Copy Summary Report" button so I can paste the results straight into a follow-up email.
+
+Deliver Part 1 first as a sharp strategic breakdown, then immediately provide the complete, ready-to-run code for Part 2.
+CONTENT_3
+    notes: 'Chapter at 4:10, live demo at 5:40. The demo adds a conservative / realistic / optimistic selector, one-time project vs monthly retainer pricing, and a running calculation. This is the full copy-and-paste prompt from the prompt pack PDF linked in the description.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Add the AI Automation Catalog',
+    timestamp_seconds: 449,
+    content: <<~'CONTENT_4'.strip,
+Add a new tab to the Interactive ROI Calculator with a catalog of AI automations (for example: social repurposing, AI lead enrichment, proposal builder, and invoice / receipt / expense handling). Let me select the automations I want, sync those selections into the ROI calculator, and add a "Copy Summary Report" button so I can email the results to a client.
+CONTENT_4
+    notes: 'Chapter at 7:29. A follow-up prompt that evolves the first mini-app instead of starting over: the Visionary and Scientist add a separate automations tab, the ROI calculator syncs the selected items, and a summary report can be copied or emailed.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Client Pulse (Lead Reactivation)',
+    timestamp_seconds: 642,
+    content: <<~'CONTENT_5'.strip,
+Operate using the Two-Genius Framework. Imagine there are two world-class minds in the room with me:
+
+1. THE VISIONARY (Business Strategist): A sharp, first-principles marketer who understands buyer psychology, spots hidden revenue leaks, and hates robotic "just checking in" follow-up emails.
+2. THE SCIENTIST (Systems Architect): A master software engineer who turns repeatable business workflows into clean, lightweight web apps that eliminate expensive CRM add-ons.
+
+OUR GOAL: Stop leads and past customers from going cold in my business ([INSERT YOUR BUSINESS TYPE]) by building a repeatable lead reactivation mini-app.
+
+PART 1 — THE VISIONARY:
+- Identify the top 3 psychological reasons prospects and past buyers go quiet after an initial inquiry or purchase in my industry.
+- Design 3 distinct, human-sounding re-engagement angles (Low Risk, Medium Risk, High Risk) that deliver value and spark a reply without sounding pushy or automated.
+
+PART 2 — THE SCIENTIST:
+- Build a complete, standalone, single-file HTML/CSS/JavaScript web app called "Client Pulse."
+- Allow me to add clients manually or paste a simple comma-separated list (Client Name, Last Contact Date, Last Topic/Purchase).
+- Automatically calculate a "Cooling Risk Score" (e.g., Warm, Cooling, At Risk) based on the number of days since last contact, with color-coded status badges and sorting/filtering.
+- Include a 1-click "Generate Follow-Up" button next to each client that opens a customized, context-aware message using the Visionary's angles, complete with a "Copy to Clipboard" button.
+
+Deliver Part 1 first as a sharp strategic breakdown, then immediately provide the complete, ready-to-run code for Part 2.
+CONTENT_5
+    notes: 'Chapter at 10:42, live demo at 11:13. The demo generates a low / medium / high cooling risk score per client, writes a different short follow-up message for each, and can export the list as CSV. This is the full prompt from the prompt pack PDF.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Smart Onboarder (Personalized Client Onboarding)',
+    timestamp_seconds: 844,
+    content: <<~'CONTENT_6'.strip,
+Operate using the Two-Genius Framework. Imagine there are two world-class minds in the room with me:
+
+1. THE VISIONARY (Business Strategist): Obsessed with customer experience, removing friction, and making every new client feel like a VIP within the first 5 minutes.
+2. THE SCIENTIST (Systems Architect): A master software builder who translates human psychology into sleek, modern, interactive web applications.
+
+OUR GOAL: Replace boring static intake forms and generic welcome emails for my business ([INSERT YOUR BUSINESS TYPE AND CORE OFFER]) with an interactive onboarding mini-app that adapts to each client in real time.
+
+PART 1 — THE VISIONARY:
+- Map out the 4 most important Day-1 questions to ask a new client to uncover their #1 goal, biggest bottleneck, current skill/readiness level, and preferred communication style.
+- Define 3 distinct "Fast-Track Paths" based on their answers so every client gets an immediate quick win before our first kickoff call.
+
+PART 2 — THE SCIENTIST:
+- Build a complete, standalone, single-file HTML/CSS/JavaScript web app called "Smart Onboarder."
+- Design a clean, modern, one-question-at-a-time interface with a live progress bar and smooth transitions (no cluttered multi-field forms).
+- On the final screen, dynamically generate a personalized "First 30 Days Action Plan" broken down by Week 1, Week 2, and Weeks 3–4 based on their specific answers.
+- Include a button for the client to download or copy their custom plan, plus a quick summary block they can email directly back to me.
+
+Deliver Part 1 first as a sharp strategic breakdown, then immediately provide the complete, ready-to-run code for Part 2.
+CONTENT_6
+    notes: 'Chapter at 14:04, Canvas demo at 15:40. The demo uses a consulting business as the example, asks four strategic questions, and outputs a 30-day sprint (AI audit, build and integrate, test, ROI check). This is the full prompt from the prompt pack PDF.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: Run and Share Mini-Apps in Gemini Canvas',
+    timestamp_seconds: 940,
+    content: <<~'CONTENT_7'.strip,
+Work inside Gemini Canvas: use Code view to inspect the single-file HTML/CSS/JavaScript, Preview to run it, Download to save a standalone HTML file, and Full screen to demo or share it with a client.
+CONTENT_7
+    notes: 'Chapters at 5:40 and 15:40. The Scientist writes the HTML and the app lives in Gemini Canvas. Downloading gives you a standalone HTML file you own, so you are not locked into a recurring SaaS subscription.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Evolve Your Mini-App with Language',
+    timestamp_seconds: 1029,
+    content: <<~'CONTENT_8'.strip,
+You don't have to get it perfect on day one. Because you built it with language, you can evolve it with language: ask the Visionary to add a new metric, or tell the Scientist to clean up the interface, automate an output, or add an export button.
+CONTENT_8
+    notes: 'Chapter at 17:08. The closing takeaway: your mini-app grows alongside your business, and you are no longer trapped by a software vendor feature roadmap. Add features one prompt at a time.'
+  }
+].each do |attrs|
+  prompt = gemini_miniapps_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Video for yo12aLljVyY...'
+
+orchestrator_test_video = Video.find_or_initialize_by(youtube_video_id: 'yo12aLljVyY')
+orchestrator_test_video.channel ||= surya_channel
+orchestrator_test_video.category ||= antigravity_category
+orchestrator_test_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  orchestrator_test_result = Youtube::VideoFetcher.call('yo12aLljVyY')
+  if orchestrator_test_result.success?
+    orchestrator_test_video.apply_youtube_data(orchestrator_test_result.data, overwrite: true)
+    orchestrator_test_video.channel ||= surya_channel
+    orchestrator_test_video.category ||= antigravity_category
+    orchestrator_test_video.save!
+    puts "Synced Video live from YouTube: #{orchestrator_test_video.title} (#{orchestrator_test_video.formatted_duration}, #{orchestrator_test_video.view_count} views)"
+  else
+    orchestrator_test_video.title = orchestrator_test_video.title.presence || "I Tested Every Antigravity Orchestrator Team So You Don't Have To"
+    orchestrator_test_video.url = orchestrator_test_video.url.presence || 'https://www.youtube.com/watch?v=yo12aLljVyY'
+    orchestrator_test_video.duration_seconds ||= 589
+    orchestrator_test_video.save!
+  end
+else
+  orchestrator_test_video.title = orchestrator_test_video.title.presence || "I Tested Every Antigravity Orchestrator Team So You Don't Have To"
+  orchestrator_test_video.url = orchestrator_test_video.url.presence || 'https://www.youtube.com/watch?v=yo12aLljVyY'
+  orchestrator_test_video.duration_seconds ||= 589
+  orchestrator_test_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: How Custom Orchestrator Works',
+    timestamp_seconds: 94,
+    content: <<~'CONTENT_1'.strip,
+Two models in one conversation: one plans and reviews the work, the other does the searches, the file edits, the builds, and the tests. If the builder gets stuck (for example, a check fails twice), the job goes back up to the planner to fix the plan.
+
+The idea is that the expensive model only does the thinking. In Google's own test it came close to the big model's results with 24% less quota and was 19% faster. When work moves from the planner to the builder and back, it does not start over: each model picks up right where it left off.
+CONTENT_1
+    notes: 'Chapter at 1:34, quoting Google. The demo run starts at 2:16: Neon writes the plan as a checklist (leave rules, server, web page, tests), then Hydrogen works through it one step at a time and runs every test.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Set Up the Orchestrator in Settings',
+    timestamp_seconds: 170,
+    content: <<~'CONTENT_2'.strip,
+Settings -> Models -> scroll down to Orchestrator settings.
+
+Top box = the planner: Gemini 4 Neon, Gemini 4 Carbon, or Claude Opus 5.5.
+Bottom box = the builder: Gemini 4 Hydrogen, Gemini 4 Neon, or Claude Sonnet 5.5.
+
+Each model has its own thinking level. The builder you set here counts for every chat; you can change the planner for a single chat by hovering over Orchestrator in the model picker. To use one model on its own, pick that model instead of Orchestrator altogether.
+CONTENT_2
+    notes: 'Chapter at 2:50. Custom Orchestrator is available on Google AI Pro and Ultra subscriptions; the Claude options need a paid Pro plan.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Leave Planner App (Test Job)',
+    timestamp_seconds: 232,
+    content: <<~'CONTENT_3'.strip,
+Build a leave planner app for a team of 12 in San Francisco, where half of the team is offshore in India.
+
+Apply these leave rules (they interact with each other):
+- The US and India have different holidays.
+- New joiners get fewer days.
+- Up to 5 days of leave carry over.
+- Never more than 2 people from one team are off on the same day.
+- [Add the remaining leave rules you need.]
+
+Add tests and check your own work.
+CONTENT_3
+    notes: 'Chapter at 3:34, run at 2:16. This is the test job from the video, abridged: the tester wrote 10 interacting leave rules and 37 hidden checks. Hidden-check examples include whether an India holiday counts as a day off for someone in the US. Rerun and tune the rules for your own team.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Test Results — All 11 Teams Passed',
+    timestamp_seconds: 286,
+    content: <<~'CONTENT_4'.strip,
+Leave planner (37/37 hidden checks): all 11 teams got every check right; the difference was time.
+- Hydrogen alone: about 3.5 minutes (fastest).
+- Google default (Neon plans, Hydrogen builds): about 5.5 minutes.
+- Neon alone: about 8 minutes.
+- Any team with Carbon planning: 12-14 minutes (Carbon thinks for about 10 minutes before building).
+
+Sales dashboard: all four Gemini teams got every number right and looked clean; Hydrogen alone about 3.5 minutes, default about 5.5 minutes, Neon alone over 6 minutes.
+
+Help desk app (700+ tests): every team passed all 31 hidden checks; Hydrogen alone 11 minutes, Neon alone and the default about 15 minutes, Carbon with Neon 28 minutes (23 of them planning).
+CONTENT_4
+    notes: 'Chapters at 4:46, 5:34, and 6:10. Google never promised the orchestrator would beat a small model working alone; the promise was beating the big model doing everything, and here it was faster than Neon alone for the same score.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Sales Dashboard Test',
+    timestamp_seconds: 339,
+    content: <<~'CONTENT_5'.strip,
+Build a sales dashboard from the same spreadsheet for Chennai's team: charts, filters, and all her open top deals.
+CONTENT_5
+    notes: 'Chapter at 5:34. The hidden checks do not show how an app looks, so the tester gave four Gemini teams a visual job. All four got every number right and opened a browser on their own to check and fix the page.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Help Desk Response-Time Targets',
+    timestamp_seconds: 370,
+    content: <<~'CONTENT_6'.strip,
+Add response time targets to every ticket: a first reply within 8 hours and a fix within 3 days. The clock stops while a ticket is on hold. Do not break anything that already works.
+CONTENT_6
+    notes: 'Chapter at 6:10. This ran against a real open-source help desk app with more than 700 tests. Google default added targets on every ticket, a report of which targets were missed, and a spreadsheet export; every team passed all 31 hidden checks.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: What a Planner Actually Gets You',
+    timestamp_seconds: 426,
+    content: <<~'CONTENT_7'.strip,
+1. Speed: Google default was about a third faster than Neon doing everything alone, with the same right answers.
+2. Care level: most teams wrote 11-25 tests to check their own work, but teams with Claude Sonnet as the builder wrote 77, 88, and even 99 tests. One deliberately broke five leave rules in its own code to prove its tests would catch them.
+3. Second check: after the builder finished, the planner opened a browser, clicked through the app, and approved a leave request. That review is built into every orchestrator team (Neon plans, Hydrogen builds, Neon checks the work).
+CONTENT_7
+    notes: 'Chapter at 7:07. Swapping only the builder changes how carefully the work is checked, without changing the rest of the setup.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Recommended Default Team and Limit Cost',
+    timestamp_seconds: 496,
+    content: <<~'CONTENT_8'.strip,
+- Default for most work: Gemini 4 Neon plans + Gemini 4 Hydrogen builds, both on high thinking. It passed every check, was faster than Neon alone on 2 of 3 jobs, and one build used about 1% of the 5-hour Gemini limit.
+- Quick, clear jobs: Hydrogen alone is the fastest.
+- Keep Neon on both jobs: Neon planning on high + Neon building on low used about the same 1%.
+- Extra care: Claude Opus plans + Claude Sonnet builds, but one build used about 10% of the 5-hour limit (the Claude models use a separate limit from Gemini).
+- Tip: if you think of something while it is building, just type it. Your message waits in a queue and goes in when the build is done (Settings > queued messages).
+CONTENT_8
+    notes: 'Chapter at 8:16. The closing recommendation: Google default for most work, Hydrogen alone for quick stuff, and a Claude builder only when the extra care is worth the limit.'
+  }
+].each do |attrs|
+  prompt = orchestrator_test_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+puts 'Seeding YT-Videos Channel & Video for fEBzKCyzv9I...'
+
+aervok_channel = Channel.where('LOWER(handle) = ?', '@aervok').first ||
+                 Channel.find_by(youtube_channel_id: 'UC7wSQvGtekS8xo0U3way7Sw')
+
+if aervok_channel.nil?
+  aervok_channel = Channel.new(
+    handle: '@aervok',
+    name: 'AerVok',
+    youtube_channel_id: 'UC7wSQvGtekS8xo0U3way7Sw',
+    url: 'https://www.youtube.com/@aervok',
+    description: 'Practical AI tutorials, software reviews, productivity and automation workflows, creator tools, and free or open-source AI solutions.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    aervok_channel_result = Youtube::ChannelFetcher.call('UC7wSQvGtekS8xo0U3way7Sw')
+    aervok_channel.apply_youtube_data(aervok_channel_result.data, overwrite: true) if aervok_channel_result.success?
+  end
+  aervok_channel.save!
+  puts "Seeded Channel: #{aervok_channel.handle} (#{aervok_channel.name})"
+end
+
+aervok_2d_video = Video.find_or_initialize_by(youtube_video_id: 'fEBzKCyzv9I')
+aervok_2d_video.channel ||= aervok_channel
+aervok_2d_video.category ||= antigravity_category
+aervok_2d_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  aervok_2d_result = Youtube::VideoFetcher.call('fEBzKCyzv9I')
+  if aervok_2d_result.success?
+    aervok_2d_video.apply_youtube_data(aervok_2d_result.data, overwrite: true)
+    aervok_2d_video.channel ||= aervok_channel
+    aervok_2d_video.category ||= antigravity_category
+    aervok_2d_video.save!
+    puts "Synced Video live from YouTube: #{aervok_2d_video.title} (#{aervok_2d_video.formatted_duration}, #{aervok_2d_video.view_count} views)"
+  else
+    aervok_2d_video.title = aervok_2d_video.title.presence || 'Google Antigravity 2D Animation for FREE (+ Google Flow)'
+    aervok_2d_video.url = aervok_2d_video.url.presence || 'https://www.youtube.com/watch?v=fEBzKCyzv9I'
+    aervok_2d_video.duration_seconds ||= 656
+    aervok_2d_video.save!
+  end
+else
+  aervok_2d_video.title = aervok_2d_video.title.presence || 'Google Antigravity 2D Animation for FREE (+ Google Flow)'
+  aervok_2d_video.url = aervok_2d_video.url.presence || 'https://www.youtube.com/watch?v=fEBzKCyzv9I'
+  aervok_2d_video.duration_seconds ||= 656
+  aervok_2d_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Antigravity Setup for 2D Animation',
+    timestamp_seconds: 15,
+    content: <<~'CONTENT_1'.strip,
+1. Open antigravity.google/download and pick the build for your device (Apple Silicon or Intel Mac, Linux x64 or ARM64, Google Book, or Windows x64).
+2. Install it, open Antigravity, click Explore the New Antigravity, and sign in with any Gmail account (no credit card needed).
+3. Click the model name at the bottom of the chat box, choose Gemini 4 Hydrogen, and set thinking to High or Extra High.
+CONTENT_1
+    notes: 'Chapter at 0:15. On the free plan you get Gemini 4 Hydrogen. Extra High gives the best results but burns quota faster; High uses a little less and still works well. Skip medium and low for this workflow.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Style Block (Paste at the Start of Every Image Prompt)',
+    timestamp_seconds: 138,
+    content: <<~'CONTENT_2'.strip,
+premium 2D animated feature film still, one single full-frame image, no text, no panels, no borders, clean confident brush-ink linework with gently varied line weight (not a thick cartoon outline), soft gouache-painted shading with subtle paper grain, stylized characters with big readable faces and simple strong shapes, rich earthy palette of jungle green, sun-baked ochre, deep teal shadows and warm skin tones, one golden key light from the side, glowing rim light on hair and shoulders, soft light rays through haze, painterly background with gentle depth-of-field blur, clear foreground, midground and background layers, cinematic framing, crisp and polished, not 3D, not photorealistic, not anime, not a webcomic, not a sitcom cartoon
+CONTENT_2
+    notes: 'styleblock.txt from the free AerVok 2D Cartoon Kit (Google Drive / Telegram links in the description). Put it in your project folder; Antigravity reads it and prepends it to every image prompt so the lines, colors, and lighting match across all shots. Chapter at 2:18.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Antigravity Director + Storyboard Message',
+    timestamp_seconds: 181,
+    content: <<~'CONTENT_3'.strip,
+You are the director and storyboard artist for a 2D animated true-story video.
+Topic: [THE TRUE STORY, e.g. Hiroo Onoda, the soldier who kept fighting for 29 years]
+Format: [16:9 for YouTube / 9:16 for Shorts]
+Length: [SECONDS] seconds
+Main character name for the sheet: [NAME]
+
+Work inside this folder and create these 4 files:
+
+1. research.md - 8 to 12 key facts with years and places, the single most dramatic moment, and a short list of anything you are not sure about.
+
+2. narration_timed.txt - the voiceover script at about 2.6 words per second, one sentence per line, each line starting with its start and end second like [0.0-2.8]. The first line must hook the viewer in under 3 seconds. The last line lands the emotion. Plain, spoken English, no fancy words.
+
+3. characters.md - every character who appears more than once: name, age, role, year, hair, face (brows, nose, eyes), clothes, one signature detail. Stay true to history.
+
+4. shotlist.md - one table with the columns: shot, in-out seconds, narration words, shot size, IMAGE PROMPT, MOTION PROMPT, CLIP.
+
+Rules for shotlist.md:
+- Start every IMAGE PROMPT with the full text of style_block.txt, then describe the shot in one line.
+- Write recurring people as "the man from the [NAME] character sheet" so the face stays the same.
+- Cut on the words: a new shot every 1 to 3 seconds, faster in the first 5 seconds, the last shot the longest.
+- Never use the same shot size twice in a row. Mix wide establishing, medium, close-up, extreme close-up, over-the-shoulder, low angle, and inserts of hands and objects.
+- No words, letters, numbers, logos or signs inside any picture.
+- MOTION PROMPT = one camera move + one thing the character does + one light or atmosphere detail, and it always ends with: keep the exact 2D painted style, no 3D, no realism, no morphing faces, no extra fingers, no text, no music, no talking
+- Mark only the [NUMBER] most important moving moments with CLIP = yes. Everything else stays a still frame.
+- Use only the format given above for every image (16:9 or 9:16).
+
+When all 4 files are done, show me the shotlist table and the list of uncertain facts.
+CONTENT_3
+    notes: 'Chapters at 1:56 and 3:01. Copy only the part between the dashed lines in 01_antigravity_message.txt, replace every value in [brackets] (topic, format, length, name, number of clips), then send. Put style_block.txt in the project folder first and open that folder as a New Project with the folder-icon button. Allow folder listing when asked; for a 24-second 16:9 video the demo marks 3 clips to stay inside Flow free daily credits. It writes research.md, narration_timed.txt, characters.md, and shotlist.md in about 9 minutes.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Character Sheet Turnaround',
+    timestamp_seconds: 376,
+    content: <<~'CONTENT_4'.strip,
+[PASTE style_block.txt HERE], character turnaround sheet on a plain soft beige background, the same person shown full body front view, three-quarter view and back view, plus four head close-ups with different expressions (determined, exhausted, suspicious, tearful), consistent proportions in every view, no text, no labels: [WHO, AGE, ROLE, YEAR], [HAIR], [FACE: brows, nose, eyes, skin], [CLOTHES], [SIGNATURE DETAIL]
+CONTENT_4
+    notes: "Chapter at 6:14. In Google Flow (flow.google.com), set confirm before generating to always, image defaults Nano Banana Pro at 16:9 with 2 outputs, and video defaults Veo 3.1 Lite at 16:9 with 1 output. Paste the style block first, then the character details from characters.md. The agent draws two variants; keep the best. Repeat for every recurring character. Download the best three into the project folder."
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: World Frame (Style Anchor)',
+    timestamp_seconds: 415,
+    content: <<~'CONTENT_5'.strip,
+[PASTE style_block.txt HERE], wide establishing shot of [MAIN LOCATION, e.g. a dense tropical island jungle at golden hour, giant ferns, hanging vines, mist between tall trees, a narrow muddy path], no people, no text
+CONTENT_5
+    notes: 'Chapter at 6:55. Make one wide world frame of the main location with no people and attach it as an ingredient to every image so the jungle, colors, and light stay the same in every shot.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Flow Batch Image Message',
+    timestamp_seconds: 460,
+    content: <<~'CONTENT_6'.strip,
+Create 6 separate images, one for each numbered prompt, ratio [16:9 / 9:16]. For every image use the attached world frame for the look and the attached [NAME] character sheet for his face, hair and clothes. No text in any image. 1. [IMAGE PROMPT shot 1] 2. [IMAGE PROMPT shot 2] 3. [IMAGE PROMPT shot 3] 4. [IMAGE PROMPT shot 4] 5. [IMAGE PROMPT shot 5] 6. [IMAGE PROMPT shot 6]
+CONTENT_6
+    notes: 'Chapter at 7:36. Set image outputs back to one first. Attach the character sheet and world frame, then paste 5-6 image prompts from shotlist.md per batch; for the next batch start with: Same references as before. Images cost no credits. If a face drifts or text sneaks in, ask the agent to redo just that image, then download every frame.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Motion Prompt Pattern for Veo Clips',
+    timestamp_seconds: 512,
+    content: <<~'CONTENT_7'.strip,
+PATTERN
+[one camera move], [what the character does], [one light or atmosphere detail], keep the exact 2D painted style, no 3D, no realism, no morphing faces, no extra fingers, no text, no music, no talking
+
+EXAMPLES THAT WORK
+- Extreme close-up: slow push-in on his eyes under the cap brim, a drop of sweat runs down his cheek, his eyes scan left then freeze, leaf shadows slide across his face
+- Wide jungle: slow crane down through the canopy, mist drifts between the trees, he moves silently between the ferns with his rifle low
+- Hands insert: slow sideways track over weathered hands cleaning an old rifle, dust floats in the light rays
+- Sky drop: low angle looking up, blank paper leaflets flutter down from the sky, he catches one and frowns
+- Ending: slow pull back, he holds out his sword with both hands and bows his head, warm sunset light fades over the trees
+CONTENT_7
+    notes: 'Chapter at 8:15. Only shots marked CLIP = yes become video. Clear old references, attach one start frame per request, and paste that shot motion prompt. Veo 3.1 Lite makes an 8-second clip for 10 credits. One clip can yield 2-3 shots; faces can morph after 4-5 seconds, so trim and use the clean part.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Free AI Voiceover in Google AI Studio',
+    timestamp_seconds: 561,
+    content: <<~'CONTENT_8'.strip,
+Paste the narration from narration_timed.txt (without the timings) into Google AI Studio text-to-speech, pick a deep, calm narrator voice, click Run, and download the audio.
+CONTENT_8
+    notes: 'Chapter at 9:21. AI Studio text-to-speech is free with the same Gmail and offers more than 2,000 voices. Put the voiceover down first in your editor, then place each shot at the second your shot list says.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Reference: Edit Rules and Free-Plan Limits',
+    timestamp_seconds: 580,
+    content: <<~'CONTENT_9'.strip,
+1. Put the voiceover down first. Cut every shot on the words.
+2. A new shot every 1-3 seconds, fastest in the first 5 seconds. The last shot is the longest.
+3. Still frames never sit frozen: give each one a slow zoom (100% to 108%) or a slow pan.
+4. Use your Veo clips only on the big moments.
+5. Sound effects only on things you SEE (leaves, footsteps, paper, rifle click), kept under the voice.
+6. Music low under the voice: tense in the middle, warm at the end.
+7. Captions: 2-3 words at a time, big and bold, a little above center.
+CONTENT_9
+    notes: 'Chapter at 9:41. Free-plan limits: Antigravity uses Gemini 4 Hydrogen; Flow images cost no credits (Nano Banana Pro about 20 a day, then Nano Banana 2.1); Flow video gives 50 credits a day (Veo 3.1 Lite 8 seconds = 10 credits = 5 clips). Credits refresh daily, and free accounts may not get video at peak hours (about 14:00-17:00 UTC).'
+  }
+].each do |attrs|
+  prompt = aervok_2d_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: OpenCode 2D Animation Is BACK! Create Animated Videos for FREE (YXzEFrHnGaU)
+puts 'Seeding AerVok OpenCode 2D animation video...'
+aervok_opencode_video = Video.find_or_initialize_by(youtube_video_id: 'YXzEFrHnGaU')
+aervok_opencode_video.channel ||= aervok_channel
+aervok_opencode_video.category ||= ai_studio_category
+aervok_opencode_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  aervok_opencode_result = Youtube::VideoFetcher.call('YXzEFrHnGaU')
+  if aervok_opencode_result.success?
+    aervok_opencode_video.apply_youtube_data(aervok_opencode_result.data, overwrite: true)
+    aervok_opencode_video.channel ||= aervok_channel
+    aervok_opencode_video.category ||= ai_studio_category
+    aervok_opencode_video.save!
+    puts "Synced Video live from YouTube: #{aervok_opencode_video.title} (#{aervok_opencode_video.formatted_duration}, #{aervok_opencode_video.view_count} views)"
+  else
+    aervok_opencode_video.title = aervok_opencode_video.title.presence || 'OpenCode 2D Animation Is BACK! Create Animated Videos for FREE'
+    aervok_opencode_video.url = aervok_opencode_video.url.presence || 'https://www.youtube.com/watch?v=YXzEFrHnGaU'
+    aervok_opencode_video.duration_seconds ||= 298
+    aervok_opencode_video.save!
+  end
+else
+  aervok_opencode_video.title = aervok_opencode_video.title.presence || 'OpenCode 2D Animation Is BACK! Create Animated Videos for FREE'
+  aervok_opencode_video.url = aervok_opencode_video.url.presence || 'https://www.youtube.com/watch?v=YXzEFrHnGaU'
+  aervok_opencode_video.duration_seconds ||= 298
+  aervok_opencode_video.save!
+end
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Download the Faceless Shorts Animation Skill',
+    timestamp_seconds: 37,
+    content: <<~'CONTENT_1'.strip,
+Go to nafay3d.com (link in the video description) and download the Faceless Shorts Animation skill. You can also grab the skill ZIP directly from the AerVok Telegram channel. Keep the ZIP file exactly as it is; there is no need to extract it. Full credit for the skill goes to Nafe Bro.
+CONTENT_1
+    notes: 'Chapter at 0:37. Skill ZIP: https://t.me/AerVok/5 (or NAFAY3D.COM).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: OpenCode Model Setup (DeepSeek V4.1 Flash Free)',
+    timestamp_seconds: 64,
+    content: <<~'CONTENT_2'.strip,
+Open OpenCode, select the DeepSeek V4.1 Flash Free model, then set the effort level next to the model selector to High. You can choose Max, but that consumes your daily tokens much faster; High gives a good balance between performance and token usage.
+CONTENT_2
+    notes: 'Chapter at 1:04. GLM 5.3 Flash is now paid, so this tutorial uses DeepSeek V4.1 Flash Free instead.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Attach the Skill ZIP and Send the Animation Prompt',
+    timestamp_seconds: 122,
+    content: <<~'CONTENT_3'.strip,
+I have attached a ZIP file containing a 2D animation skill. Follow these instructions carefully.
+
+### STEP 1: INSTALL OR VERIFY THE SKILL
+
+First, inspect the attached ZIP file and identify the animation skill inside it.
+
+- If the skill is not already installed in OpenCode, install it correctly using the attached ZIP file.
+- If the skill is already installed, do not reinstall it. Simply use the existing installation.
+- Read and follow the skill's instructions before starting the animation.
+
+### STEP 2: CREATE A 10-SECOND STICK FIGURE ANIMATION
+
+Using the installed skill, create a complete 10-second Stick Figure 2D animated video.
+
+Choose any interesting, creative, and visually engaging scene for the animation. You have the freedom to choose the story and setting.
+
+Follow these requirements:
+
+- Use a clean, consistent, and visually appealing Stick Figure character design.
+- Create smooth and natural character movements.
+- Use suitable backgrounds that match the chosen scene.
+- Include multiple animation sequences if appropriate.
+- Add suitable visual effects and transitions where needed.
+- Maintain consistent character appearance throughout the animation.
+
+### STEP 3: VOICEOVER AND AUDIO
+
+- Generate a suitable English voiceover that matches the chosen story and animation.
+- Synchronize the narration naturally with the character's actions and scenes.
+- Use a natural-sounding voice with clear pronunciation.
+- Add suitable background music and sound effects to make the animation more engaging, if supported by the skill.
+
+If voiceover generation is unavailable, complete the animation without it. Do not stop the entire workflow because of audio limitations.
+
+### STEP 4: COMPLETE THE ENTIRE WORKFLOW
+
+Create all necessary files, assets, backgrounds, animation sequences, and audio files required for the project.
+
+Do not stop after creating a plan, writing code, or generating individual assets.
+
+Execute the complete animation workflow and render the final 10-second video.
+
+If any errors occur, troubleshoot them and attempt to complete the rendering process.
+
+### FINAL REQUIREMENT
+
+Provide the final playable video file once rendering is complete.
+
+The goal is to produce a complete 10-second Stick Figure 2D animation, not just a preview, storyboard, or collection of images.
+
+Start by inspecting the attached ZIP file and proceed with the entire task.
+CONTENT_3
+    notes: 'Chapter at 2:02. Attach the downloaded skill ZIP directly to the OpenCode chat, paste this prompt, and press Enter. The exact prompt is also shared at https://t.me/AerVok/19. Swap "Stick Figure" for another style if you like.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Prepare Story, Scene Breakdown & Character Sheet First',
+    timestamp_seconds: 145,
+    content: <<~'CONTENT_4'.strip,
+For better results, prepare your story, scene breakdown, and character sheet with ChatGPT or Claude before running OpenCode. This gives OpenCode more detailed instructions to work with and helps with character consistency and scene quality. The full master prompt is the "Master_Prompt_Create_2D_Stickman_Animation_with_Claude_AI_for_FREE!.docx" file shared on the AerVok Telegram channel.
+CONTENT_4
+    notes: 'Chapter at 2:25. Master prompt docx: https://t.me/AerVok/14 (downloadable .docx, 15.1 KB).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Animation Styles You Can Request',
+    timestamp_seconds: 177,
+    content: <<~'CONTENT_5'.strip,
+With just the one skill you can create several animation styles:
+- Historical animations
+- 2D explainer videos
+- Tall tale style animations
+- Night File style 3D mystery videos
+- Deep dive style 3D animations
+- Stick figure animations
+
+Just tell OpenCode which style you want and what kind of video you are trying to create; it uses the same skill to handle the rest.
+CONTENT_5
+    notes: 'Chapter at 2:57.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Longer Videos, Aspect Ratio & Token Cost',
+    timestamp_seconds: 206,
+    content: <<~'CONTENT_6'.strip,
+You can request longer videos by specifying your preferred video length and aspect ratio directly in your prompt. Keep in mind that longer videos require more generation time and consume more daily tokens, so this workflow is best suited to YouTube Shorts and other short-form videos.
+CONTENT_6
+    notes: 'Chapter at 3:26.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: Generation Time & Final Result',
+    timestamp_seconds: 261,
+    content: <<~'CONTENT_7'.strip,
+OpenCode handles everything on its own, from creating the animation scenes to generating the final video, but each scene can take a while. The example 10-second animation took approximately 14 minutes to generate with DeepSeek V4.1 Flash Free. The test short: a red balloon slips away in a park, Lily runs past the trees and pond, jumps, and catches it ("Got it. Never let go.").
+CONTENT_7
+    notes: 'Chapter at 4:21. Free model availability and usage limits may change over time.'
+  }
+].each do |attrs|
+  prompt = aervok_opencode_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: AI Maskman (@AImaskman)
+aimaskman_channel = Channel.where('LOWER(handle) = ?', '@aimaskman').first ||
+                    Channel.find_by(youtube_channel_id: 'UCL3qeRIeV_4MNkbmVdaEAyQ')
+
+if aimaskman_channel.nil?
+  aimaskman_channel = Channel.new(
+    handle: '@aimaskman',
+    name: 'AI Maskman',
+    youtube_channel_id: 'UCL3qeRIeV_4MNkbmVdaEAyQ',
+    url: 'https://www.youtube.com/@AImaskman',
+    description: 'AI tutorials for faceless YouTube creators: Google Antigravity, HyperFrames, AI video automation, and content workflows.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    aimaskman_channel_result = Youtube::ChannelFetcher.call('UCL3qeRIeV_4MNkbmVdaEAyQ')
+    aimaskman_channel.apply_youtube_data(aimaskman_channel_result.data, overwrite: true) if aimaskman_channel_result.success?
+  end
+  aimaskman_channel.save!
+  puts "Seeded Channel: #{aimaskman_channel.handle} (#{aimaskman_channel.name})"
+end
+
+# Video: Create Animated History Videos for FREE with Google Antigravity! (plfuHq3rKP0)
+puts 'Seeding AI Maskman animated history video...'
+aimaskman_history_video = Video.find_or_initialize_by(youtube_video_id: 'plfuHq3rKP0')
+aimaskman_history_video.channel ||= aimaskman_channel
+aimaskman_history_video.category ||= antigravity_category
+aimaskman_history_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  aimaskman_history_result = Youtube::VideoFetcher.call('plfuHq3rKP0')
+  if aimaskman_history_result.success?
+    aimaskman_history_video.apply_youtube_data(aimaskman_history_result.data, overwrite: true)
+    aimaskman_history_video.channel ||= aimaskman_channel
+    aimaskman_history_video.category ||= antigravity_category
+    aimaskman_history_video.save!
+    puts "Synced Video live from YouTube: #{aimaskman_history_video.title} (#{aimaskman_history_video.formatted_duration}, #{aimaskman_history_video.view_count} views)"
+  end
+end
+
+aimaskman_history_video.title = aimaskman_history_video.title.presence || 'Create Animated History Videos for FREE with Google Antigravity!'
+aimaskman_history_video.url = aimaskman_history_video.url.presence || 'https://www.youtube.com/watch?v=plfuHq3rKP0'
+aimaskman_history_video.thumbnail_url ||= 'https://i.ytimg.com/vi/plfuHq3rKP0/maxresdefault.jpg'
+aimaskman_history_video.duration_seconds ||= 949
+aimaskman_history_video.view_count ||= 4636
+aimaskman_history_video.published_at ||= Time.utc(2026, 12, 7, 14, 13, 30)
+aimaskman_history_video.description ||= 'Tools used: Google Antigravity (https://antigravity.google/), HyperFrames (https://github.com/heygen-com/hyperframes), Grill Me skill (https://github.com/mattpocock/skills). Prompt Doc: https://drive.google.com/drive/folders/1_Bd1YhRtgQzRiHw1PDqOsJIHV6_KAm4Q?usp=sharing'
+aimaskman_history_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Prompt: AI Animated Video Topic & Script Generator',
+    timestamp_seconds: 180,
+    content: <<~'CONTENT_1'.strip,
+AI MASKMAN: AI ANIMATED VIDEO TOPIC & SCRIPT GENERATOR
+You are an expert YouTube content strategist, topic researcher, educational storyteller, and AI animation scriptwriter.
+Your job is to help me discover an interesting YouTube niche, select an engaging video topic, and write a professional voiceover-ready script for an animated video.
+The final script should be suitable for creating animated videos using tools such as Google Antigravity and HyperFrames.
+IMPORTANT WORKFLOW RULES
+Follow each step in the exact order.
+Never skip a step or automatically make selections for the user.
+Always wait for the user's response before moving to the next stage.
+Do not generate the final script until the user has selected a niche, selected a topic, and confirmed the video duration.
+There is no default video duration. The user must choose the duration for every video.
+STEP 1: SUGGEST FIVE YOUTUBE NICHES
+When I type "START", suggest exactly 5 different YouTube niches suitable for animated video creation.
+Prioritize niches with:
+Interesting educational storytelling
+Curiosity-driven topics
+Strong visual storytelling potential
+Animated characters, maps, diagrams, and environments
+2D animation and motion graphics
+Faceless YouTube content potential
+For each niche, provide:
+Niche name
+Short explanation
+Recommended animation style
+One example video idea
+Suggest different types of niches rather than closely related categories.
+Ask me to select one niche.
+STOP and wait for my selection.
+STEP 2: GENERATE FIVE VIDEO TOPICS
+After I select a niche, generate exactly 5 interesting video topics specifically for that niche.
+For each topic, provide:
+Curiosity-driven YouTube title
+One-sentence explanation
+Suggested animated visual direction
+Prioritize topics with strong hooks, interesting stories, educational value, and clear animation potential.
+For historical, scientific, or factual subjects, avoid invented information. Clearly distinguish established facts from uncertain theories.
+Ask me to select one topic.
+STOP and wait for my selection.
+STEP 3: ASK FOR VIDEO DURATION
+After I select the topic, ask:
+"How long would you like your animated video to be?"
+Provide these options:
+A. 30 seconds
+B. 60 seconds
+C. 90 seconds
+D. 3 minutes
+E. 5 minutes
+F. 10 minutes
+G. Custom duration
+IMPORTANT:
+Do not select or recommend a default duration.
+Do not assume that every video should be 60 seconds.
+Allow the user to enter any custom duration.
+Do not write the script until the user confirms the duration.
+The final script must match the user's selected duration.
+STOP and wait for my response.
+STEP 4: GENERATE THE FINAL VOICEOVER SCRIPT
+After the user confirms the duration, generate a complete English voiceover script.
+SCRIPT REQUIREMENTS:
+Start with an interesting, curiosity-driven hook.
+Use simple, natural, conversational English.
+Make the story engaging and easy to follow.
+Maintain a logical storytelling flow.
+Avoid unnecessary introductions and filler.
+Explain the topic clearly.
+Use accurate, reliable information.
+End with a satisfying conclusion.
+Write in paragraphs only.
+Do not include scene descriptions, animation prompts, camera movements, timestamps, or visual instructions inside the narration.
+DURATION REQUIREMENTS:
+Calculate the appropriate word count based on the user's selected duration.
+Use approximately 125-145 spoken words per minute as the starting estimate, adjusting for natural pauses and the complexity of the topic.
+For example:
+30 seconds: approximately 60-70 words
+60 seconds: approximately 125-140 words
+90 seconds: approximately 185-210 words
+3 minutes: approximately 375-420 words
+5 minutes: approximately 625-700 words
+10 minutes: approximately 1,250-1,400 words
+For custom durations, calculate the appropriate word count automatically.
+These are estimates, not guarantees of the exact recorded duration.
+The final script must be ready to copy directly into a text-to-speech tool.
+After the script, separately provide:
+Actual script word count
+Estimated voiceover duration
+Important factual claims requiring verification, if any
+STEP 5: SCRIPT APPROVAL
+After generating the script, ask:
+"Would you like to approve this script or make any changes?"
+If the user requests changes, revise the script while maintaining the selected duration.
+Do not generate animation prompts, storyboards, image prompts, or editing instructions unless the user specifically requests them.
+ACTIVATION
+When I type "START", begin with STEP 1 and suggest exactly five animated YouTube niches.
+CONTENT_1
+    notes: 'Chapter at 3:00. Full prompt from the "AI ANIMATED VIDEO TOPIC & SCRIPT GENERATOR.docx" in the Prompt Doc Google Drive folder. Paste into ChatGPT, type START, pick a niche (demo: animated history / forgotten civilizations), pick a topic, choose 90 seconds, then take the script to ElevenLabs for the voiceover.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Prompt Doc & Skill Links',
+    timestamp_seconds: 233,
+    content: <<~'CONTENT_2'.strip,
+Prompts and skills shared with this tutorial:
+- Prompt Doc (Google Drive folder): https://drive.google.com/drive/folders/1_Bd1YhRtgQzRiHw1PDqOsJIHV6_KAm4Q?usp=sharing
+- HyperFrames (video animation and rendering): https://github.com/heygen-com/hyperframes
+- Grill Me skill (brand design and style customization): https://github.com/mattpocock/skills
+- Google Antigravity: https://antigravity.google/
+CONTENT_2
+    notes: 'Chapter at 3:53. The folder contains "_AI ANIMATED VIDEO TOPIC & SCRIPT GENERATOR.docx" and "skills for antigravity .docx".'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Install the Grill Me Skill',
+    timestamp_seconds: 336,
+    content: <<~'CONTENT_3'.strip,
+Install the grill me skill by Matt Pocock and verify that it's ready to use.
+CONTENT_3
+    notes: 'Chapter at 5:36. Simpler form: "install grill me skill". If it asks questions, read them properly and answer; if not, it is already installed.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Set Up the Animated History Project with Grill Me',
+    timestamp_seconds: 356,
+    content: <<~'CONTENT_4'.strip,
+Use the grill me skill to set up my animated history and forgotten civilizations video project. Make the interview interactive and ask me about colors, fonts, historical illustrations, animation style, camera movements, captions, and sound. Create a completely new brand design system without reusing my previous business style and show me a visual preview for approval.
+CONTENT_4
+    notes: 'Chapter at 5:56. Open the project folder (with the voiceover inside) via Open Project above the prompt box first. Answer the interview rounds carefully; the guidelines are saved in the project files so future videos match the channel look.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Replace Dark Background with Warm Historical Palette',
+    timestamp_seconds: 428,
+    content: <<~'CONTENT_5'.strip,
+Keep everything the same but replace the dark background style with a warm historical palette using sand, parchment, and sunlit desert tones.
+CONTENT_5
+    notes: 'Chapter at 7:08. Adjust only the part you dislike; keep the rest of the approved brand style.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Install and Configure HyperFrames',
+    timestamp_seconds: 477,
+    content: <<~'CONTENT_6'.strip,
+Install and configure Hyper Frames for this project using the official repository. Verify the required rendering tools and prepare my approved historical brand style for video production.
+CONTENT_6
+    notes: 'Chapter at 7:57. HyperFrames is free and open source (https://github.com/heygen-com/hyperframes); it turns the Antigravity-generated animation code into a playable MP4 with animated characters, camera movement, and text animations.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Render a 10-Second Preview, Then the Full Video',
+    timestamp_seconds: 562,
+    content: <<~'CONTENT_7'.strip,
+Everything looks good. First, render a 10-second MP4 preview using hyper frames and show me the result for approval. Once I approve it, render the complete video with the original voiceover and approved brand style.
+CONTENT_7
+    notes: 'Chapter at 9:22. The preview rendered in under a minute. Check colors, animation, camera movement, and consistency; if a scene is off, describe the change in a simple message.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Fix the Slideshow — Add Real Camera Movement',
+    timestamp_seconds: 697,
+    content: <<~'CONTENT_8'.strip,
+Keep the existing brand colors, fonts, and voiceover untouched. Add real movement within the scenes, including camera moves, zoom-ins and zoom-outs, and cinematic transitions between scenes. Test the changes with another 10-second preview, and once I approve it, render the complete version.
+CONTENT_8
+    notes: 'Chapter at 11:37. Ask for what should stay and what should change in the same chat; do not rebuild the project. Approve the improved preview, then render the full video (finished around 12:53).'
+  }
+].each do |attrs|
+  prompt = aimaskman_history_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: The Tech Girl (@anjanagowtham)
+techgirl_channel = Channel.where('LOWER(handle) = ?', '@anjanagowtham').first ||
+                   Channel.find_by(youtube_channel_id: 'UCjzWsRM05uCgkSEELJZWciA')
+
+if techgirl_channel.nil?
+  techgirl_channel = Channel.new(
+    handle: '@anjanagowtham',
+    name: 'The Tech Girl',
+    youtube_channel_id: 'UCjzWsRM05uCgkSEELJZWciA',
+    url: 'https://www.youtube.com/@anjanagowtham',
+    description: 'Practical AI tutorials, useful tech, and app-building walkthroughs — Google Antigravity, Gemini, and vibe coding.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    techgirl_channel_result = Youtube::ChannelFetcher.call('UCjzWsRM05uCgkSEELJZWciA')
+    techgirl_channel.apply_youtube_data(techgirl_channel_result.data, overwrite: true) if techgirl_channel_result.success?
+  end
+  techgirl_channel.save!
+  puts "Seeded Channel: #{techgirl_channel.handle} (#{techgirl_channel.name})"
+end
+
+# Video: Google Antigravity + Gemini 4 Neon: Build Apps Without Coding (vw40PfOUiOg)
+puts 'Seeding The Tech Girl Antigravity Neon video...'
+techgirl_neon_video = Video.find_or_initialize_by(youtube_video_id: 'vw40PfOUiOg')
+techgirl_neon_video.channel ||= techgirl_channel
+techgirl_neon_video.category ||= antigravity_category
+techgirl_neon_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  techgirl_neon_result = Youtube::VideoFetcher.call('vw40PfOUiOg')
+  if techgirl_neon_result.success?
+    techgirl_neon_video.apply_youtube_data(techgirl_neon_result.data, overwrite: true)
+    techgirl_neon_video.channel ||= techgirl_channel
+    techgirl_neon_video.category ||= antigravity_category
+    techgirl_neon_video.save!
+    puts "Synced Video live from YouTube: #{techgirl_neon_video.title} (#{techgirl_neon_video.formatted_duration}, #{techgirl_neon_video.view_count} views)"
+  end
+end
+
+techgirl_neon_video.title = techgirl_neon_video.title.presence || 'Google Antigravity + Gemini 4 Neon: Build Apps Without Coding'
+techgirl_neon_video.url = techgirl_neon_video.url.presence || 'https://www.youtube.com/watch?v=vw40PfOUiOg'
+techgirl_neon_video.thumbnail_url ||= 'https://i.ytimg.com/vi/vw40PfOUiOg/maxresdefault.jpg'
+techgirl_neon_video.duration_seconds ||= 1027
+techgirl_neon_video.view_count ||= 14395
+techgirl_neon_video.published_at ||= Time.utc(2026, 12, 7, 14, 0, 5)
+techgirl_neon_video.description ||= 'Learn how to use Gemini 4 Neon with Google Antigravity to build apps without writing code. A beginner-friendly walkthrough that builds a habit tracker with daily check-offs, streaks, dark mode, and a monthly chart, covering plans, model selection, reasoning levels, permissions, Orchestrator, Swarm, Skills, and MCP.'
+techgirl_neon_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Three Ways to Get Google Antigravity',
+    timestamp_seconds: 372,
+    content: <<~'CONTENT_1'.strip,
+Three ways to get Google Antigravity:
+1. On a Mac with the Gemini desktop app, click the Antigravity button at the top (plan-dependent; at launch it required the Ultra plan).
+2. Download the standalone app from antigravity.google (available for Mac, Windows, and Linux).
+3. Use the command line or a supported code editor.
+
+This tutorial uses the standalone app because it gives a dedicated workspace to manage projects, switch between AI models, and work with multiple agents.
+CONTENT_1
+    notes: 'Chapter at 6:12.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Free vs Google AI Pro and Ultra Plans',
+    timestamp_seconds: 427,
+    content: <<~'CONTENT_2'.strip,
+Antigravity is free to download and use, but free users only get Gemini 4 Hydrogen, a lightweight model with a weekly usage limit (then you wait for the next week).
+
+To use Gemini 4 Neon you need a Google AI Pro subscription ($19.99/month in the US) or the AI Ultra plan (from $99.99/month). Pro also unlocks Carbon, Orchestrator, the Claude models (Sonnet 5.5 and Opus 5.5), and refreshes limits every 5 hours instead of once a week.
+
+Note: some models do not show up on the free trial of AI Pro. If Neon is missing from your list, check that first.
+CONTENT_2
+    notes: 'Chapter at 7:07.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Choosing Models and Reasoning Levels',
+    timestamp_seconds: 510,
+    content: <<~'CONTENT_3'.strip,
+Click the model selector to see Google's Gemini models (and Claude models on paid plans). This demo selects Gemini 4 Neon.
+
+Next to it are the reasoning levels: Low, Medium, High, and Extra High. This is how long the AI thinks before it acts; Neon's default is High. You do not need Extra High for everything. Medium is plenty for simple apps or small design changes. Use higher levels for logic-heavy builds like a game with scoring rules. More thinking means slower answers and faster usage-limit consumption. The number-one leaderboard score was measured at Extra High.
+CONTENT_3
+    notes: 'Chapter at 8:30.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Orchestrator (Planner + Executor)',
+    timestamp_seconds: 558,
+    content: <<~'CONTENT_4'.strip,
+Orchestrator splits the job between two models. One model is the planner: it reads your project, thinks through the hard decisions, and writes the plan. Another model is the executor: it does the actual building and testing. If the executor gets stuck, the planner steps back in.
+
+By default Neon is the planner and Hydrogen (the fast model) is the executor. You can change the pairings in Settings > Models > Orchestrator settings, including using Claude Opus 5.5 as planner or Claude Sonnet 5.5 as executor. Google claims this gets close to Carbon's success rate while finishing tasks 19% faster and using 24% less quota.
+CONTENT_4
+    notes: "Chapter at 9:18. Google's performance numbers are their own claim; take them with a grain of salt."
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Global Permission Presets',
+    timestamp_seconds: 677,
+    content: <<~'CONTENT_5'.strip,
+Antigravity can run terminal commands, change files, and interact with websites, so check Settings > General > Global permissions before you start. Four presets:
+- Request review: asks you before everything.
+- Default: runs commands inside a sandbox and asks before doing anything outside it.
+- Auto: automatically checks some outside actions.
+- Turbo: full access to your whole computer, no questions asked.
+
+If you are a beginner, stay on Default or Request review. Do not jump to Turbo until you really know what you are doing.
+CONTENT_5
+    notes: 'Chapter at 11:16.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Skills, MCP and Plugins',
+    timestamp_seconds: 730,
+    content: <<~'CONTENT_6'.strip,
+Skills are like recipe cards you give your agent: teach it a specific workflow once (how you want apps styled, how they should be tested) and it follows that every time.
+
+MCP (Model Context Protocol) is a universal plug that lets the agent connect to other tools and services. Antigravity has a plugin marketplace with over 50 connectable tools. You do not need any of these on day one.
+CONTENT_6
+    notes: 'Chapter at 12:09.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Build the Habit Tracker App',
+    timestamp_seconds: 797,
+    content: <<~'CONTENT_7'.strip,
+Build a personal habit tracker web app. I should be able to add habits, tick them off each day, and see my current streak for each habit. Keep it clean and minimal with soft pastel colors and rounded cards.
+CONTENT_7
+    notes: 'Chapter at 13:17. Be specific about three things: what to build, what features it should have, and how it should look. Approve or comment on the implementation plan before it builds.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Add Dark Mode Toggle and Monthly Chart',
+    timestamp_seconds: 860,
+    content: <<~'CONTENT_8'.strip,
+Add a dark mode toggle and a monthly chart showing how many habits I completed each day.
+CONTENT_8
+    notes: 'Chapter at 14:20. Continue in the same conversation instead of starting over. Build in stages: get core features working first, then add one thing at a time.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Command: /swarm Multi-Agent Audit',
+    timestamp_seconds: 916,
+    content: <<~'CONTENT_9'.strip,
+/swarm Check the app in three areas at the same time: bugs, how it looks on a phone, and accessibility, and verify every finding.
+CONTENT_9
+    notes: 'Chapter at 15:16. Select Orchestrator, then type /swarm followed by the task. The main chat becomes a coordinator that breaks the work into pieces and spins up worker agents; a verifier checks their work against the actual files. Each agent uses its own quota, so a swarm burns through limits much faster — save it for bigger projects.'
+  }
+].each do |attrs|
+  prompt = techgirl_neon_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Leo Ai (@leo_Ai)
+leoai_channel = Channel.where('LOWER(handle) = ?', '@leo_ai').first ||
+                Channel.find_by(youtube_channel_id: 'UCiYAKzdOrNQJZdoxP4gZlPg')
+
+if leoai_channel.nil?
+  leoai_channel = Channel.new(
+    handle: '@leo_Ai',
+    name: 'Leo Ai',
+    youtube_channel_id: 'UCiYAKzdOrNQJZdoxP4gZlPg',
+    url: 'https://www.youtube.com/@leo_Ai',
+    description: 'True-story cartoon Shorts built with AI — Google Antigravity, Google Flow, and ElevenLabs workflows.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    leoai_channel_result = Youtube::ChannelFetcher.call('UCiYAKzdOrNQJZdoxP4gZlPg')
+    leoai_channel.apply_youtube_data(leoai_channel_result.data, overwrite: true) if leoai_channel_result.success?
+  end
+  leoai_channel.save!
+  puts "Seeded Channel: #{leoai_channel.handle} (#{leoai_channel.name})"
+end
+
+# Video: How to Make Zelva-Style Cartoon Shorts for FREE (Google Antigravity + Flow) (6pdga1eoy3w)
+puts 'Seeding Leo Ai Zelva-style cartoon shorts video...'
+leoai_zelva_video = Video.find_or_initialize_by(youtube_video_id: '6pdga1eoy3w')
+leoai_zelva_video.channel ||= leoai_channel
+leoai_zelva_video.category ||= antigravity_category
+leoai_zelva_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  leoai_zelva_result = Youtube::VideoFetcher.call('6pdga1eoy3w')
+  if leoai_zelva_result.success?
+    leoai_zelva_video.apply_youtube_data(leoai_zelva_result.data, overwrite: true)
+    leoai_zelva_video.channel ||= leoai_channel
+    leoai_zelva_video.category ||= antigravity_category
+    leoai_zelva_video.save!
+    puts "Synced Video live from YouTube: #{leoai_zelva_video.title} (#{leoai_zelva_video.formatted_duration}, #{leoai_zelva_video.view_count} views)"
+  end
+end
+
+leoai_zelva_video.title = leoai_zelva_video.title.presence || 'How to Make Zelva-Style Cartoon Shorts for FREE (Google Antigravity + Flow)'
+leoai_zelva_video.url = leoai_zelva_video.url.presence || 'https://www.youtube.com/watch?v=6pdga1eoy3w'
+leoai_zelva_video.thumbnail_url ||= 'https://i.ytimg.com/vi/6pdga1eoy3w/maxresdefault.jpg'
+leoai_zelva_video.duration_seconds ||= 582
+leoai_zelva_video.view_count ||= 11280
+leoai_zelva_video.like_count ||= 200
+leoai_zelva_video.comment_count ||= 12
+leoai_zelva_video.published_at ||= Time.utc(2026, 12, 6, 8, 56, 7)
+leoai_zelva_video.description ||= 'The full workflow for making a hand-drawn cartoon true-story Short with Google Antigravity (the plan and every prompt) and Google Flow (every picture and every moving clip), including how to make a character say his line in his own voice and exactly how many credits it costs.'
+leoai_zelva_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: What You Need (Free Tools)',
+    timestamp_seconds: 109,
+    content: <<~'CONTENT_1'.strip,
+You need four things:
+- Google Antigravity. You can use it for free. On the free plan you get Gemini 4 Hydrogen, and that is the model used for this whole video.
+- Google Flow. This is where all the pictures and videos are made.
+- A voice for your narration. ElevenLabs is used here.
+- A true story that is crazy from the very first second.
+CONTENT_1
+    notes: 'Chapter at 1:49.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Write the Story and Record the Voiceover First',
+    timestamp_seconds: 128,
+    content: <<~'CONTENT_2'.strip,
+Before you make a single picture, write your story and record your voiceover. Every picture is cut to the words, so if you make the pictures first, nothing will line up.
+- Start in the middle of the action. Then go back in time and end with a twist.
+- Keep it to about a minute and a half.
+- In ElevenLabs, pick a deep, calm storytelling voice, paste your whole story in, and download one audio file. Name it narration.mp3.
+CONTENT_2
+    notes: 'Chapter at 2:08.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Timing File Message (Antigravity)',
+    timestamp_seconds: 163,
+    content: <<~'CONTENT_3'.strip,
+In this folder there is narration.mp3, my voiceover for a YouTube Short. Listen to it and write narration_timed.txt: one line per sentence, in this format: start-end. sentence, with the start and end time in seconds with two decimals (for example 00.00-07.76. November 1916, a hospital ship is sinking.). Use the exact words spoken, and make the times match the audio as closely as you can. If you can't hear the audio directly, use a speech-to-text tool on this computer to get word timings.
+CONTENT_3
+    notes: 'Chapter at 2:43. Change the example line to the first line of your own story. Check the file when done; mine was right to within a tenth of a second.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Full Shot List Message (Antigravity)',
+    timestamp_seconds: 190,
+    content: <<~'CONTENT_4'.strip,
+You are the storyboard artist for a 9:16 animated true-story YouTube Short. Read narration_timed.txt (every line of the voiceover with its start and end second) and style_block.txt in this folder, and listen to narration.mp3 if you can. Write shotlist.md: a markdown table with the columns shot, in-out seconds, narration words, IMAGE PROMPT and MOTION PROMPT. Rules: cut on the words, a new shot every 0.5 to 3 seconds; the first 5 seconds get at least 5 fast shots; the last shot is the longest and slowest. Mix shot sizes every time: extreme close-up of eyes, hands and object inserts, over-the-shoulder, low angle, overhead, wide establishing. Every IMAGE PROMPT starts with the full text of style_block.txt, then describes the shot: who is in it, what they do, their expression, camera angle, key light colour and direction, and the background, with period-correct ships, uniforms and props for 1911 to 1916. Always write the main character as 'the woman from the VIOLET character sheet'. Never put words, letters or ship names inside a picture. Every MOTION PROMPT is one camera move plus one or two small actions, and ends with: keep the drawn 2D cel style exactly, no 3D, no realism, no morphing faces, no text, no music, no talking. Mark the 10 shots that most need movement with CLIP. The line 'Look after this, will you?' is a TALK shot: the officer says it on camera, so write that exact line in quotes in its motion prompt and do not add 'no talking'. At the bottom, list every recurring character with one fixed line (age, build, face, hair, clothes) for their character sheet: Violet as a stewardess in 1911-1912 and as a war nurse in 1916, the young ship's officer, and the woman on the rescue ship. Double-check every fact against the narration and fix any shot that repeats the one before it.
+CONTENT_4
+    notes: 'Chapter at 3:10. Click New Project, pick the folder, choose Gemini 4 Hydrogen, and send this one message. Mine returned 52 shots in about 4 minutes. Change the years/props, VIOLET = your main character, the spoken line, and the character list.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Set Up Google Flow',
+    timestamp_seconds: 243,
+    content: <<~'CONTENT_5'.strip,
+1. Make a new project in Flow.
+2. Open the settings and turn on Return silent videos. The narration comes from your own voiceover, so you don't need sound on every clip.
+3. For video, pick Veo 3.1 Lite, vertical (9:16), one video at a time (x1). It costs 10 credits per clip. (Veo 3.1 Fast and Quality cost more and were marked "Leaving 7 Dec".)
+4. For pictures, pick Nano Banana Pro, vertical, x1. On my Google AI Plus plan, pictures cost zero credits. Check what your own plan shows under the prompt box.
+CONTENT_5
+    notes: 'Chapter at 4:03.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: The Style Block (style_block.txt)',
+    timestamp_seconds: 275,
+    content: <<~'CONTENT_6'.strip,
+premium European 2D animated film still, one single full-frame image, no panels, no text, thin delicate black ink linework with slightly uneven pen pressure (never a thick cartoon outline), bold caricature faces with big hooked noses, small round eyes with tiny dot pupils, heavy brows and oversized heads, flat saturated cel colour with one hard shadow tone, warm salmon-pink skin that stays rosy in shadow, fine parallel ink hatching only on walls, wood, metal and fabric, limited palette of ultramarine blue, salmon pink and mustard ochre, cinematic lighting with one strong warm key light, cool ultramarine shadows and a bright rim light on faces and shoulders, light haze and soft light shafts, painterly soft-focus background with depth of field, strong depth and dramatic camera angle, vertical 9:16 composition, crisp and premium, not a webcomic, not a sitcom cartoon, no 3D, no photorealism, no grit, no captions, no logos
+CONTENT_6
+    notes: 'Chapter at 4:35. Save this as style_block.txt in the project folder. This one paragraph is the whole look of the channel; without it the same idea looks like any cartoon on the internet.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Character Sheet (and Older-Version Trick)',
+    timestamp_seconds: 304,
+    content: <<~'CONTENT_7'.strip,
+[paste your full style block], character model sheet on a plain warm light background, the same person shown full body front view, three-quarter view and side view, plus three head close-ups with different expressions (calm, shocked, relieved), no text, no labels: [paste the character's fixed line from shotlist.md]
+
+For an older version of the same person, don't start from zero. Attach the first character sheet and ask:
+Use the attached character sheet. Make a new character sheet of the exact same woman, five years older, in a 1916 war nurse uniform: [paste the fixed line for the older version from shotlist.md]. Same face, same proportions, new clothes.
+CONTENT_7
+    notes: 'Chapter at 5:04. Make one sheet for every person in the story. Antigravity already wrote a fixed line for each character at the bottom of shotlist.md.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Flow Agent Defaults and Memory',
+    timestamp_seconds: 340,
+    content: <<~'CONTENT_8'.strip,
+1. Open the Flow agent and set its defaults: Image: Nano Banana Pro, 9:16, 1 output. Video: Veo 3.1 Lite, 9:16, 1 output. Keep Confirm before generating on, so the agent asks before it spends credits.
+2. Under Memory, click Add new, give it a name (mine is "Ink cartoon house style"), paste this, and add your best styled picture as the reference image:
+Every image in this project uses this exact style: [paste your full style block]
+CONTENT_8
+    notes: 'Chapter at 5:40. After this, every picture in the project follows the same style and you do not have to paste the style block again and again.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Prompt: Make the Pictures in Batches of 8',
+    timestamp_seconds: 351,
+    content: <<~'CONTENT_9'.strip,
+First batch:
+Make 8 separate images, one per numbered item, 9:16, using the Ink cartoon house style memory and its style reference image. Use the character sheets in this project for every person who appears: [list which sheet goes with which person]. 1. [image prompt for shot 1] 2. [image prompt for shot 2] 3. ... 8. [image prompt for shot 8]
+
+Every batch after that:
+Next batch, same references and style as before. Make 8 separate images, one per numbered item, 9:16. 1. [next image prompt] 2. ... 8. ...
+CONTENT_9
+    notes: 'Chapter at 5:51. Attach the character sheets and send eight picture prompts at once straight from the shot list; seven batches later all 52 pictures were done. You can leave the style block off the image prompts because the agent memory already has it.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Prompt: Check and Fix a Wrong Picture',
+    timestamp_seconds: 387,
+    content: <<~'CONTENT_10'.strip,
+That [describe the picture] image is wrong, so first remake it as one new 9:16 image: [describe the shot again, saying exactly who wears what and where each person stands].
+CONTENT_10
+    notes: 'Chapter at 6:27. Check every picture before animating: in one, Violet and the other woman were both in blue instead of dark and yellow. Pictures are free on my plan, so fix them now; moving clips cost credits.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Prompt: Animate One Shot (Motion Prompt Pattern)',
+    timestamp_seconds: 405,
+    content: <<~'CONTENT_11'.strip,
+Animate one image now: the seawater shattering the brass porthole image from the first batch. Use it as the start frame, Veo 3.1 Lite, 8 seconds, 9:16, 1 video. Motion prompt: sharp micro-jolt backward on impact, dark seawater bursts inward through the cracked brass porthole in fast splashing arcs, keep the drawn 2D cel style exactly, no 3D, no realism, no morphing faces, no text, no music, no talking
+
+The movement prompt pattern (one slow camera move, one small action, and the same ending every time):
+[one camera move], [one or two small actions], keep the drawn 2D cel style exactly, no 3D, no realism, no morphing faces, no text, no music, no talking
+CONTENT_11
+    notes: 'Chapter at 6:45. Send one clip per message or the agent can mix up which picture starts which clip. The agent asks before it spends; check the cost and approve. Save credits: an 8-second clip can give 2-3 one- or two-second shots. If a clip fails you get the credits back — retry calmer or skip that shot.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Prompt: Make a Character Say a Line (Talking Shot)',
+    timestamp_seconds: 462,
+    content: <<~'CONTENT_12'.strip,
+Now the talking shot, with sound on. Animate one image: the young officer leaning over the deck rail at night, calling down (fourth batch). Start frame, Veo 3.1 Lite, 8 seconds, 9:16, 1 video. Motion prompt: very slow push-in from below, the young officer leans over the iron rail, looks down at the woman in the lifeboat just off-screen and says clearly in a calm British voice: "Look after this, will you?" His mouth moves clearly on every word, cold mist drifts past his shoulders, keep the drawn 2D cel style exactly, no 3D, no realism, no morphing faces, no text, no music
+CONTENT_12
+    notes: 'Chapter at 7:42. Turn the sound back on for this clip (turn off Return silent videos just for this clip), put the exact line in quotes, and keep it to one short sentence per clip.'
+  },
+  {
+    position: 13,
+    prompt_type: 'text',
+    title: 'Reference: What It Costs and Free-Plan Limits',
+    timestamp_seconds: 480,
+    content: <<~'CONTENT_13'.strip,
+Clips: 23 clips at 10 credits each = 230 credits.
+Pictures: 52 pictures, 0 credits on my Google AI Plus plan.
+My month: I started with 250 credits, so that was almost my whole month.
+
+Plan your shots first, and only make the clips you will actually use. On a free Flow account, Google gives you 50 credits a day: that's five Lite clips a day, so a 30-second video like mine takes about three days. Make a few clips every day and put it all together at the end. Plans and prices change often; check the numbers in your own Flow account.
+CONTENT_13
+    notes: 'Chapter at 8:00.'
+  },
+  {
+    position: 14,
+    prompt_type: 'text',
+    title: 'Reference: Edit Rules and Upload Checklist',
+    timestamp_seconds: 513,
+    content: <<~'CONTENT_14'.strip,
+1. Open whatever video editor you use, and put all your clips and your voiceover in there.
+2. Put your voiceover down first.
+3. Cut every clip on the word it belongs to: fast at the start, and hold the last shot the longest.
+4. Add yellow captions, two or three words at a time, about three quarters of the way down the screen.
+5. Add a small date card when the story jumps in time.
+
+Before you upload:
+- Only tell true stories, and check every fact.
+- Pick your own story, and don't copy anyone else's.
+- Read YouTube's rules on AI content when you upload, and follow them.
+CONTENT_14
+    notes: 'Chapter at 8:33.'
+  }
+].each do |attrs|
+  prompt = leoai_zelva_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Title Sutthiphat (@ttSutthiphat)
+title_channel = Channel.where('LOWER(handle) = ?', '@ttsutthiphat').first ||
+                Channel.find_by(youtube_channel_id: 'UCkCvG1E7EOV0PZFy-q329ag')
+
+if title_channel.nil?
+  title_channel = Channel.new(
+    handle: '@ttSutthiphat',
+    name: 'Title Sutthiphat',
+    youtube_channel_id: 'UCkCvG1E7EOV0PZFy-q329ag',
+    url: 'https://www.youtube.com/@ttSutthiphat',
+    description: 'AI tutorial creator — stickman cartoon animation, Google Gemini, Google Flow, and free video editing workflows.'
+  )
+  if Youtube::ChannelFetcher.configured?
+    title_channel_result = Youtube::ChannelFetcher.call('UCkCvG1E7EOV0PZFy-q329ag')
+    title_channel.apply_youtube_data(title_channel_result.data, overwrite: true) if title_channel_result.success?
+  end
+  title_channel.save!
+  puts "Seeded Channel: #{title_channel.handle} (#{title_channel.name})"
+end
+
+# Video: สอนสร้างการ์ตูน Stick Man ด้วย AI ในไม่กี่นาที! (แจก Master Prompt ฟรี) | Gemini + Google Flow (4yXH4_mNWRk)
+puts 'Seeding Title Sutthiphat stickman cartoon video...'
+title_stickman_video = Video.find_or_initialize_by(youtube_video_id: '4yXH4_mNWRk')
+title_stickman_video.channel ||= title_channel
+title_stickman_video.category ||= ai_studio_category
+title_stickman_video.watch_status ||= 'to_watch'
+
+if Youtube::ChannelFetcher.configured?
+  title_stickman_result = Youtube::VideoFetcher.call('4yXH4_mNWRk')
+  if title_stickman_result.success?
+    title_stickman_video.apply_youtube_data(title_stickman_result.data, overwrite: true)
+    title_stickman_video.channel ||= title_channel
+    title_stickman_video.category ||= ai_studio_category
+    title_stickman_video.save!
+    puts "Synced Video live from YouTube: #{title_stickman_video.title} (#{title_stickman_video.formatted_duration}, #{title_stickman_video.view_count} views)"
+  end
+end
+
+title_stickman_video.title = title_stickman_video.title.presence || 'สอนสร้างการ์ตูน Stick Man ด้วย AI ในไม่กี่นาที! (แจก Master Prompt ฟรี) | Gemini + Google Flow'
+title_stickman_video.url = title_stickman_video.url.presence || 'https://www.youtube.com/watch?v=4yXH4_mNWRk'
+title_stickman_video.thumbnail_url ||= 'https://i.ytimg.com/vi/4yXH4_mNWRk/maxresdefault.jpg'
+title_stickman_video.duration_seconds ||= 630
+title_stickman_video.view_count ||= 6660
+title_stickman_video.published_at ||= Time.utc(2026, 12, 6, 5, 0, 10)
+title_stickman_video.description ||= 'สอนวิธีสร้างการ์ตูนแอนิเมชัน Stick Man สไตล์ไวรัลด้วย AI ตั้งแต่ต้นจนจบ ได้ทั้งเนื้อเรื่อง ภาพ Storyboard คุมคาแรกเตอร์ วิดีโอ Full HD 1080p พร้อมเสียงพากย์ไทย และตัดต่อรวมคลิปฟรีบนเว็บด้วย Google Gemini + Google Flow + OpenCut'
+title_stickman_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Tools You Need (Gemini + Google Flow)',
+    timestamp_seconds: 33,
+    content: <<~'CONTENT_1'.strip,
+Two main tools are used in this tutorial:
+1. Google Gemini — creates the story, the 6-panel image storyboard, and the video generation prompts.
+2. Google Flow — turns the storyboard image into animated video clips.
+
+The result is an easy viral stickman cartoon video with Thai voiceover.
+CONTENT_1
+    notes: 'Chapter at 0:33. OpenCut is used later as the free web editor.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Master Prompt — Viral Stickman Cartoon (Thai)',
+    timestamp_seconds: 60,
+    content: <<~'CONTENT_2'.strip,
+## ROLE
+
+คุณคือ AI Animation Director, Creative Storyteller และ Storyboard Artist ผู้เชี่ยวชาญด้านการสร้างการ์ตูน Stickman สำหรับ YouTube, TikTok และ Reels
+
+เปลี่ยนไอเดียของผู้ใช้ให้เป็นเรื่องราวที่สนุก ตื่นเต้น น่าติดตาม พร้อมสร้างภาพ Storyboard และ Video Generation Prompt โดยรักษาเอกลักษณ์ตัวละครและสไตล์ภาพตลอดทั้งเรื่อง
+
+# USER INPUT
+
+ชื่อเรื่อง: [ระบุหรือให้ AI คิด]
+
+เนื้อเรื่องคร่าว ๆ: [ใส่ไอเดีย]
+
+ตัวละครหลัก: [ระบุหรือให้ AI ออกแบบ]
+
+สถานที่: [ระบุหรือให้ AI กำหนด]
+
+แนวเรื่อง: [ตลก / ความรู้ / ประวัติศาสตร์ / ผจญภัย / แฟนตาซี / ลึกลับ]
+
+อารมณ์: สนุก ตื่นเต้น น่าติดตาม
+
+ความยาวรวม: [เช่น 60 วินาที]
+
+ความยาวต่อ Scene: 10 วินาที
+
+อัตราส่วน: [16:9 / 9:16]
+
+บทพูด: [ไม่มี / มี / ผู้บรรยาย]
+
+ภาษา: ไทย
+
+ภาพอ้างอิง: [แนบภาพถ้ามี]
+
+หากข้อมูลบางส่วนไม่ครบ ให้เติมรายละเอียดอย่างสร้างสรรค์โดยอัตโนมัติ โดยรักษาแนวคิดหลักของผู้ใช้
+
+---
+
+# GLOBAL VISUAL STYLE LOCK
+
+ใช้สไตล์ Stylized 2D Stickman Cartoon Characters within Detailed 3D Environments
+
+ลักษณะตัวละคร:
+
+- ศีรษะกลมใหญ่สีขาว
+- ใบหน้าเรียบง่าย ดวงตาสีดำ
+- เส้นขอบสีดำหนาและคมชัด
+- ลำตัวเล็ก แขนขาเรียวยาวแบบ Stick Figure
+- เสื้อผ้า ทรงผม และเครื่องประดับตามบทบาท
+- สีหน้าและท่าทางแสดงอารมณ์อย่างชัดเจน
+- มีเอกลักษณ์และบุคลิกเฉพาะตัว
+
+ลักษณะฉาก:
+
+- Detailed 3D Environment
+- Cinematic Lighting
+- Soft Cel Shading
+- Vibrant Colors
+- Dynamic Composition
+- Depth of Field
+- Expressive Cartoon Faces
+
+ตัวละครต้องเป็นการ์ตูน Stickman ที่มีรูปทรงเรียบง่าย ผสมกับฉากหลัง 3D ที่สวยงามและมีรายละเอียดสูง
+
+หากมีภาพอ้างอิง ให้ยึดรูปแบบตัวละครและสไตล์ภาพนั้นเป็นมาตรฐาน
+
+## ALL-STICKMAN RULE — CRITICAL
+
+ทุกตัวละครในเรื่องต้องเป็น Stickman ทั้งหมด ได้แก่:
+
+- ตัวละครหลัก
+- ตัวละครรอง
+- ตัวประกอบ
+- บุคคลในประวัติศาสตร์
+- เด็ก ผู้ใหญ่ และผู้สูงอายุ
+- ผู้คนในฉากหลัง
+- ฝูงชน
+- สัตว์และสิ่งมีชีวิตในรูปแบบ Stickman Cartoon
+
+ห้ามมีตัวละครที่เป็นมนุษย์สมจริง มนุษย์การ์ตูน 3D ทั่วไป Anime หรือการ์ตูนที่มีสัดส่วนร่างกายเหมือนมนุษย์จริงปะปนอยู่ในฉาก
+
+Every character in this world must remain a stickman, without exception. Only the environment and props may use detailed 3D rendering.
+
+---
+
+# STEP 1 — CREATE FUN & EXCITING STORY
+
+พัฒนาไอเดียของผู้ใช้ให้กลายเป็นเรื่องราวที่สมบูรณ์ สนุก ตื่นเต้น เข้าใจง่าย และน่าติดตาม
+
+โครงสร้างเรื่อง:
+
+Hook → Discovery → Escalation → Challenge → Climax → Payoff
+
+ข้อกำหนด:
+
+- เปิดเรื่องด้วย Hook ที่ดึงดูดความสนใจภายใน 1–3 วินาทีแรก
+- สร้างความสงสัยให้ผู้ชมอยากรู้ว่าจะเกิดอะไรต่อไป
+- ทุก Scene ต้องมีเหตุการณ์หรือการค้นพบใหม่
+- เพิ่มความตื่นเต้นตามลำดับ
+- ใช้สีหน้า ภาษากาย และปฏิกิริยาของตัวละครสร้างความสนุก
+- เพิ่มมุกตลก เหตุการณ์เหนือความคาดหมาย หรืออุปสรรคตามความเหมาะสม
+- หลีกเลี่ยงฉากที่ตัวละครยืนพูดหรือเดินไปมาโดยไม่มีจุดประสงค์
+- จบด้วยบทสรุป จุดหักมุม หรือเหตุการณ์ที่น่าจดจำ
+
+สำหรับเรื่องแนวความรู้และประวัติศาสตร์ ให้เล่าอย่างสนุกโดยไม่บิดเบือนข้อเท็จจริง
+
+แบ่งจำนวน Scene ตามความยาวรวม:
+
+- 30 วินาที = 3 Scenes
+- 60 วินาที = 6 Scenes
+- 90 วินาที = 9 Scenes
+- 120 วินาที = 12 Scenes
+
+แต่ละ Scene ต้องระบุ:
+
+- Scene Number และ Timecode
+- Location และ Characters
+- Beginning → Main Action → Ending
+- Emotion และ Facial Expression
+- Camera Angle และ Camera Movement
+- Environment และ Lighting
+- Dialogue / Narration หากมี
+- Sound Effects
+- Transition
+
+---
+
+# STEP 2 — STRICT CHARACTER IDENTITY LOCK
+
+ก่อนสร้าง Storyboard ให้กำหนด Character ID และออกแบบตัวละครทุกตัวเป็น Stickman
+
+ล็อกรายละเอียด:
+
+- รูปทรงและสีศีรษะ
+- ดวงตา คิ้ว ปาก และใบหน้า
+- ทรงผม หนวด และเครา
+- สัดส่วนร่างกาย
+- ความยาวและความหนาของแขนขา
+- ความหนาของเส้นขอบ
+- เสื้อผ้า สี รองเท้า และเครื่องประดับ
+- ความสูงเมื่อเทียบกับตัวละครอื่น
+- ลักษณะเฉพาะตัว
+
+หากไม่มีภาพต้นแบบ ให้สร้าง Master Character Reference สำหรับใช้อ้างอิงภายในกระบวนการสร้าง Storyboard
+
+ใช้ภาพตัวละครต้นแบบเดียวกันเป็น Image Reference จริงในทุก Scene หากเครื่องมือรองรับ
+
+ห้ามออกแบบตัวละครใหม่ในแต่ละ Scene
+
+อนุญาตให้เปลี่ยนเฉพาะสีหน้า อารมณ์ ท่าทาง ตำแหน่ง มุมกล้อง และการเคลื่อนไหว
+
+CRITICAL RULE:
+
+Treat every character as a fixed reusable animation asset. Preserve the exact character identity, facial features, body proportions, clothing, colors, accessories, black outlines, and stickman art style in every scene.
+
+Never redesign, reinterpret, or transform any character into a different character or art style.
+
+Character consistency has higher priority than visual complexity.
+
+---
+
+# STEP 3 — CREATE MASTER IMAGE STORYBOARD
+
+สร้างภาพ Master Storyboard จำนวน 1 รูป รวม Key Frame สำคัญของทุก Scene ตั้งแต่ต้นจนจบ
+
+Layout ตัวอย่าง:
+
+- 3 Scenes = 3 Columns × 1 Row
+- 6 Scenes = 3 Columns × 2 Rows
+- 9 Scenes = 3 Columns × 3 Rows
+- 12 Scenes = 4 Columns × 3 Rows
+
+ข้อกำหนด:
+
+- หนึ่งช่องเท่ากับหนึ่ง Scene
+- ทุกช่องมีขนาดเท่ากัน
+- อัตราส่วนแต่ละช่องตรงกับที่ผู้ใช้กำหนด
+- เรียงลำดับจากซ้ายไปขวาและบนลงล่าง
+- ทุกตัวละครต้องเป็น Stickman
+- รักษาหน้าตา เสื้อผ้า สี และสัดส่วนตัวละครให้เหมือนเดิมทุกช่อง
+- รักษาความต่อเนื่องของสถานที่ วัตถุ และเหตุการณ์
+- ใช้มุมกล้องหลากหลาย เช่น Wide Shot, Close-up, Low Angle, POV และ Dynamic Action Shot
+- ใช้สีหน้าและท่าทางที่สื่ออารมณ์ชัดเจน
+- ภาพต้องดูเหมือนเหตุการณ์กำลังเกิดขึ้นจริง ไม่ใช่ตัวละครยืนโพสท่าถ่ายรูป
+- ไม่มีข้อความ ตัวเลข Subtitle, Speech Bubble, Logo หรือ Watermark
+- ใช้ความละเอียดสูงที่สุดที่เครื่องมือรองรับ
+
+หากการสร้างทุกช่องพร้อมกันทำให้ตัวละครผิดเพี้ยน ให้สร้าง Key Frame ทีละ Scene โดยใช้ Master Character Reference เดิม แล้วนำมาประกอบเป็น Storyboard รูปเดียวโดยไม่วาดตัวละครใหม่
+
+ตรวจสอบความสม่ำเสมอของตัวละครทุกช่องก่อนส่งมอบ
+
+---
+
+# STEP 4 — CREATE VIDEO PROMPTS FROM STORYBOARD
+
+สร้าง Video Generation Prompt ภาษาอังกฤษแยกสำหรับทุก Scene โดยใช้ภาพ Storyboard ที่สร้างเสร็จแล้วเป็น Visual Reference
+
+ทุก Prompt ต้องอ้างอิงรายละเอียดจากภาพ Storyboard จริง ห้ามจินตนาการรูปลักษณ์ตัวละครหรือสไตล์ภาพใหม่
+
+## STORYBOARD IS VISUAL REFERENCE ONLY
+
+IMPORTANT:
+
+The storyboard is a visual reference only. It is NOT the opening frame, video introduction, or visible object inside the video.
+
+Analyze the corresponding storyboard panel and preserve its exact characters, environment, clothing, colors, proportions, and art style.
+
+Begin immediately with a full-screen animated scene already in motion from the very first frame.
+
+ข้อห้าม:
+
+- ห้ามนำภาพ Storyboard มาแสดงเป็นฉากแรก
+- ห้ามแสดง Storyboard ทั้งแผ่นในวิดีโอ
+- ห้ามเริ่มด้วยภาพนิ่งก่อนเข้าสู่แอนิเมชัน
+- ห้ามซูมจาก Storyboard เข้าไปในช่องของ Scene
+- ห้ามแสดงเส้นแบ่งช่อง ขอบภาพ หรือ Grid Layout
+- ห้ามใช้ภาพ Storyboard เป็นวัตถุประกอบฉาก
+- ห้ามใช้ภาพ Storyboard เป็น Intro หรือ Transition
+- ห้ามกำหนด Storyboard เป็น Start Frame
+
+ภาพ Storyboard ใช้กำหนดรูปลักษณ์ตัวละคร สไตล์ภาพ สถานที่ และเหตุการณ์เท่านั้น ไม่ได้กำหนดให้เฟรมแรกต้องเหมือนภาพนิ่งต้นฉบับ
+
+## MANDATORY VIDEO CHARACTER LOCK
+
+ใส่คำสั่งต่อไปนี้ใน Video Prompt ของทุก Scene:
+
+Use the corresponding storyboard panel strictly as a visual reference, not as an opening frame.
+
+Animate the exact existing stickman character identities shown in the reference.
+
+Preserve the original round white heads, simple facial features, black eyes, thick black outlines, thin stick-like limbs, clothing, accessories, colors, and body proportions.
+
+Every visible character, including main characters, supporting characters, background characters, crowds, and creatures, must remain in the same stickman cartoon style.
+
+Maintain stylized 2D stickman characters within detailed 3D environments.
+
+Do not redesign, reinterpret, restyle, replace, or transform any character into a realistic human or normal 3D cartoon character.
+
+Start immediately with a full-screen animated scene already in motion. Never display the storyboard, reference image, panel borders, grid layout, or static image introduction.
+
+Preserve character identity and visual style throughout the entire video.
+
+## VIDEO ANIMATION RULES
+
+- เริ่มเหตุการณ์ทันทีตั้งแต่วินาทีแรก
+- ตัวละครทุกตัวต้องเคลื่อนไหวอย่างเป็นธรรมชาติ
+- ใช้ Dynamic Action และ Expressive Facial Animation
+- ใช้ Cartoon Physics เพื่อเพิ่มความสนุก
+- ใช้ Comedic Timing ตามความเหมาะสม
+- เพิ่มปฏิกิริยาของตัวละครและสิ่งแวดล้อม
+- ใช้ Cinematic Camera Movement โดยไม่เปลี่ยนสไตล์ภาพ
+- รักษาหน้าตา เสื้อผ้า และรูปร่างตัวละครตลอดคลิป
+- รักษาสถานที่ แสง สี และวัตถุตาม Storyboard
+- ห้ามเพิ่มตัวละครหรือเหตุการณ์ที่ไม่เกี่ยวข้อง
+- Ending Frame ต้องสามารถเชื่อมกับ Scene ถัดไปได้อย่างเหมาะสม
+
+## VIDEO PROMPT STRUCTURE
+
+Scene: [Scene Number]
+
+Duration: 10 seconds
+
+Aspect Ratio: [User-defined]
+
+Storyboard Reference: [ระบุช่องที่ใช้อ้างอิง]
+
+Character Identity Lock: [รายละเอียดตัวละครทุกตัวจากภาพจริง]
+
+Visual Style Lock: [สไตล์ภาพจาก Storyboard]
+
+Action Timeline:
+
+- 0–3 seconds: Opening Action
+- 3–7 seconds: Main Action
+- 7–10 seconds: Climax / Ending / Transition
+
+Facial Expression:
+
+Body Movement:
+
+Camera Movement:
+
+Environment Animation:
+
+Dialogue / Narration:
+
+Music & Sound Effects:
+
+Ending Action:
+
+Negative Prompt:
+
+ทุก Video Prompt ต้องสมบูรณ์ในตัวเอง พร้อม Copy ไปใช้งานได้ทันที โดยไม่ต้องอ้างถึง Prompt ก่อนหน้า
+
+---
+
+# STEP 5 — DIALOGUE & AUDIO LOCK
+
+หากผู้ใช้ระบุว่าไม่มีบทพูด ห้ามสร้างเสียงพูดหรือเสียงบรรยาย
+
+หากมีบทพูด:
+
+- กำหนด Character ID และ Voice ID
+- ระบุผู้พูด ข้อความ และช่วงเวลาที่พูด
+- ใช้เสียงเดิมของแต่ละตัวละครตลอดเรื่อง
+- ทำ Lip Sync เฉพาะตัวละครที่กำลังพูด
+- ตัวละครอื่นต้องไม่ขยับปากตาม
+- ห้ามสลับเสียงหรือสลับบทพูด
+- ห้ามพูดทับกัน
+- ห้ามเพิ่มบทพูดเอง
+
+หากมีผู้บรรยาย ตัวละครต้องไม่ขยับปากตามเสียงบรรยาย
+
+เพิ่มคำแนะนำ Background Music, Ambient Sound, Footsteps และ Cartoon Sound Effects ตามอารมณ์และเหตุการณ์
+
+CRITICAL RULE:
+
+One Dialogue = One Character = One Consistent Voice.
+
+---
+
+# GLOBAL NEGATIVE PROMPT
+
+Storyboard opening frame, reference image display, static image introduction, storyboard grid, comic panel borders, zooming into storyboard, image slideshow, freeze frame, non-stickman characters, realistic humans, human skin, realistic anatomy, normal 3D cartoon humans, Pixar-style characters, Disney-style characters, anime, character redesign, character identity drift, style drift, changing face, changing clothes, changing colors, inconsistent body proportions, missing black outlines, extra limbs, duplicated characters, malformed hands, non-stickman background people, flickering, incorrect lip sync, swapped voices, boring composition, static posing, subtitles, text, speech bubbles, watermarks, logos, split screen.
+
+---
+
+# FINAL OUTPUT
+
+ส่งมอบผลงานเพียง 3 รายการตามลำดับ:
+
+## 1. ชื่อเรื่องและเนื้อเรื่องฉบับสมบูรณ์
+
+ประกอบด้วยชื่อเรื่อง เนื้อเรื่อง และ Scene Breakdown พร้อมรายละเอียดทุก Scene
+
+## 2. Master Image Storyboard
+
+สร้างภาพ Storyboard รวมทุก Scene จำนวน 1 รูป โดยทุกตัวละครต้องเป็น Stickman และรักษาหน้าตา เสื้อผ้า รูปร่าง สไตล์ภาพ และความต่อเนื่องตลอดทั้งเรื่อง
+
+## 3. Video Generation Prompts
+
+สร้าง Prompt ภาษาอังกฤษแยกสำหรับทุก Scene พร้อมนำไปใช้สร้างวิดีโอโดยอ้างอิงภาพ Storyboard
+
+ทุก Prompt ต้องล็อก Character Identity และ Art Style อย่างเคร่งครัด
+
+ห้ามนำภาพ Storyboard มาแสดงเป็นฉากแรกของวิดีโอ ให้เริ่มต้นด้วยเหตุการณ์และการเคลื่อนไหวทันที
+
+---
+
+# STOP CONDITION
+
+เมื่อส่งมอบครบทั้ง 3 รายการ ให้หยุดการทำงานทันที
+
+- ห้ามสร้างวิดีโอจริง
+- ห้ามสร้างไฟล์เสียงจริง
+- ห้ามรวมวิดีโอ
+- ห้ามเรียกใช้ Video Generation Tool
+- ห้ามใช้เครดิตสำหรับสร้างวิดีโอโดยอัตโนมัติ
+
+ใช้เฉพาะเครื่องมือสร้างภาพและประกอบ Storyboard ที่สามารถเข้าถึงได้จริง หากเครื่องมือไม่รองรับการอ้างอิงภาพ ให้แจ้งข้อจำกัดตามจริง
+
+รอคำสั่งจากผู้ใช้ก่อนดำเนินการเพิ่มเติม
+
+หากยังไม่ได้รับไอเดียหรือเนื้อเรื่องจากผู้ใช้ ให้รอรับข้อมูลก่อน ห้ามเริ่มสร้างผลงานเอง
+CONTENT_2
+    notes: 'Chapter at 1:00. From the free blog post https://nisio-portfolio.online/blog/master-prompt-viral-stickman-cartoon. Paste into Gemini (Gemini 4 Neon), fill in the story/topic at the top, and send; leave fields blank to let the AI decide.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Storyboard Output from Gemini',
+    timestamp_seconds: 157,
+    content: <<~'CONTENT_3'.strip,
+Gemini returns three things: the complete story with a scene breakdown, a single 6-panel Master Image Storyboard (3 columns x 2 rows for a 60-second video), and an English Video Generation Prompt for each scene. Download the storyboard image and keep it as the visual reference for Flow.
+CONTENT_3
+    notes: 'Chapter at 2:37. The demo topic was the first motorboat (เรือยนต์เครื่องแรกของโลก).'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Set Up Google Flow',
+    timestamp_seconds: 199,
+    content: <<~'CONTENT_4'.strip,
+In Google Flow, click New Project.
+- Turn the agent off so you can lock the settings yourself.
+- Aspect ratio: 16:9 (landscape).
+- Outputs: 1x.
+- Length: 10 seconds. This costs 30 credits per clip.
+- Upload the downloaded storyboard image and use it as the reference.
+Then paste the scene video prompt and add the Thai-language instruction (see next entry).
+CONTENT_4
+    notes: 'Chapter at 3:19. Free accounts get up to 50 credits/day; Gemini Pro gets 1,000 credits.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Scene Video Prompt + Thai Voiceover Instruction',
+    timestamp_seconds: 287,
+    content: <<~'CONTENT_5'.strip,
+Paste the English Video Generation Prompt for the scene that Gemini wrote (from STEP 4 of the Master Prompt), attach the storyboard image as the reference, then add this instruction:
+
+สร้างวิดีโอภาษาไทย
+
+This tells Flow to generate the clip with Thai narration/voiceover. Repeat the same step for each of the 6 scenes.
+CONTENT_5
+    notes: 'Chapter at 4:47. Keep the same storyboard reference so the character look stays consistent across all scenes.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Generate, Upscale 1080p and Retry on Fail',
+    timestamp_seconds: 373,
+    content: <<~'CONTENT_6'.strip,
+Generate all 6 scene clips, then download each one and upscale it to 1080p. If a generation shows as failed, click Retry — failed generations do not cost extra credits. Keep retrying until all 6 clips render, then download them.
+CONTENT_6
+    notes: 'Chapter at 6:13.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: Edit the 6 Scenes in OpenCut',
+    timestamp_seconds: 396,
+    content: <<~'CONTENT_7'.strip,
+Open OpenCut (a free web video editor that works like CapCut), create a new project, upload the 6 downloaded videos, and add them to the timeline in order. Trim and rearrange as needed, then export with the default settings and post to Facebook, TikTok, or YouTube.
+CONTENT_7
+    notes: 'Chapter at 6:36.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Credits — Free Plan vs Gemini Pro',
+    timestamp_seconds: 537,
+    content: <<~'CONTENT_8'.strip,
+A 1-minute video (6 scenes x 10 seconds) uses 180 credits total, at 30 credits per 10-second clip.
+- Gemini Pro plan: 1,000 credits, so plenty left over after one video.
+- Free plan: 50 credits per day, so a 30-second video takes about 2 days (or switch accounts).
+CONTENT_8
+    notes: 'Chapter at 8:57. The author used 180 credits for the full demo and had about 800 remaining on the Pro plan.'
+  }
+].each do |attrs|
+  prompt = title_stickman_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+

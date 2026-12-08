@@ -2,12 +2,14 @@
 
 class Video < ApplicationRecord
   WATCH_STATUSES = %w[to_watch watching completed].freeze
+  STAR_RANGE = (1..5).freeze
 
   belongs_to :channel
   belongs_to :category, optional: true
   has_many :prompts, -> { order(position: :asc, id: :asc) }, dependent: :destroy
 
   before_validation :normalize_attributes
+  before_save :sync_watch_completed_at
 
   validates :youtube_video_id,
             presence: true,
@@ -24,6 +26,9 @@ class Video < ApplicationRecord
               message: 'must be a valid http(s) URL'
             }
   validates :watch_status, inclusion: { in: WATCH_STATUSES }
+  validates :stars,
+            numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 5 },
+            allow_nil: true
   validates :duration_seconds,
             numericality: { only_integer: true, greater_than_or_equal_to: 0 },
             allow_nil: true
@@ -41,6 +46,15 @@ class Video < ApplicationRecord
   scope :by_category, ->(category_id) { category_id.present? ? where(category_id: category_id) : all }
   scope :by_watch_status, lambda { |status|
     WATCH_STATUSES.include?(status.to_s) ? where(watch_status: status.to_s) : all
+  }
+  scope :by_stars, lambda { |rating|
+    if rating.to_s == 'unrated'
+      where(stars: nil)
+    elsif rating.present? && STAR_RANGE.cover?(rating.to_i)
+      where(stars: rating.to_i)
+    else
+      all
+    end
   }
 
   scope :search, lambda { |query|
@@ -64,6 +78,10 @@ class Video < ApplicationRecord
       order(Arel.sql('COALESCE(like_count, -1) DESC, published_at DESC'))
     when 'title'
       order(Arel.sql('LOWER(title) ASC'))
+    when 'stars'
+      order(Arel.sql('COALESCE(stars, 0) DESC, COALESCE(published_at, created_at) DESC'))
+    when 'watched'
+      order(Arel.sql('watch_completed_at IS NULL ASC, watch_completed_at DESC, COALESCE(published_at, created_at) DESC'))
     when 'recent'
       order(updated_at: :desc)
     else
@@ -132,5 +150,17 @@ class Video < ApplicationRecord
     self.url = "https://www.youtube.com/watch?v=#{youtube_video_id}" if url.blank? && youtube_video_id.present?
     self.thumbnail_url = thumbnail_url.to_s.strip.presence
     self.watch_status = 'to_watch' if watch_status.blank?
+  end
+
+  def sync_watch_completed_at
+    if will_save_change_to_watch_status? && watch_status != 'completed'
+      self.watch_completed_at = nil
+    elsif will_save_change_to_watch_completed_at? && watch_completed_at.present? && watch_status != 'completed'
+      self.watch_status = 'completed'
+    elsif watch_status == 'completed'
+      self.watch_completed_at ||= Time.current
+    else
+      self.watch_completed_at = nil
+    end
   end
 end

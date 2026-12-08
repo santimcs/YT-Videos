@@ -24,7 +24,20 @@ class ChannelsController < ApplicationController
     }
   end
 
-  def show; end
+  def show
+    @video_filter = %w[all not_completed completed].include?(params[:video_filter]) ? params[:video_filter] : 'all'
+    @total_videos_count = @channel.videos.count
+
+    videos = @channel.videos.includes(:prompts).sorted_by('published')
+    @videos = case @video_filter
+              when 'not_completed'
+                videos.where.not(watch_status: 'completed')
+              when 'completed'
+                videos.where(watch_status: 'completed')
+              else
+                videos
+              end
+  end
 
   def new
     @channel = Channel.new(status: 'active', priority: 'medium')

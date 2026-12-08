@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_02_180100) do
+ActiveRecord::Schema.define(version: 2026_12_08_154000) do
 
   create_table "categories", force: :cascade do |t|
     t.string "name", null: false
@@ -72,9 +72,13 @@ ActiveRecord::Schema.define(version: 2026_12_02_180100) do
     t.datetime "last_synced_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "stars"
+    t.datetime "watch_completed_at"
     t.index ["category_id"], name: "index_videos_on_category_id"
     t.index ["channel_id"], name: "index_videos_on_channel_id"
     t.index ["published_at"], name: "index_videos_on_published_at"
+    t.index ["stars"], name: "index_videos_on_stars"
+    t.index ["watch_completed_at"], name: "index_videos_on_watch_completed_at"
     t.index ["watch_status"], name: "index_videos_on_watch_status"
     t.index ["youtube_video_id"], name: "index_videos_on_youtube_video_id", unique: true
   end

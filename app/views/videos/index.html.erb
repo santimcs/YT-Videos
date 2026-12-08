@@ -65,6 +65,17 @@
   </div>
 
   <div class="filter-group">
+    <label class="filter-label" for="stars">Stars</label>
+    <%= select_tag :stars,
+        options_for_select(
+          [['All Ratings', '']] + (5.downto(1)).map { |n| ["#{'★' * n} (#{n})", n] } + [['Unrated', 'unrated']],
+          @stars_filter
+        ),
+        id: 'stars',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
     <label class="filter-label" for="sort">Sort By</label>
     <%= select_tag :sort,
         options_for_select(
@@ -72,6 +83,8 @@
             ['Published (Newest)', 'published'],
             ['Views (High → Low)', 'views'],
             ['Likes (High → Low)', 'likes'],
+            ['Stars (High → Low)', 'stars'],
+            ['Recently Watched', 'watched'],
             ['Title (A → Z)', 'title'],
             ['Recently Updated', 'recent']
           ],
@@ -85,7 +98,7 @@
     <button type="submit" class="btn btn-secondary">Apply</button>
   </div>
 
-  <% if @q.present? || @channel_filter.present? || @category_filter.present? || @watch_status_filter.present? || @sort != 'published' %>
+  <% if @q.present? || @channel_filter.present? || @category_filter.present? || @watch_status_filter.present? || @stars_filter.present? || @sort != 'published' %>
     <div class="filter-group">
       <%= link_to 'Reset', videos_path, class: 'btn btn-ghost' %>
     </div>
@@ -103,6 +116,7 @@
             <th>Category</th>
             <th>Duration</th>
             <th>Views</th>
+            <th>Stars</th>
             <th>Prompts</th>
             <th>Status</th>
             <th style="text-align: right;">Actions</th>
@@ -145,6 +159,7 @@
               <td>
                 <div class="metric-num" title="<%= format_count(video.view_count) %>"><%= format_compact_count(video.view_count) %></div>
               </td>
+              <td><%= star_rating_display(video.stars) %></td>
               <td>
                 <% text_cnt = video.prompts.count(&:text?) %>
                 <% img_cnt = video.prompts.count(&:image?) %>
@@ -153,7 +168,12 @@
                   <span class="badge badge-prompt-image"><%= img_cnt %> img</span>
                 </div>
               </td>
-              <td><%= watch_status_badge(video.watch_status) %></td>
+              <td>
+                <%= watch_status_badge(video.watch_status) %>
+                <% if video.watch_completed_at.present? %>
+                  <div class="metric-sub"><%= video.watch_completed_at.strftime('%Y-%m-%d') %></div>
+                <% end %>
+              </td>
               <td>
                 <div class="row-actions">
                   <%= link_to 'View', video_path(video), class: 'btn btn-xs' %>

@@ -43,11 +43,6 @@
             <span>Channels</span>
             <span class="nav-count"><%= Channel.count %></span>
           <% end %>
-          <%= link_to categories_path, class: nav_item_class(controller_name == 'categories') do %>
-            <span class="nav-dot nav-dot-live"></span>
-            <span>Categories</span>
-            <span class="nav-count"><%= Category.count %></span>
-          <% end %>
           <%= link_to videos_path, class: nav_item_class(controller_name == 'videos') do %>
             <span class="nav-dot nav-dot-live"></span>
             <span>Videos</span>
@@ -57,6 +52,11 @@
             <span class="nav-dot nav-dot-live"></span>
             <span>Prompts</span>
             <span class="nav-count"><%= Prompt.count %></span>
+          <% end %>
+          <%= link_to categories_path, class: nav_item_class(controller_name == 'categories') do %>
+            <span class="nav-dot nav-dot-live"></span>
+            <span>Categories</span>
+            <span class="nav-count"><%= Category.count %></span>
           <% end %>
         </nav>
       </aside>

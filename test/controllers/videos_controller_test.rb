@@ -40,6 +40,37 @@ class VideosControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'show renders Copy button before Edit on prompt cards with content' do
+    @video.prompts.create!(position: 3, prompt_type: 'image', title: 'Screenshot Only', content: nil)
+
+    get video_url(@video)
+    assert_response :success
+
+    cards = css_select('.prompt-card')
+    assert_equal 3, cards.size
+
+    cards.first(2).each do |card|
+      actions = card.at_css('.row-actions')
+      action_elements = actions.element_children
+      copy_btn = action_elements[0]
+      edit_link = action_elements[1]
+
+      assert_equal 'button', copy_btn.name
+      assert_includes copy_btn['class'], 'js-copy-prompt'
+      assert_equal 'Copy', copy_btn.text.strip
+      assert_equal 'a', edit_link.name
+      assert_equal 'Edit', edit_link.text.strip
+
+      target_id = copy_btn['data-copy-target']
+      assert_match(/\Aprompt-content-\d+\z/, target_id)
+      assert card.at_css("##{target_id}").present?
+    end
+
+    third_actions = cards[2].at_css('.row-actions')
+    assert_nil third_actions.at_css('.js-copy-prompt')
+    assert_equal 'Edit', third_actions.at_css('a').text.strip
+  end
+
   test 'creates, updates, and destroys a video' do
     assert_difference('Video.count', 1) do
       post videos_url, params: {
@@ -86,5 +117,39 @@ class VideosControllerTest < ActionDispatch::IntegrationTest
     json = JSON.parse(response.body)
     assert_equal true, json['ok']
     assert_equal @channel.id, json.dig('data', 'matched_channel_id')
+  end
+
+  test 'updates stars and watch_completed_at and renders, filters, and sorts on index and show' do
+    other = Video.create!(
+      channel: @channel,
+      category: @category,
+      youtube_video_id: 'dQw4w9WgXcQ',
+      title: 'Unrated Draft',
+      watch_status: 'to_watch'
+    )
+
+    patch video_url(@video), params: {
+      video: {
+        stars: 5,
+        watch_status: 'completed',
+        watch_completed_at: '2026-12-01'
+      }
+    }
+    assert_redirected_to video_url(@video)
+    @video.reload
+    assert_equal 5, @video.stars
+    assert_equal '2026-12-01', @video.watch_completed_at.strftime('%Y-%m-%d')
+
+    get video_url(@video)
+    assert_response :success
+    assert_includes response.body, '★★★★★'
+    assert_includes response.body, '2026-12-01'
+
+    get videos_url, params: { stars: '5', sort: 'stars' }
+    assert_response :success
+    assert_includes response.body, @video.title
+    assert_not_includes response.body, other.title
+    assert_includes response.body, '★★★★★'
+    assert_includes response.body, '2026-12-01'
   end
 end

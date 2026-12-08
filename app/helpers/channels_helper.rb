@@ -32,6 +32,14 @@ module ChannelsHelper
     content_tag(:span, label, class: "badge badge-watch-#{status}")
   end
 
+  def star_rating_display(stars)
+    return content_tag(:span, '—', class: 'metric-sub') if stars.blank?
+
+    filled = '★' * stars.to_i
+    empty = '☆' * (5 - stars.to_i)
+    content_tag(:span, filled + empty, class: 'star-rating', title: "#{stars} / 5 stars", 'aria-label': "#{stars} out of 5 stars")
+  end
+
   def prompt_type_badge(prompt_type)
     label = prompt_type == 'image' ? 'Image' : 'Text'
     content_tag(:span, label, class: "badge badge-prompt-#{prompt_type}")
