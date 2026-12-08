@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+# Skip live YouTube Data API v3 calls during db:seed by default to keep seeding
+# fast and preserve API quota. Run `SYNC_YOUTUBE=1 bundle exec rails db:seed`
+# if you explicitly want live YouTube metadata syncing.
+sync_youtube = ENV['SYNC_YOUTUBE'] == '1' && Youtube::ChannelFetcher.configured?
+
 puts 'Seeding YT-Videos Channel master...'
 
 simpletivity = Channel.where('LOWER(handle) = ?', '@simpletivity').first_or_initialize
@@ -7,7 +12,7 @@ simpletivity.handle = '@Simpletivity' if simpletivity.new_record?
 simpletivity.priority ||= 'high'
 simpletivity.status ||= 'active'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   result = Youtube::ChannelFetcher.call('@Simpletivity')
   if result.success?
     simpletivity.apply_youtube_data(result.data, overwrite: true)
@@ -60,7 +65,7 @@ video.channel ||= simpletivity
 video.category ||= ai_studio_category
 video.watch_status ||= 'completed'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   video_result = Youtube::VideoFetcher.call('tk4Ljz9p-UI')
   if video_result.success?
     video.apply_youtube_data(video_result.data, overwrite: true)
@@ -377,7 +382,7 @@ if caroline_channel.nil?
     url: 'https://www.youtube.com/@caroline',
     description: 'DIY tech, AI, and Raspberry Pi projects made simple! From smart home builds to creative maker hacks, Caroline Dunn (EE + marketer + author) helps you learn, build, and laugh along the way. Subscribe for tutorials, giveaways, and innovation!'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     caroline_channel_result = Youtube::ChannelFetcher.call('UClv1BqvwFQRBClGwvaFcKLQ')
     caroline_channel.apply_youtube_data(caroline_channel_result.data, overwrite: true) if caroline_channel_result.success?
   end
@@ -396,7 +401,7 @@ if jonmacai_channel.nil?
     url: 'https://www.youtube.com/@jonmacai',
     description: 'Learn Claude + AI Video + all my resources.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     jonmacai_channel_result = Youtube::ChannelFetcher.call('UCVLKdNuEVq3dxNCU2EMxqOg')
     jonmacai_channel.apply_youtube_data(jonmacai_channel_result.data, overwrite: true) if jonmacai_channel_result.success?
   end
@@ -415,7 +420,7 @@ if juliangoldie_channel.nil?
     url: 'https://www.youtube.com/@juliangoldieseo',
     description: 'My channel teaches you how to build backlinks, boost your website\'s traffic with SEO and most importantly, rank #1 on Google.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     juliangoldie_channel_result = Youtube::ChannelFetcher.call('UCGpsgNbzdF7BECCVbB1COHw')
     juliangoldie_channel.apply_youtube_data(juliangoldie_channel_result.data, overwrite: true) if juliangoldie_channel_result.success?
   end
@@ -434,7 +439,7 @@ if kevinstratvert_channel.nil?
     url: 'https://www.youtube.com/@kevinstratvert',
     description: 'Learn AI, productivity tools, and modern software with fast, step-by-step tutorials.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     kevinstratvert_channel_result = Youtube::ChannelFetcher.call('UCfJT_eYDTmDE-ovKaxVE1ig')
     kevinstratvert_channel.apply_youtube_data(kevinstratvert_channel_result.data, overwrite: true) if kevinstratvert_channel_result.success?
   end
@@ -453,7 +458,7 @@ if nerdup_channel.nil?
     url: 'https://www.youtube.com/@nerdupcommunity',
     description: 'Become More Tech Aware - Learn & Help the beginenrs to learn AI, Tech, Digital marketing, SEO and other Tech Tools.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     nerdup_channel_result = Youtube::ChannelFetcher.call('UCNAp3ihoUg5jlbr_vCEZ3MA')
     nerdup_channel.apply_youtube_data(nerdup_channel_result.data, overwrite: true) if nerdup_channel_result.success?
   end
@@ -472,7 +477,7 @@ if imangadzhi_channel.nil?
     url: 'https://www.youtube.com/@imangadzhi',
     description: 'My name is Iman Gadzhi. I started this channel in 2015.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     imangadzhi_channel_result = Youtube::ChannelFetcher.call('UCQ4FNww3XoNgqIlkBqEAVCg')
     imangadzhi_channel.apply_youtube_data(imangadzhi_channel_result.data, overwrite: true) if imangadzhi_channel_result.success?
   end
@@ -491,7 +496,7 @@ if evanburger_channel.nil?
     url: 'https://www.youtube.com/@evanburgeraisystems',
     description: 'I test every new AI model head to head, then build real things with the winner: games, tools and apps.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     evanburger_channel_result = Youtube::ChannelFetcher.call('UCP5kzvp_AUuNLdCFWoQjLFw')
     evanburger_channel.apply_youtube_data(evanburger_channel_result.data, overwrite: true) if evanburger_channel_result.success?
   end
@@ -510,7 +515,7 @@ if googleantigravity_channel.nil?
     url: 'https://www.youtube.com/@googleantigravity',
     description: 'Google Antigravity is an agentic development platform, evolving the IDE into the agent-first era.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     googleantigravity_channel_result = Youtube::ChannelFetcher.call('UC_eVxIPHFZm7oF_gET0x-8Q')
     googleantigravity_channel.apply_youtube_data(googleantigravity_channel_result.data, overwrite: true) if googleantigravity_channel_result.success?
   end
@@ -529,7 +534,7 @@ if ranasvfx_channel.nil?
     url: 'https://www.youtube.com/@ranasvfx',
     description: 'RANAsVFX is an online-based educational YouTube channel and a website. RANA loves to support people in learning VFX, Motion Graphics, 2D Animation, WordPress, Affiliate Marketing, Email Marketing, Dropshipping & Android Tips & Tricks in English & Hindi language.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     ranasvfx_channel_result = Youtube::ChannelFetcher.call('UCWtG2h1I4hyUudSsIBw1cwA')
     ranasvfx_channel.apply_youtube_data(ranasvfx_channel_result.data, overwrite: true) if ranasvfx_channel_result.success?
   end
@@ -548,7 +553,7 @@ if alexfinn_channel.nil?
     url: 'https://www.youtube.com/@alexfinnofficial',
     description: "The number 1 vibe coding channel on Youtube. I'll teach you how to use Claude Code, Codex, and AI even if you've never used them before!"
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     alexfinn_channel_result = Youtube::ChannelFetcher.call('UCfQNB91qRP_5ILeu_S_bSkg')
     alexfinn_channel.apply_youtube_data(alexfinn_channel_result.data, overwrite: true) if alexfinn_channel_result.success?
   end
@@ -567,7 +572,7 @@ if tooldrop_channel.nil?
     url: 'https://www.youtube.com/@tool_drop_1',
     description: 'Tool Drop delivers the smartest AI tools, workflows, and shortcuts—fast. Learn how to create AI videos, cartoons, graphics, and automate your work using the latest AI tools.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     tooldrop_channel_result = Youtube::ChannelFetcher.call('UCReBnbhIyvummwBRMbRKLtQ')
     tooldrop_channel.apply_youtube_data(tooldrop_channel_result.data, overwrite: true) if tooldrop_channel_result.success?
   end
@@ -586,7 +591,7 @@ if tasiacustode_channel.nil?
     url: 'https://www.youtube.com/@tasiacustode',
     description: 'Tasia Custode shares tech tips, tutorials, app reviews, and how-tos to help you navigate your digital world.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     tasiacustode_channel_result = Youtube::ChannelFetcher.call('UCNQbF87QPV685oFnHxb0zPg')
     tasiacustode_channel.apply_youtube_data(tasiacustode_channel_result.data, overwrite: true) if tasiacustode_channel_result.success?
   end
@@ -605,7 +610,7 @@ if promptblueprint_channel.nil?
     url: 'https://www.youtube.com/@promptblueprint',
     description: 'Your Ultimate Guide to Professional AI Animation & Video Creation!'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     promptblueprint_channel_result = Youtube::ChannelFetcher.call('UCTBXYgMUEN-EPl9f5TzOwVA')
     promptblueprint_channel.apply_youtube_data(promptblueprint_channel_result.data, overwrite: true) if promptblueprint_channel_result.success?
   end
@@ -624,7 +629,7 @@ if yurisouza_channel.nil?
     url: 'https://www.youtube.com/@yurisouza-26',
     description: 'I help everyday people use AI to save time, spark ideas, and get more done.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     yurisouza_channel_result = Youtube::ChannelFetcher.call('UCozD7Ixle3TlbxWemsU_Gsw')
     yurisouza_channel.apply_youtube_data(yurisouza_channel_result.data, overwrite: true) if yurisouza_channel_result.success?
   end
@@ -643,7 +648,7 @@ if danbuica_channel.nil?
     url: 'https://www.youtube.com/@dan-buica',
     description: 'I show you how to put AI to work for you. No coding needed.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     danbuica_channel_result = Youtube::ChannelFetcher.call('UCUfWianbIoAb9ji-XrMtTcw')
     danbuica_channel.apply_youtube_data(danbuica_channel_result.data, overwrite: true) if danbuica_channel_result.success?
   end
@@ -662,7 +667,7 @@ if ailockup_channel.nil?
     url: 'https://www.youtube.com/@ailockup',
     description: 'Our channel is dedicated to providing you with in-depth information and analysis of the latest AI tools, technologies, and trends.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     ailockup_channel_result = Youtube::ChannelFetcher.call('UC2Jl-LpV_J8l-az2GNG3VUQ')
     ailockup_channel.apply_youtube_data(ailockup_channel_result.data, overwrite: true) if ailockup_channel_result.success?
   end
@@ -681,7 +686,7 @@ if bigwiz_channel.nil?
     url: 'https://www.youtube.com/@bigwizmedia',
     description: 'Welcome to BigWiz Media. We explore how AI can help you work smarter, not harder—whether you\'re in business, a creator, or just curious. Plus, we cover the latest in YouTube growth.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     bigwiz_channel_result = Youtube::ChannelFetcher.call('UCim8nS9qSKA1r7NMWrSL-JQ')
     bigwiz_channel.apply_youtube_data(bigwiz_channel_result.data, overwrite: true) if bigwiz_channel_result.success?
   end
@@ -700,7 +705,7 @@ if desire_channel.nil?
     url: 'https://www.youtube.com/@desireshoping',
     description: 'Hi everyone, I\'m Behnam—a professional graphic designer passionate about exploring the world of Artificial Intelligence tools. AI tutorials and creative technology every week.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     desire_channel_result = Youtube::ChannelFetcher.call('UCaKuQ2rqX9SufWU2G-FrWzQ')
     desire_channel.apply_youtube_data(desire_channel_result.data, overwrite: true) if desire_channel_result.success?
   end
@@ -719,7 +724,7 @@ if aitoolbox_channel.nil?
     url: 'https://www.youtube.com/@theaitoolboxchannel',
     description: 'The AI Toolbox: AI tools and techniques, explained plainly. What it is, what problem it solves, and what the catch is (license, hosting cost, maturity). No hype, no sponsorships.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     aitoolbox_channel_result = Youtube::ChannelFetcher.call('UCmxifChwsfWA4E9FhQgQ78Q')
     aitoolbox_channel.apply_youtube_data(aitoolbox_channel_result.data, overwrite: true) if aitoolbox_channel_result.success?
   end
@@ -738,7 +743,7 @@ if iss_channel.nil?
     url: 'https://www.youtube.com/@incomestreamsurfers',
     description: 'The No B.S, No Secrets YouTube Channel For Organic Marketing Strategies. Honest, no secrets organic-first marketing and AI automation.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     iss_channel_result = Youtube::ChannelFetcher.call('UCctL30i8tVgSS9A37Q532eg')
     iss_channel.apply_youtube_data(iss_channel_result.data, overwrite: true) if iss_channel_result.success?
   end
@@ -757,7 +762,7 @@ if ericsogood_channel.nil?
     url: 'https://www.youtube.com/@ericsogood_',
     description: 'Learn how to become a youtuber. Sharing the latest AI news, tech news, and AI workflows as soon as they appear, plus custom Claude skills shared for free with the community.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     ericsogood_channel_result = Youtube::ChannelFetcher.call('UCIF0N1bRt-GuhvvhOXkKXsA')
     ericsogood_channel.apply_youtube_data(ericsogood_channel_result.data, overwrite: true) if ericsogood_channel_result.success?
   end
@@ -776,7 +781,7 @@ if octokloof_channel.nil?
     url: 'https://www.youtube.com/@octokloof',
     description: 'สิ่งที่ผมลองเกี่ยวกับ AI นำมาแชร์ความรู้ให้แบบฟรีๆ (Sharing free lessons from experimenting with AI.)'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     octokloof_channel_result = Youtube::ChannelFetcher.call('UCdqOdd7ikkf1dJSZjq-syoQ')
     octokloof_channel.apply_youtube_data(octokloof_channel_result.data, overwrite: true) if octokloof_channel_result.success?
   end
@@ -795,7 +800,7 @@ if aiaugmented_channel.nil?
     url: 'https://www.youtube.com/@aiaugmented',
     description: 'The YouTube channel for Obelisk Software, showing business owners how to create AI automations across marketing, sales and operations with a no-nonsense Lean-Agile approach.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     aiaugmented_channel_result = Youtube::ChannelFetcher.call('UCv0KS_Ux9Xp7V45TcqCVM4w')
     aiaugmented_channel.apply_youtube_data(aiaugmented_channel_result.data, overwrite: true) if aiaugmented_channel_result.success?
   end
@@ -814,7 +819,7 @@ if aiquest_channel.nil?
     url: 'https://www.youtube.com/@aiquestofficial',
     description: 'Exploring the latest AI tools you can use right now, demystifying the technology and answering the questions around it.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     aiquest_channel_result = Youtube::ChannelFetcher.call('UCDuTghxm8Ac_UFj7sw-Va3A')
     aiquest_channel.apply_youtube_data(aiquest_channel_result.data, overwrite: true) if aiquest_channel_result.success?
   end
@@ -833,7 +838,7 @@ if mervinpraison_channel.nil?
     url: 'https://www.youtube.com/@mervinpraison',
     description: 'Practical AI, agent and developer tooling tutorials.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     mervinpraison_channel_result = Youtube::ChannelFetcher.call('UCWTyktbw5JYoSBduu8LsBgQ')
     mervinpraison_channel.apply_youtube_data(mervinpraison_channel_result.data, overwrite: true) if mervinpraison_channel_result.success?
   end
@@ -852,7 +857,7 @@ if siddhcut_channel.nil?
     url: 'https://www.youtube.com/@siddhcut',
     description: 'New tech, open tools, and honest coding workflows cut fast with zero fluff; testing AI editors, developer tools, automation tricks and viral tech claims to show what actually works in real builds.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     siddhcut_channel_result = Youtube::ChannelFetcher.call('UCMNV7ktfnNBVuRPxq67ZT-g')
     siddhcut_channel.apply_youtube_data(siddhcut_channel_result.data, overwrite: true) if siddhcut_channel_result.success?
   end
@@ -871,7 +876,7 @@ if mohsin_channel.nil?
     url: 'https://www.youtube.com/@mohsindecodestech',
     description: 'Complete application tutorials with full source code: watch the build, subscribe, download the project, plus custom development by Mohsin Decodes.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     mohsin_channel_result = Youtube::ChannelFetcher.call('UCt1r_0y20tEcLxIQMiFHaKA')
     mohsin_channel.apply_youtube_data(mohsin_channel_result.data, overwrite: true) if mohsin_channel_result.success?
   end
@@ -886,7 +891,7 @@ ep2_video.channel ||= ratana_channel
 ep2_video.category ||= antigravity_category
 ep2_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ep2_result = Youtube::VideoFetcher.call('5eqn1MnffLg')
   if ep2_result.success?
     ep2_video.apply_youtube_data(ep2_result.data, overwrite: true)
@@ -954,7 +959,7 @@ historical_video.channel ||= marshallai_channel
 historical_video.category ||= ai_studio_category
 historical_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   hist_result = Youtube::VideoFetcher.call('q-byvKZSEn0')
   if hist_result.success?
     historical_video.apply_youtube_data(hist_result.data, overwrite: true)
@@ -1026,7 +1031,7 @@ paper_video.channel ||= lizaai_channel
 paper_video.category ||= ai_studio_category
 paper_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   paper_result = Youtube::VideoFetcher.call('l2LzqRTeGc0')
   if paper_result.success?
     paper_video.apply_youtube_data(paper_result.data, overwrite: true)
@@ -1110,7 +1115,7 @@ tasks_video.channel ||= simpletivity
 tasks_video.category ||= ai_studio_category
 tasks_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   tasks_result = Youtube::VideoFetcher.call('Q4jdvtrZzpI')
   if tasks_result.success?
     tasks_video.apply_youtube_data(tasks_result.data, overwrite: true)
@@ -1162,7 +1167,7 @@ skills_video.channel ||= ai2play_channel
 skills_video.category ||= ai_studio_category
 skills_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   skills_result = Youtube::VideoFetcher.call('Gb2338YH_d8')
   if skills_result.success?
     skills_video.apply_youtube_data(skills_result.data, overwrite: true)
@@ -1288,7 +1293,7 @@ creatures_video.channel ||= ai2play_channel
 creatures_video.category ||= ai_studio_category
 creatures_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   creatures_result = Youtube::VideoFetcher.call('-jWRjgzTXpI')
   if creatures_result.success?
     creatures_video.apply_youtube_data(creatures_result.data, overwrite: true)
@@ -1405,7 +1410,7 @@ opencode_video.channel ||= lizaai_channel
 opencode_video.category ||= ai_studio_category
 opencode_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   opencode_result = Youtube::VideoFetcher.call('gV9s4FMi7_Q')
   if opencode_result.success?
     opencode_video.apply_youtube_data(opencode_result.data, overwrite: true)
@@ -1481,7 +1486,7 @@ oop_skills_video.channel ||= oopcoders_channel
 oop_skills_video.category ||= ai_studio_category
 oop_skills_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   oop_result = Youtube::VideoFetcher.call('nP8n-iOhauQ')
   if oop_result.success?
     oop_skills_video.apply_youtube_data(oop_result.data, overwrite: true)
@@ -1581,7 +1586,7 @@ slash_video.channel ||= oopcoders_channel
 slash_video.category ||= antigravity_category
 slash_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   slash_result = Youtube::VideoFetcher.call('irq-elQEHuY')
   if slash_result.success?
     slash_video.apply_youtube_data(slash_result.data, overwrite: true)
@@ -1691,7 +1696,7 @@ whatif_video.channel ||= marshallai_channel
 whatif_video.category ||= ai_studio_category
 whatif_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   whatif_result = Youtube::VideoFetcher.call('2rp-YftpafY')
   if whatif_result.success?
     whatif_video.apply_youtube_data(whatif_result.data, overwrite: true)
@@ -1751,7 +1756,7 @@ local_ai_video.channel ||= boombignose_channel
 local_ai_video.category ||= antigravity_category
 local_ai_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   local_ai_result = Youtube::VideoFetcher.call('Tx_UzNuy1_I')
   if local_ai_result.success?
     local_ai_video.apply_youtube_data(local_ai_result.data, overwrite: true)
@@ -1819,7 +1824,7 @@ swarm_video.channel ||= boombignose_channel
 swarm_video.category ||= antigravity_category
 swarm_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   swarm_result = Youtube::VideoFetcher.call('8usZww0acZk')
   if swarm_result.success?
     swarm_video.apply_youtube_data(swarm_result.data, overwrite: true)
@@ -1887,7 +1892,7 @@ ascii_video.channel ||= boombignose_channel
 ascii_video.category ||= antigravity_category
 ascii_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ascii_result = Youtube::VideoFetcher.call('dSFTpEvyNzo')
   if ascii_result.success?
     ascii_video.apply_youtube_data(ascii_result.data, overwrite: true)
@@ -1955,7 +1960,7 @@ line_mini_video.channel ||= boombignose_channel
 line_mini_video.category ||= antigravity_category
 line_mini_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   line_mini_result = Youtube::VideoFetcher.call('xHX1Bs7lTPM')
   if line_mini_result.success?
     line_mini_video.apply_youtube_data(line_mini_result.data, overwrite: true)
@@ -2007,7 +2012,7 @@ frontend_skill_video.channel ||= pauljlipsky_channel
 frontend_skill_video.category ||= antigravity_category
 frontend_skill_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   frontend_result = Youtube::VideoFetcher.call('oeNGgRFsbxY')
   if frontend_result.success?
     frontend_skill_video.apply_youtube_data(frontend_result.data, overwrite: true)
@@ -2091,7 +2096,7 @@ gemini_guide_video.channel ||= pauljlipsky_channel
 gemini_guide_video.category ||= ai_studio_category
 gemini_guide_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   gemini_guide_result = Youtube::VideoFetcher.call('UXJWm_SRauY')
   if gemini_guide_result.success?
     gemini_guide_video.apply_youtube_data(gemini_guide_result.data, overwrite: true)
@@ -2177,7 +2182,7 @@ ai_studio_video.channel ||= pauljlipsky_channel
 ai_studio_video.category ||= ai_studio_category
 ai_studio_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ai_studio_result = Youtube::VideoFetcher.call('QDLAhBVF_6g')
   if ai_studio_result.success?
     ai_studio_video.apply_youtube_data(ai_studio_result.data, overwrite: true)
@@ -2261,7 +2266,7 @@ peteryang_video.channel ||= peteryang_channel
 peteryang_video.category ||= antigravity_category
 peteryang_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   peteryang_result = Youtube::VideoFetcher.call('7I8B7CQky0Y')
   if peteryang_result.success?
     peteryang_video.apply_youtube_data(peteryang_result.data, overwrite: true)
@@ -2409,7 +2414,7 @@ neon_vs_opus_video.channel ||= peteryang_channel
 neon_vs_opus_video.category ||= ai_studio_category
 neon_vs_opus_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   neon_vs_opus_result = Youtube::VideoFetcher.call('iYIWuI5WfUo')
   if neon_vs_opus_result.success?
     neon_vs_opus_video.apply_youtube_data(neon_vs_opus_result.data, overwrite: true)
@@ -2493,7 +2498,7 @@ gemini_course_video.channel ||= aimaster_channel
 gemini_course_video.category ||= ai_studio_category
 gemini_course_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   gemini_course_result = Youtube::VideoFetcher.call('P-XDIa4hHLw')
   if gemini_course_result.success?
     gemini_course_video.apply_youtube_data(gemini_course_result.data, overwrite: true)
@@ -2715,7 +2720,7 @@ drive_org_video.channel ||= daston_channel
 drive_org_video.category ||= ai_studio_category
 drive_org_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   drive_org_result = Youtube::VideoFetcher.call('SU_Wva8gn-U')
   if drive_org_result.success?
     drive_org_video.apply_youtube_data(drive_org_result.data, overwrite: true)
@@ -2767,7 +2772,7 @@ hongzhao_video.channel ||= hongzhao_channel
 hongzhao_video.category ||= antigravity_category
 hongzhao_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   hongzhao_result = Youtube::VideoFetcher.call('2VnzZ0vh6o8')
   if hongzhao_result.success?
     hongzhao_video.apply_youtube_data(hongzhao_result.data, overwrite: true)
@@ -2841,7 +2846,7 @@ erictech_video.channel ||= erictech_channel
 erictech_video.category ||= antigravity_category
 erictech_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   erictech_result = Youtube::VideoFetcher.call('-fO4nnOyIpM')
   if erictech_result.success?
     erictech_video.apply_youtube_data(erictech_result.data, overwrite: true)
@@ -2909,7 +2914,7 @@ james_ag_video.channel ||= jamesnocode_channel
 james_ag_video.category ||= antigravity_category
 james_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   james_ag_result = Youtube::VideoFetcher.call('KUtFranDRaw')
   if james_ag_result.success?
     james_ag_video.apply_youtube_data(james_ag_result.data, overwrite: true)
@@ -2985,7 +2990,7 @@ futurepedia_video.channel ||= futurepedia_channel
 futurepedia_video.category ||= ai_studio_category
 futurepedia_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   futurepedia_result = Youtube::VideoFetcher.call('sLeTVLS5jmc')
   if futurepedia_result.success?
     futurepedia_video.apply_youtube_data(futurepedia_result.data, overwrite: true)
@@ -3139,7 +3144,7 @@ teacherstech_video.channel ||= teacherstech_channel
 teacherstech_video.category ||= antigravity_category
 teacherstech_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   teacherstech_result = Youtube::VideoFetcher.call('stp5ht7GHac')
   if teacherstech_result.success?
     teacherstech_video.apply_youtube_data(teacherstech_result.data, overwrite: true)
@@ -3279,7 +3284,7 @@ surya_video.channel ||= surya_channel
 surya_video.category ||= antigravity_category
 surya_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   surya_result = Youtube::VideoFetcher.call('Ypgy7hqucQ0')
   if surya_result.success?
     surya_video.apply_youtube_data(surya_result.data, overwrite: true)
@@ -3418,7 +3423,7 @@ caroline_video.channel ||= caroline_channel
 caroline_video.category ||= ai_studio_category
 caroline_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   caroline_result = Youtube::VideoFetcher.call('yryAjUqNP1s')
   if caroline_result.success?
     caroline_video.apply_youtube_data(caroline_result.data, overwrite: true)
@@ -3482,7 +3487,7 @@ jonmacai_video.channel ||= jonmacai_channel
 jonmacai_video.category ||= ai_studio_category
 jonmacai_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   jonmacai_result = Youtube::VideoFetcher.call('TlZK_qF2qCI')
   if jonmacai_result.success?
     jonmacai_video.apply_youtube_data(jonmacai_result.data, overwrite: true)
@@ -3568,7 +3573,7 @@ jonmacai_ag_video.channel ||= jonmacai_channel
 jonmacai_ag_video.category ||= antigravity_category
 jonmacai_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   jonmacai_ag_result = Youtube::VideoFetcher.call('HH3A8PgYpwU')
   if jonmacai_ag_result.success?
     jonmacai_ag_video.apply_youtube_data(jonmacai_ag_result.data, overwrite: true)
@@ -3698,7 +3703,7 @@ swarm_mode_video.channel ||= juliangoldie_channel
 swarm_mode_video.category ||= antigravity_category
 swarm_mode_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   swarm_mode_result = Youtube::VideoFetcher.call('Pm8-KmjH52E')
   if swarm_mode_result.success?
     swarm_mode_video.apply_youtube_data(swarm_mode_result.data, overwrite: true)
@@ -3774,7 +3779,7 @@ kevin_gemini_video.channel ||= kevinstratvert_channel
 kevin_gemini_video.category ||= ai_studio_category
 kevin_gemini_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   kevin_gemini_result = Youtube::VideoFetcher.call('PDMcpthR88U')
   if kevin_gemini_result.success?
     kevin_gemini_video.apply_youtube_data(kevin_gemini_result.data, overwrite: true)
@@ -3898,7 +3903,7 @@ nerdup_video.channel ||= nerdup_channel
 nerdup_video.category ||= antigravity_category
 nerdup_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   nerdup_result = Youtube::VideoFetcher.call('mV50FBGh4jY')
   if nerdup_result.success?
     nerdup_video.apply_youtube_data(nerdup_result.data, overwrite: true)
@@ -3982,7 +3987,7 @@ nerdup_ag_video.channel ||= nerdup_channel
 nerdup_ag_video.category ||= antigravity_category
 nerdup_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   nerdup_ag_result = Youtube::VideoFetcher.call('XVoaUWjGDyo')
   if nerdup_ag_result.success?
     nerdup_ag_video.apply_youtube_data(nerdup_ag_result.data, overwrite: true)
@@ -4066,7 +4071,7 @@ iman_gemini_video.channel ||= imangadzhi_channel
 iman_gemini_video.category ||= ai_studio_category
 iman_gemini_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   iman_gemini_result = Youtube::VideoFetcher.call('_FGrUBi7Zno')
   if iman_gemini_result.success?
     iman_gemini_video.apply_youtube_data(iman_gemini_result.data, overwrite: true)
@@ -4164,7 +4169,7 @@ evan_ag_video.channel ||= evanburger_channel
 evan_ag_video.category ||= antigravity_category
 evan_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   evan_ag_result = Youtube::VideoFetcher.call('Sb5IzEUFqso')
   if evan_ag_result.success?
     evan_ag_video.apply_youtube_data(evan_ag_result.data, overwrite: true)
@@ -4248,7 +4253,7 @@ android_ag_video.channel ||= googleantigravity_channel
 android_ag_video.category ||= antigravity_category
 android_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   android_ag_result = Youtube::VideoFetcher.call('4rwvcOu1JxE')
   if android_ag_result.success?
     android_ag_video.apply_youtube_data(android_ag_result.data, overwrite: true)
@@ -4324,7 +4329,7 @@ doc_ag_video.channel ||= ranasvfx_channel
 doc_ag_video.category ||= antigravity_category
 doc_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   doc_ag_result = Youtube::VideoFetcher.call('nIouQrYW6RA')
   if doc_ag_result.success?
     doc_ag_video.apply_youtube_data(doc_ag_result.data, overwrite: true)
@@ -4453,7 +4458,7 @@ alexfinn_ag_video.channel ||= alexfinn_channel
 alexfinn_ag_video.category ||= antigravity_category
 alexfinn_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   alexfinn_ag_result = Youtube::VideoFetcher.call('KwJ4LEbfRgg')
   if alexfinn_ag_result.success?
     alexfinn_ag_video.apply_youtube_data(alexfinn_ag_result.data, overwrite: true)
@@ -4529,7 +4534,7 @@ motion_recreate_video.channel ||= tooldrop_channel
 motion_recreate_video.category ||= ai_studio_category
 motion_recreate_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   motion_recreate_result = Youtube::VideoFetcher.call('Phhp1fosMuY')
   if motion_recreate_result.success?
     motion_recreate_video.apply_youtube_data(motion_recreate_result.data, overwrite: true)
@@ -4813,7 +4818,7 @@ tasia_ag_video.channel ||= tasiacustode_channel
 tasia_ag_video.category ||= antigravity_category
 tasia_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   tasia_ag_result = Youtube::VideoFetcher.call('2NMlmd1uG1U')
   if tasia_ag_result.success?
     tasia_ag_video.apply_youtube_data(tasia_ag_result.data, overwrite: true)
@@ -4885,7 +4890,7 @@ stickman_vids_video.channel ||= promptblueprint_channel
 stickman_vids_video.category ||= antigravity_category
 stickman_vids_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   stickman_vids_result = Youtube::VideoFetcher.call('onpyDXUFFyU')
   if stickman_vids_result.success?
     stickman_vids_video.apply_youtube_data(stickman_vids_result.data, overwrite: true)
@@ -4969,7 +4974,7 @@ yuri_gemini_video.channel ||= yurisouza_channel
 yuri_gemini_video.category ||= ai_studio_category
 yuri_gemini_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   yuri_gemini_result = Youtube::VideoFetcher.call('6p85lF7SjQk')
   if yuri_gemini_result.success?
     yuri_gemini_video.apply_youtube_data(yuri_gemini_result.data, overwrite: true)
@@ -5109,7 +5114,7 @@ dan_skills_video.channel ||= danbuica_channel
 dan_skills_video.category ||= ai_studio_category
 dan_skills_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   dan_skills_result = Youtube::VideoFetcher.call('3pX3fTUD5_E')
   if dan_skills_result.success?
     dan_skills_video.apply_youtube_data(dan_skills_result.data, overwrite: true)
@@ -5222,7 +5227,7 @@ puppet_film_video.channel ||= ailockup_channel
 puppet_film_video.category ||= antigravity_category
 puppet_film_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   puppet_film_result = Youtube::VideoFetcher.call('QbekE6ibUWU')
   if puppet_film_result.success?
     puppet_film_video.apply_youtube_data(puppet_film_result.data, overwrite: true)
@@ -5320,7 +5325,7 @@ documentary_video.channel ||= ailockup_channel
 documentary_video.category ||= antigravity_category
 documentary_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   documentary_video_result = Youtube::VideoFetcher.call('7gfkupeO_Zo')
   if documentary_video_result.success?
     documentary_video.apply_youtube_data(documentary_video_result.data, overwrite: true)
@@ -5466,7 +5471,7 @@ voggle_short_video.channel ||= bigwiz_channel
 voggle_short_video.category ||= antigravity_category
 voggle_short_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   voggle_short_result = Youtube::VideoFetcher.call('RtMnc5ayM_M')
   if voggle_short_result.success?
     voggle_short_video.apply_youtube_data(voggle_short_result.data, overwrite: true)
@@ -5716,7 +5721,7 @@ micro_drama_video.channel ||= bigwiz_channel
 micro_drama_video.category ||= antigravity_category
 micro_drama_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   micro_drama_result = Youtube::VideoFetcher.call('RKx9B8KFFSU')
   if micro_drama_result.success?
     micro_drama_video.apply_youtube_data(micro_drama_result.data, overwrite: true)
@@ -5969,7 +5974,7 @@ free_edit_video.channel ||= ranasvfx_channel
 free_edit_video.category ||= antigravity_category
 free_edit_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   free_edit_result = Youtube::VideoFetcher.call('DDD26gtj0_g')
   if free_edit_result.success?
     free_edit_video.apply_youtube_data(free_edit_result.data, overwrite: true)
@@ -6045,7 +6050,7 @@ stickman_free_video.channel ||= desire_channel
 stickman_free_video.category ||= antigravity_category
 stickman_free_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   stickman_free_result = Youtube::VideoFetcher.call('zDv7WRTN8JM')
   if stickman_free_result.success?
     stickman_free_video.apply_youtube_data(stickman_free_result.data, overwrite: true)
@@ -6281,7 +6286,7 @@ agents_rules_video.channel ||= aitoolbox_channel
 agents_rules_video.category ||= antigravity_category
 agents_rules_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   agents_rules_result = Youtube::VideoFetcher.call('s75BwKEG4uY')
   if agents_rules_result.success?
     agents_rules_video.apply_youtube_data(agents_rules_result.data, overwrite: true)
@@ -6380,7 +6385,7 @@ neon_proof_video.channel ||= iss_channel
 neon_proof_video.category ||= antigravity_category
 neon_proof_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   neon_proof_result = Youtube::VideoFetcher.call('m4CA-MRyjUs')
   if neon_proof_result.success?
     neon_proof_video.apply_youtube_data(neon_proof_result.data, overwrite: true)
@@ -6424,7 +6429,7 @@ viral_styles_video.channel ||= ericsogood_channel
 viral_styles_video.category ||= antigravity_category
 viral_styles_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   viral_styles_result = Youtube::VideoFetcher.call('F3-Lm737esc')
   if viral_styles_result.success?
     viral_styles_video.apply_youtube_data(viral_styles_result.data, overwrite: true)
@@ -6514,7 +6519,7 @@ history_doc_video.channel ||= promptblueprint_channel
 history_doc_video.category ||= antigravity_category
 history_doc_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   history_doc_result = Youtube::VideoFetcher.call('R0sxeZ9f8q8')
   if history_doc_result.success?
     history_doc_video.apply_youtube_data(history_doc_result.data, overwrite: true)
@@ -6566,7 +6571,7 @@ viral_2d_video.channel ||= octokloof_channel
 viral_2d_video.category ||= antigravity_category
 viral_2d_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   viral_2d_result = Youtube::VideoFetcher.call('TTJAvNUdJkA')
   if viral_2d_result.success?
     viral_2d_video.apply_youtube_data(viral_2d_result.data, overwrite: true)
@@ -6624,7 +6629,7 @@ ai_studio_vs_ag_video.channel ||= aiaugmented_channel
 ai_studio_vs_ag_video.category ||= ai_studio_category
 ai_studio_vs_ag_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ai_studio_vs_ag_result = Youtube::VideoFetcher.call('rurpAjVEo8c')
   if ai_studio_vs_ag_result.success?
     ai_studio_vs_ag_video.apply_youtube_data(ai_studio_vs_ag_result.data, overwrite: true)
@@ -6694,7 +6699,7 @@ map_shorts_video.channel ||= aiquest_channel
 map_shorts_video.category ||= antigravity_category
 map_shorts_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   map_shorts_result = Youtube::VideoFetcher.call('1ZXjvj6vgJI')
   if map_shorts_result.success?
     map_shorts_video.apply_youtube_data(map_shorts_result.data, overwrite: true)
@@ -6762,7 +6767,7 @@ quota_video.channel ||= mervinpraison_channel
 quota_video.category ||= antigravity_category
 quota_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   quota_result = Youtube::VideoFetcher.call('K5s5IoJxm40')
   if quota_result.success?
     quota_video.apply_youtube_data(quota_result.data, overwrite: true)
@@ -6836,7 +6841,7 @@ ten_features_video.channel ||= siddhcut_channel
 ten_features_video.category ||= antigravity_category
 ten_features_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ten_features_result = Youtube::VideoFetcher.call('kCt7WNeUy_Y')
   if ten_features_result.success?
     ten_features_video.apply_youtube_data(ten_features_result.data, overwrite: true)
@@ -6922,7 +6927,7 @@ antigravity_20_video.channel ||= mohsin_channel
 antigravity_20_video.category ||= antigravity_category
 antigravity_20_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   antigravity_20_result = Youtube::VideoFetcher.call('OiV-Ap1ZmxY')
   if antigravity_20_result.success?
     antigravity_20_video.apply_youtube_data(antigravity_20_result.data, overwrite: true)
@@ -6998,7 +7003,7 @@ rate_limit_video.channel ||= surya_channel
 rate_limit_video.category ||= antigravity_category
 rate_limit_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   rate_limit_result = Youtube::VideoFetcher.call('Xj8qsdO79SU')
   if rate_limit_result.success?
     rate_limit_video.apply_youtube_data(rate_limit_result.data, overwrite: true)
@@ -7122,7 +7127,7 @@ automated_editor_video.channel ||= danbuica_channel
 automated_editor_video.category ||= antigravity_category
 automated_editor_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   automated_editor_result = Youtube::VideoFetcher.call('Ln9qra__GYs')
   if automated_editor_result.success?
     automated_editor_video.apply_youtube_data(automated_editor_result.data, overwrite: true)
@@ -7294,7 +7299,7 @@ surfaces_video.channel ||= googleantigravity_channel
 surfaces_video.category ||= antigravity_category
 surfaces_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   surfaces_result = Youtube::VideoFetcher.call('04IqH38SlOI')
   if surfaces_result.success?
     surfaces_video.apply_youtube_data(surfaces_result.data, overwrite: true)
@@ -7450,7 +7455,7 @@ stickman_video.channel ||= ranasvfx_channel
 stickman_video.category ||= antigravity_category
 stickman_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   stickman_result = Youtube::VideoFetcher.call('D_MjQdXBuHM')
   if stickman_result.success?
     stickman_video.apply_youtube_data(stickman_result.data, overwrite: true)
@@ -7578,7 +7583,7 @@ if webtechknowledge_channel.nil?
     url: 'https://www.youtube.com/@WebTechKnowledge',
     description: 'Beginner-friendly tutorials on web development, AI tools and coding.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     webtechknowledge_channel_result = Youtube::ChannelFetcher.call('UCeNYDojo4nU2sbHz1sMsBXw')
     webtechknowledge_channel.apply_youtube_data(webtechknowledge_channel_result.data, overwrite: true) if webtechknowledge_channel_result.success?
   end
@@ -7593,7 +7598,7 @@ beginner_guide_video.channel ||= webtechknowledge_channel
 beginner_guide_video.category ||= antigravity_category
 beginner_guide_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   beginner_guide_result = Youtube::VideoFetcher.call('itbm6P33s2Y')
   if beginner_guide_result.success?
     beginner_guide_video.apply_youtube_data(beginner_guide_result.data, overwrite: true)
@@ -7653,7 +7658,7 @@ ide_vs_desktop_video.channel ||= webtechknowledge_channel
 ide_vs_desktop_video.category ||= antigravity_category
 ide_vs_desktop_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ide_vs_desktop_result = Youtube::VideoFetcher.call('kcMdgHQNDkM')
   if ide_vs_desktop_result.success?
     ide_vs_desktop_video.apply_youtube_data(ide_vs_desktop_result.data, overwrite: true)
@@ -7697,7 +7702,7 @@ stickman_video.channel ||= webtechknowledge_channel
 stickman_video.category ||= antigravity_category
 stickman_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   stickman_result = Youtube::VideoFetcher.call('w4KktYanGhg')
   if stickman_result.success?
     stickman_video.apply_youtube_data(stickman_result.data, overwrite: true)
@@ -7761,7 +7766,7 @@ if ai_without_the_noise_channel.nil?
     url: 'https://www.youtube.com/@ai_without_the_noise',
     description: 'Plain-language breakdowns of AI news, tools and what they mean for business and software.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     ai_without_the_noise_channel_result = Youtube::ChannelFetcher.call('UC6SCjxCBeqwGgWtdw32BNgg')
     ai_without_the_noise_channel.apply_youtube_data(ai_without_the_noise_channel_result.data, overwrite: true) if ai_without_the_noise_channel_result.success?
   end
@@ -7776,7 +7781,7 @@ quota_limits_video.channel ||= ai_without_the_noise_channel
 quota_limits_video.category ||= antigravity_category
 quota_limits_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   quota_limits_result = Youtube::VideoFetcher.call('likqpGRmTuI')
   if quota_limits_result.success?
     quota_limits_video.apply_youtube_data(quota_limits_result.data, overwrite: true)
@@ -7835,7 +7840,7 @@ swarm_orchestrator_video.channel ||= ai_without_the_noise_channel
 swarm_orchestrator_video.category ||= antigravity_category
 swarm_orchestrator_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   swarm_orchestrator_result = Youtube::VideoFetcher.call('um3o_cEj_xA')
   if swarm_orchestrator_result.success?
     swarm_orchestrator_video.apply_youtube_data(swarm_orchestrator_result.data, overwrite: true)
@@ -7882,7 +7887,7 @@ if iampauljames_channel.nil?
     url: 'https://www.youtube.com/@iampauljames',
     description: 'AI tools, agents and practical builds for solo operators.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     iampauljames_channel_result = Youtube::ChannelFetcher.call('UCj2zirDn1hkPKSARbARfeQw')
     iampauljames_channel.apply_youtube_data(iampauljames_channel_result.data, overwrite: true) if iampauljames_channel_result.success?
   end
@@ -7897,7 +7902,7 @@ swarm_upgrade_video.channel ||= iampauljames_channel
 swarm_upgrade_video.category ||= antigravity_category
 swarm_upgrade_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   swarm_upgrade_result = Youtube::VideoFetcher.call('qNe8Hgr6Hf0')
   if swarm_upgrade_result.success?
     swarm_upgrade_video.apply_youtube_data(swarm_upgrade_result.data, overwrite: true)
@@ -7944,7 +7949,7 @@ if wrightmode_channel.nil?
     url: 'https://www.youtube.com/@wrightmode',
     description: 'AI automation strategies for women founders, with practical tools, workflows and systems.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     wrightmode_channel_result = Youtube::ChannelFetcher.call('UCa8MNaxyYOo7Z--L6STLWLw')
     wrightmode_channel.apply_youtube_data(wrightmode_channel_result.data, overwrite: true) if wrightmode_channel_result.success?
   end
@@ -7959,7 +7964,7 @@ neon_wild_video.channel ||= wrightmode_channel
 neon_wild_video.category ||= antigravity_category
 neon_wild_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   neon_wild_result = Youtube::VideoFetcher.call('zod7LLRX3oc')
   if neon_wild_result.success?
     neon_wild_video.apply_youtube_data(neon_wild_result.data, overwrite: true)
@@ -8022,7 +8027,7 @@ if vaibhav_channel.nil?
     url: 'https://www.youtube.com/@vaibhavsisinty',
     description: 'Practical AI tools, prompts and workflows to help you stay ahead in work, business and life.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     vaibhav_channel_result = Youtube::ChannelFetcher.call('UClXAalunTPaX1YV185DWUeg')
     vaibhav_channel.apply_youtube_data(vaibhav_channel_result.data, overwrite: true) if vaibhav_channel_result.success?
   end
@@ -8037,7 +8042,7 @@ antigravity_new_app_video.channel ||= vaibhav_channel
 antigravity_new_app_video.category ||= antigravity_category
 antigravity_new_app_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   antigravity_new_app_result = Youtube::VideoFetcher.call('lOIiZD4iuto')
   if antigravity_new_app_result.success?
     antigravity_new_app_video.apply_youtube_data(antigravity_new_app_result.data, overwrite: true)
@@ -8132,7 +8137,7 @@ if successwithsam_channel.nil?
     url: 'https://www.youtube.com/@successwithsam',
     description: 'Artificial intelligence made simple.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     successwithsam_channel_result = Youtube::ChannelFetcher.call('UCLI_f0zfE2Q9EWoJe_cAwRw')
     successwithsam_channel.apply_youtube_data(successwithsam_channel_result.data, overwrite: true) if successwithsam_channel_result.success?
   end
@@ -8147,7 +8152,7 @@ notebooklm_claude_video.channel ||= successwithsam_channel
 notebooklm_claude_video.category ||= ai_studio_category
 notebooklm_claude_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   notebooklm_claude_result = Youtube::VideoFetcher.call('onXU4Y6Co5E')
   if notebooklm_claude_result.success?
     notebooklm_claude_video.apply_youtube_data(notebooklm_claude_result.data, overwrite: true)
@@ -8202,7 +8207,7 @@ if freeaistack_channel.nil?
     url: 'https://www.youtube.com/@getfreeaistack',
     description: 'Free AI tools and open-source AI apps that replace the software you are paying for.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     freeaistack_channel_result = Youtube::ChannelFetcher.call('UCJnjVPKOUaICpbbqi2dFDMw')
     freeaistack_channel.apply_youtube_data(freeaistack_channel_result.data, overwrite: true) if freeaistack_channel_result.success?
   end
@@ -8217,7 +8222,7 @@ free_plan_video.channel ||= freeaistack_channel
 free_plan_video.category ||= antigravity_category
 free_plan_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   free_plan_result = Youtube::VideoFetcher.call('FxD__xJFBZo')
   if free_plan_result.success?
     free_plan_video.apply_youtube_data(free_plan_result.data, overwrite: true)
@@ -8272,7 +8277,7 @@ if thecodingcat_channel.nil?
     url: 'https://www.youtube.com/@thecodingkat',
     description: 'AI content creation, n8n automation and deep learning, explained simply.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     thecodingcat_channel_result = Youtube::ChannelFetcher.call('UCzb1f5ELUQqGgsAxLBgLBLQ')
     thecodingcat_channel.apply_youtube_data(thecodingcat_channel_result.data, overwrite: true) if thecodingcat_channel_result.success?
   end
@@ -8287,7 +8292,7 @@ antigravity_ide_rules_video.channel ||= thecodingcat_channel
 antigravity_ide_rules_video.category ||= antigravity_category
 antigravity_ide_rules_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   antigravity_ide_rules_result = Youtube::VideoFetcher.call('nLAWYf2k3UE')
   if antigravity_ide_rules_result.success?
     antigravity_ide_rules_video.apply_youtube_data(antigravity_ide_rules_result.data, overwrite: true)
@@ -8350,7 +8355,7 @@ if jameslayne_channel.nil?
     url: 'https://www.youtube.com/@james-layne',
     description: 'Building profitable projects with AI tools: tutorials, guides and reviews.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     jameslayne_channel_result = Youtube::ChannelFetcher.call('UCVh85S_5qlYCUCkRM-vf8Tg')
     jameslayne_channel.apply_youtube_data(jameslayne_channel_result.data, overwrite: true) if jameslayne_channel_result.success?
   end
@@ -8365,7 +8370,7 @@ neon_full_guide_video.channel ||= jameslayne_channel
 neon_full_guide_video.category ||= antigravity_category
 neon_full_guide_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   neon_full_guide_result = Youtube::VideoFetcher.call('7nkq4fNuWUI')
   if neon_full_guide_result.success?
     neon_full_guide_video.apply_youtube_data(neon_full_guide_result.data, overwrite: true)
@@ -8428,7 +8433,7 @@ if tengencyai_channel.nil?
     url: 'https://www.youtube.com/@tengencyai',
     description: 'Real builds with AI agents, covering Claude Code, Codex and the tools that earn a spot in the workflow.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     tengencyai_channel_result = Youtube::ChannelFetcher.call('UCic8nWiIted8DlNl9srbcSg')
     tengencyai_channel.apply_youtube_data(tengencyai_channel_result.data, overwrite: true) if tengencyai_channel_result.success?
   end
@@ -8443,7 +8448,7 @@ neon_six_ways_video.channel ||= tengencyai_channel
 neon_six_ways_video.category ||= antigravity_category
 neon_six_ways_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   neon_six_ways_result = Youtube::VideoFetcher.call('cpLNFW38DGo')
   if neon_six_ways_result.success?
     neon_six_ways_video.apply_youtube_data(neon_six_ways_result.data, overwrite: true)
@@ -8493,7 +8498,7 @@ if miromotions_channel.nil?
     url: 'https://www.youtube.com/@miromotions',
     description: 'I show you how to create animations with AI. Step-by-step tutorials, from your first prompt to the final video.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     miromotions_channel_result = Youtube::ChannelFetcher.call('UCcu92lwn4VLVByZhpvWDEnQ')
     miromotions_channel.apply_youtube_data(miromotions_channel_result.data, overwrite: true) if miromotions_channel_result.success?
   end
@@ -8508,7 +8513,7 @@ neon_vs_opus_cartoon_video.channel ||= miromotions_channel
 neon_vs_opus_cartoon_video.category ||= antigravity_category
 neon_vs_opus_cartoon_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   neon_vs_opus_cartoon_result = Youtube::VideoFetcher.call('bwqPhd_SCE8')
   if neon_vs_opus_cartoon_result.success?
     neon_vs_opus_cartoon_video.apply_youtube_data(neon_vs_opus_cartoon_result.data, overwrite: true)
@@ -8566,7 +8571,7 @@ if nextstepyt_channel.nil?
     url: 'https://www.youtube.com/@nextstepyt',
     description: 'Learn AI step by step with simple tutorials. Discover powerful AI tools for content creation, video generation, automation, and productivity. Practical guides for creators and beginners.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     nextstepyt_channel_result = Youtube::ChannelFetcher.call('UCesguRPi-VQ4tJEHVOfMumg')
     nextstepyt_channel.apply_youtube_data(nextstepyt_channel_result.data, overwrite: true) if nextstepyt_channel_result.success?
   end
@@ -8581,7 +8586,7 @@ ricks_stickman_video.channel ||= nextstepyt_channel
 ricks_stickman_video.category ||= ai_studio_category
 ricks_stickman_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ricks_stickman_result = Youtube::VideoFetcher.call('Iyg_0vJxnSc')
   if ricks_stickman_result.success?
     ricks_stickman_video.apply_youtube_data(ricks_stickman_result.data, overwrite: true)
@@ -8663,7 +8668,7 @@ if infobuzz_channel.nil?
     url: 'https://www.youtube.com/@infobuzztechh',
     description: 'Tech tutorials and news on AI tools such as Google Gemini and Antigravity.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     infobuzz_channel_result = Youtube::ChannelFetcher.call('UCeXefExX5nEW6o84vO4_DTw')
     infobuzz_channel.apply_youtube_data(infobuzz_channel_result.data, overwrite: true) if infobuzz_channel_result.success?
   end
@@ -8676,7 +8681,7 @@ antigravity_2_video.channel ||= infobuzz_channel
 antigravity_2_video.category ||= antigravity_category
 antigravity_2_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   antigravity_2_result = Youtube::VideoFetcher.call('DZBTjFTSO_I')
   if antigravity_2_result.success?
     antigravity_2_video.apply_youtube_data(antigravity_2_result.data, overwrite: true)
@@ -8744,7 +8749,7 @@ agent_teams_video.channel ||= jonmacai_channel
 agent_teams_video.category ||= antigravity_category
 agent_teams_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   agent_teams_result = Youtube::VideoFetcher.call('_ph4DWmSEDI')
   if agent_teams_result.success?
     agent_teams_video.apply_youtube_data(agent_teams_result.data, overwrite: true)
@@ -8842,7 +8847,7 @@ if jonmac_channel.nil?
     url: 'https://www.youtube.com/@JonMac',
     description: 'AI news, model breakdowns and practical AI systems from Jon Mac.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     jonmac_channel_result = Youtube::ChannelFetcher.call('UC21BTzNwbWbQF4d22iq950w')
     jonmac_channel.apply_youtube_data(jonmac_channel_result.data, overwrite: true) if jonmac_channel_result.success?
   end
@@ -8855,7 +8860,7 @@ weekly_ai_video.channel ||= jonmac_channel
 weekly_ai_video.category ||= ai_studio_category
 weekly_ai_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   weekly_ai_result = Youtube::VideoFetcher.call('CO81ymgLpCI')
   if weekly_ai_result.success?
     weekly_ai_video.apply_youtube_data(weekly_ai_result.data, overwrite: true)
@@ -8937,7 +8942,7 @@ if claydesk_channel.nil?
     url: 'https://www.youtube.com/@claydesk',
     description: 'Practical software, cloud and AI training from ClayDesk, led by Dr. Syed Raza.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     claydesk_channel_result = Youtube::ChannelFetcher.call('UCqtyfC2dK5gmoQZuuIbGjgA')
     claydesk_channel.apply_youtube_data(claydesk_channel_result.data, overwrite: true) if claydesk_channel_result.success?
   end
@@ -8950,7 +8955,7 @@ antigravity_full_course_video.channel ||= claydesk_channel
 antigravity_full_course_video.category ||= antigravity_category
 antigravity_full_course_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   antigravity_full_course_result = Youtube::VideoFetcher.call('OH8k069FERs')
   if antigravity_full_course_result.success?
     antigravity_full_course_video.apply_youtube_data(antigravity_full_course_result.data, overwrite: true)
@@ -9186,7 +9191,7 @@ james_advanced_video.channel ||= jamesnocode_channel
 james_advanced_video.category ||= antigravity_category
 james_advanced_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   james_advanced_result = Youtube::VideoFetcher.call('92Fcxr1XEFw')
   if james_advanced_result.success?
     james_advanced_video.apply_youtube_data(james_advanced_result.data, overwrite: true)
@@ -9294,7 +9299,7 @@ james_commands_video.channel ||= jamesnocode_channel
 james_commands_video.category ||= antigravity_category
 james_commands_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   james_commands_result = Youtube::VideoFetcher.call('7YHTQ7hwj40')
   if james_commands_result.success?
     james_commands_video.apply_youtube_data(james_commands_result.data, overwrite: true)
@@ -9400,7 +9405,7 @@ james_beginners_video.channel ||= jamesnocode_channel
 james_beginners_video.category ||= antigravity_category
 james_beginners_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   james_beginners_result = Youtube::VideoFetcher.call('EB4-udhgVaY')
   if james_beginners_result.success?
     james_beginners_video.apply_youtube_data(james_beginners_result.data, overwrite: true)
@@ -9516,7 +9521,7 @@ james_twenty_video.channel ||= jamesnocode_channel
 james_twenty_video.category ||= antigravity_category
 james_twenty_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   james_twenty_result = Youtube::VideoFetcher.call('0IPMke6hi1Y')
   if james_twenty_result.success?
     james_twenty_video.apply_youtube_data(james_twenty_result.data, overwrite: true)
@@ -9626,7 +9631,7 @@ hawk_economics_video.channel ||= marshallai_channel
 hawk_economics_video.category ||= ai_studio_category
 hawk_economics_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   hawk_economics_result = Youtube::VideoFetcher.call('3Kwfnd6LzXI')
   if hawk_economics_result.success?
     hawk_economics_video.apply_youtube_data(hawk_economics_result.data, overwrite: true)
@@ -9708,7 +9713,7 @@ if wayne_channel.nil?
     url: 'https://www.youtube.com/@waynetutorials',
     description: 'AI agent tutorials focused on the tools, tricks, and techniques that actually get results.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     wayne_channel_result = Youtube::ChannelFetcher.call('UCH0I7jZIFURTRSAlbXgcVdg')
     wayne_channel.apply_youtube_data(wayne_channel_result.data, overwrite: true) if wayne_channel_result.success?
   end
@@ -9721,7 +9726,7 @@ wayne_history_video.channel ||= wayne_channel
 wayne_history_video.category ||= ai_studio_category
 wayne_history_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   wayne_history_result = Youtube::VideoFetcher.call('PFSr5Y6HqlY')
   if wayne_history_result.success?
     wayne_history_video.apply_youtube_data(wayne_history_result.data, overwrite: true)
@@ -9795,7 +9800,7 @@ if money_degree_channel.nil?
     url: 'https://www.youtube.com/@moneydegree',
     description: 'Practical AI and social media growth systems, tutorials, and workflows.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     money_degree_channel_result = Youtube::ChannelFetcher.call('UCWU1EakN5da6jXrOkrU3yFg')
     money_degree_channel.apply_youtube_data(money_degree_channel_result.data, overwrite: true) if money_degree_channel_result.success?
   end
@@ -9808,7 +9813,7 @@ money_degree_video.channel ||= money_degree_channel
 money_degree_video.category ||= antigravity_category
 money_degree_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   money_degree_result = Youtube::VideoFetcher.call('Nm8H3qRoTEc')
   if money_degree_result.success?
     money_degree_video.apply_youtube_data(money_degree_result.data, overwrite: true)
@@ -9906,7 +9911,7 @@ if desire_channel.nil?
     url: 'https://www.youtube.com/@desireshoping',
     description: 'AI tools, prompts, and creative workflow tutorials.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     desire_channel_result = Youtube::ChannelFetcher.call('UCaKuQ2rqX9SufWU2G-FrWzQ')
     desire_channel.apply_youtube_data(desire_channel_result.data, overwrite: true) if desire_channel_result.success?
   end
@@ -9919,7 +9924,7 @@ desire_video.channel ||= desire_channel
 desire_video.category ||= ai_studio_category
 desire_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   desire_result = Youtube::VideoFetcher.call('wxS48pEhX2Y')
   if desire_result.success?
     desire_video.apply_youtube_data(desire_result.data, overwrite: true)
@@ -10996,7 +11001,7 @@ if surya_repos_channel.nil?
     url: 'https://www.youtube.com/@suryakunju',
     description: 'Google Antigravity tutorials, AI tools, and practical workflows.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     surya_repos_channel_result = Youtube::ChannelFetcher.call('UCz80JEs56coMRDd5OzYe_lw')
     surya_repos_channel.apply_youtube_data(surya_repos_channel_result.data, overwrite: true) if surya_repos_channel_result.success?
   end
@@ -11009,7 +11014,7 @@ surya_repos_video.channel ||= surya_repos_channel
 surya_repos_video.category ||= antigravity_category
 surya_repos_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   surya_repos_result = Youtube::VideoFetcher.call('8aL_Dk93oVE')
   if surya_repos_result.success?
     surya_repos_video.apply_youtube_data(surya_repos_result.data, overwrite: true)
@@ -11116,7 +11121,7 @@ if ailockup_cartoon_channel.nil?
     url: 'https://www.youtube.com/@ailockup',
     description: 'AI video generation tutorials, skills, and viral short-form workflows.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     ailockup_cartoon_channel_result = Youtube::ChannelFetcher.call('UC2Jl-LpV_J8l-az2GNG3VUQ')
     ailockup_cartoon_channel.apply_youtube_data(ailockup_cartoon_channel_result.data, overwrite: true) if ailockup_cartoon_channel_result.success?
   end
@@ -11129,7 +11134,7 @@ ailockup_cartoon_video.channel ||= ailockup_cartoon_channel
 ailockup_cartoon_video.category ||= antigravity_category
 ailockup_cartoon_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   ailockup_cartoon_result = Youtube::VideoFetcher.call('W4FVWQgGDRs')
   if ailockup_cartoon_result.success?
     ailockup_cartoon_video.apply_youtube_data(ailockup_cartoon_result.data, overwrite: true)
@@ -11310,7 +11315,7 @@ if miro_shorts_channel.nil?
     url: 'https://www.youtube.com/@miromotions',
     description: 'YouTube Shorts growth, viral strategy, and AI video workflow tutorials.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     miro_shorts_channel_result = Youtube::ChannelFetcher.call('UCcu92lwn4VLVByZhpvWDEnQ')
     miro_shorts_channel.apply_youtube_data(miro_shorts_channel_result.data, overwrite: true) if miro_shorts_channel_result.success?
   end
@@ -11323,7 +11328,7 @@ miro_shorts_video.channel ||= miro_shorts_channel
 miro_shorts_video.category ||= ai_studio_category
 miro_shorts_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   miro_shorts_result = Youtube::VideoFetcher.call('o5my2_-Hvsg')
   if miro_shorts_result.success?
     miro_shorts_video.apply_youtube_data(miro_shorts_result.data, overwrite: true)
@@ -11464,7 +11469,7 @@ if nerd_up_10_channel.nil?
     url: 'https://www.youtube.com/@nerdupcommunity',
     description: 'Honest, no-hype tutorials on AI tools, Google Antigravity, Gemini, SEO, and web development.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     nerd_up_10_channel_result = Youtube::ChannelFetcher.call('UCNAp3ihoUg5jlbr_vCEZ3MA')
     nerd_up_10_channel.apply_youtube_data(nerd_up_10_channel_result.data, overwrite: true) if nerd_up_10_channel_result.success?
   end
@@ -11477,7 +11482,7 @@ nerd_up_10_video.channel ||= nerd_up_10_channel
 nerd_up_10_video.category ||= antigravity_category
 nerd_up_10_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   nerd_up_10_result = Youtube::VideoFetcher.call('gN1rdLq5KdQ')
   if nerd_up_10_result.success?
     nerd_up_10_video.apply_youtube_data(nerd_up_10_result.data, overwrite: true)
@@ -11575,7 +11580,7 @@ stickman_motivation_video.channel ||= marshallai_channel
 stickman_motivation_video.category ||= ai_studio_category
 stickman_motivation_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   stickman_motivation_result = Youtube::VideoFetcher.call('Gwdmi8odVuk')
   if stickman_motivation_result.success?
     stickman_motivation_video.apply_youtube_data(stickman_motivation_result.data, overwrite: true)
@@ -12680,7 +12685,7 @@ antigravity_examples_video.channel ||= pauljlipsky_channel
 antigravity_examples_video.category ||= antigravity_category
 antigravity_examples_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   antigravity_examples_result = Youtube::VideoFetcher.call('rysij0jFDDM')
   if antigravity_examples_result.success?
     antigravity_examples_video.apply_youtube_data(antigravity_examples_result.data, overwrite: true)
@@ -12833,7 +12838,7 @@ gemini_miniapps_video.channel ||= aiaugmented_channel
 gemini_miniapps_video.category ||= ai_studio_category
 gemini_miniapps_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   gemini_miniapps_result = Youtube::VideoFetcher.call('OBo-5Yyl_ng')
   if gemini_miniapps_result.success?
     gemini_miniapps_video.apply_youtube_data(gemini_miniapps_result.data, overwrite: true)
@@ -13005,7 +13010,7 @@ orchestrator_test_video.channel ||= surya_channel
 orchestrator_test_video.category ||= antigravity_category
 orchestrator_test_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   orchestrator_test_result = Youtube::VideoFetcher.call('yo12aLljVyY')
   if orchestrator_test_result.success?
     orchestrator_test_video.apply_youtube_data(orchestrator_test_result.data, overwrite: true)
@@ -13157,7 +13162,7 @@ if aervok_channel.nil?
     url: 'https://www.youtube.com/@aervok',
     description: 'Practical AI tutorials, software reviews, productivity and automation workflows, creator tools, and free or open-source AI solutions.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     aervok_channel_result = Youtube::ChannelFetcher.call('UC7wSQvGtekS8xo0U3way7Sw')
     aervok_channel.apply_youtube_data(aervok_channel_result.data, overwrite: true) if aervok_channel_result.success?
   end
@@ -13170,7 +13175,7 @@ aervok_2d_video.channel ||= aervok_channel
 aervok_2d_video.category ||= antigravity_category
 aervok_2d_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   aervok_2d_result = Youtube::VideoFetcher.call('fEBzKCyzv9I')
   if aervok_2d_result.success?
     aervok_2d_video.apply_youtube_data(aervok_2d_result.data, overwrite: true)
@@ -13338,7 +13343,7 @@ aervok_opencode_video.channel ||= aervok_channel
 aervok_opencode_video.category ||= ai_studio_category
 aervok_opencode_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   aervok_opencode_result = Youtube::VideoFetcher.call('YXzEFrHnGaU')
   if aervok_opencode_result.success?
     aervok_opencode_video.apply_youtube_data(aervok_opencode_result.data, overwrite: true)
@@ -13507,7 +13512,7 @@ if aimaskman_channel.nil?
     url: 'https://www.youtube.com/@AImaskman',
     description: 'AI tutorials for faceless YouTube creators: Google Antigravity, HyperFrames, AI video automation, and content workflows.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     aimaskman_channel_result = Youtube::ChannelFetcher.call('UCL3qeRIeV_4MNkbmVdaEAyQ')
     aimaskman_channel.apply_youtube_data(aimaskman_channel_result.data, overwrite: true) if aimaskman_channel_result.success?
   end
@@ -13522,7 +13527,7 @@ aimaskman_history_video.channel ||= aimaskman_channel
 aimaskman_history_video.category ||= antigravity_category
 aimaskman_history_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   aimaskman_history_result = Youtube::VideoFetcher.call('plfuHq3rKP0')
   if aimaskman_history_result.success?
     aimaskman_history_video.apply_youtube_data(aimaskman_history_result.data, overwrite: true)
@@ -13737,7 +13742,7 @@ if techgirl_channel.nil?
     url: 'https://www.youtube.com/@anjanagowtham',
     description: 'Practical AI tutorials, useful tech, and app-building walkthroughs — Google Antigravity, Gemini, and vibe coding.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     techgirl_channel_result = Youtube::ChannelFetcher.call('UCjzWsRM05uCgkSEELJZWciA')
     techgirl_channel.apply_youtube_data(techgirl_channel_result.data, overwrite: true) if techgirl_channel_result.success?
   end
@@ -13752,7 +13757,7 @@ techgirl_neon_video.channel ||= techgirl_channel
 techgirl_neon_video.category ||= antigravity_category
 techgirl_neon_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   techgirl_neon_result = Youtube::VideoFetcher.call('vw40PfOUiOg')
   if techgirl_neon_result.success?
     techgirl_neon_video.apply_youtube_data(techgirl_neon_result.data, overwrite: true)
@@ -13903,7 +13908,7 @@ if leoai_channel.nil?
     url: 'https://www.youtube.com/@leo_Ai',
     description: 'True-story cartoon Shorts built with AI — Google Antigravity, Google Flow, and ElevenLabs workflows.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     leoai_channel_result = Youtube::ChannelFetcher.call('UCiYAKzdOrNQJZdoxP4gZlPg')
     leoai_channel.apply_youtube_data(leoai_channel_result.data, overwrite: true) if leoai_channel_result.success?
   end
@@ -13918,7 +13923,7 @@ leoai_zelva_video.channel ||= leoai_channel
 leoai_zelva_video.category ||= antigravity_category
 leoai_zelva_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   leoai_zelva_result = Youtube::VideoFetcher.call('6pdga1eoy3w')
   if leoai_zelva_result.success?
     leoai_zelva_video.apply_youtube_data(leoai_zelva_result.data, overwrite: true)
@@ -14135,7 +14140,7 @@ if title_channel.nil?
     url: 'https://www.youtube.com/@ttSutthiphat',
     description: 'AI tutorial creator — stickman cartoon animation, Google Gemini, Google Flow, and free video editing workflows.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     title_channel_result = Youtube::ChannelFetcher.call('UCkCvG1E7EOV0PZFy-q329ag')
     title_channel.apply_youtube_data(title_channel_result.data, overwrite: true) if title_channel_result.success?
   end
@@ -14150,7 +14155,7 @@ title_stickman_video.channel ||= title_channel
 title_stickman_video.category ||= ai_studio_category
 title_stickman_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   title_stickman_result = Youtube::VideoFetcher.call('4yXH4_mNWRk')
   if title_stickman_result.success?
     title_stickman_video.apply_youtube_data(title_stickman_result.data, overwrite: true)
@@ -14647,7 +14652,7 @@ if ai_xentra_channel.nil?
     url: 'https://www.youtube.com/@AI.XENTRA',
     description: 'AI Xentra explores artificial intelligence and emerging technologies, delivering clear, practical insights into tools, automation, and the future of innovation.'
   )
-  if Youtube::ChannelFetcher.configured?
+  if sync_youtube
     ai_xentra_channel_result = Youtube::ChannelFetcher.call('UCkiW9eWmNqL7gcR-9ET0ZJg')
     ai_xentra_channel.apply_youtube_data(ai_xentra_channel_result.data, overwrite: true) if ai_xentra_channel_result.success?
   end
@@ -14662,7 +14667,7 @@ explainer_3d_video.channel ||= ai_xentra_channel
 explainer_3d_video.category ||= ai_studio_category
 explainer_3d_video.watch_status ||= 'to_watch'
 
-if Youtube::ChannelFetcher.configured?
+if sync_youtube
   explainer_3d_result = Youtube::VideoFetcher.call('_bheDuWmUhQ')
   if explainer_3d_result.success?
     explainer_3d_video.apply_youtube_data(explainer_3d_result.data, overwrite: true)
