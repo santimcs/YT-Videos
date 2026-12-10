@@ -47,6 +47,14 @@ puts 'Seeding YT-Videos Category master...'
   {
     name: 'OpenCode',
     description: 'Open-source AI coding agent for the terminal and desktop supporting multiple LLM providers, custom skills, MCP tools, and autonomous software development workflows.'
+  },
+  {
+    name: 'Nano Banana 3',
+    description: 'Google Gemini image generation and editing model, used for conversational image edits, character consistency, and text rendering in generated visuals.'
+  },
+  {
+    name: 'Laravel',
+    description: 'PHP web framework by Taylor Otwell, now also available as beta frameworks in Rust and Go that keep the same routing, models, validation and conventions. Covers Laravel PHP, Laravel Rust, Laravel Go and framework comparisons.'
   }
 ].each do |attrs|
   category = Category.where('LOWER(name) = ?', attrs[:name].downcase).first_or_initialize
@@ -57,6 +65,7 @@ puts 'Seeding YT-Videos Category master...'
 end
 
 ai_studio_category = Category.where('LOWER(name) = ?', 'google ai studio').first
+nano_banana_category = Category.where('LOWER(name) = ?', 'nano banana 3').first
 
 puts 'Seeding YT-Videos Video & Prompts for tk4Ljz9p-UI...'
 
@@ -138,6 +147,7 @@ end
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
 
 puts 'Seeding YT-Videos Video & Prompts for 5eqn1MnffLg...'
 
@@ -4218,13 +4228,29 @@ end
   {
     position: 4,
     prompt_type: 'text',
+    title: 'Build a Custom MCP App Connection',
+    timestamp_seconds: 214,
+    content: 'Build a custom connection for [app] so I can use it inside Antigravity.',
+    notes: 'Feature 5. Interactive mini apps (MCP apps) open as real clickable apps inside Antigravity — buttons, tools and live projects — instead of dumping a wall of raw text into chat, and your selections feed straight into the prompt. When your everyday app is not in Google\'s marketplace, click Create under Installed Plugins and ask Antigravity to build the custom connection. Reconstructed from the narration.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
     title: '/browser: Let AI Browse and Test Its Own Build',
     timestamp_seconds: 227,
     content: '/browser',
     notes: 'Feature 6. Opens Antigravity\'s own browser beside the chat to click through websites, do repetitive tasks and research live sites; after it builds a web tool, /browser lets it visually inspect and fix what it created. It hands control back at login screens or risky actions. Out of the box it only controls sites its browser can reach or files on your machine.'
   },
   {
-    position: 5,
+    position: 6,
+    prompt_type: 'text',
+    title: 'Build a Custom Desktop Tool or Chrome Extension',
+    timestamp_seconds: 259,
+    content: 'Build a small desktop app that [describe what it should do].',
+    notes: 'Feature 7. Describe a small desktop app, a file recorder, or a Chrome extension in plain English and Antigravity builds the actual working tool on your computer with no extra subscription. For a Chrome extension, drag the built folder straight onto Chrome. Version one favors "working" over "polished", so run /grill-me first and ask for its top three preferred fixes afterward. Reconstructed from the narration.'
+  },
+  {
+    position: 7,
     prompt_type: 'text',
     title: 'Ask for the Top Three Preferred Fixes',
     timestamp_seconds: 285,
@@ -4232,7 +4258,15 @@ end
     notes: 'Feature 7 follow-up for custom desktop tools/Chrome extensions: Antigravity prioritizes "working" over "polished," so version one can look basic. Run /grill-me upfront, inspect it yourself, then ask Gemini for its top three preferred fixes — that one follow-up pass makes a huge difference.'
   },
   {
-    position: 6,
+    position: 8,
+    prompt_type: 'text',
+    title: 'Schedule a Recurring Automation',
+    timestamp_seconds: 332,
+    content: 'Schedule this task to run every week.',
+    notes: 'Feature 9. Turn on Remote Control in Settings and scan the QR code, then open antigravity.google.com in your mobile browser and Add to Home Screen to steer jobs from anywhere. For work you repeat weekly, open Automations in the left sidebar and put the task on a schedule; running recurring jobs on fast Hydrogen means the work is already done when you sit down. Reconstructed from the narration.'
+  },
+  {
+    position: 9,
     prompt_type: 'text',
     title: 'Migrate Claude Code / Cursor / Codex Settings',
     timestamp_seconds: 489,
@@ -14746,4 +14780,4925 @@ CONTENT_5
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
 
+# Channel: Beckett Ai (@BeckettAi)
+beckett_ai_channel = Channel.where('LOWER(handle) = ?', '@beckettai').first ||
+                     Channel.find_by(youtube_channel_id: 'UClpkUMAm6FDf3aLpLpL5cug')
 
+if beckett_ai_channel.nil?
+  beckett_ai_channel = Channel.new(
+    handle: '@BeckettAi',
+    name: 'Beckett Ai',
+    youtube_channel_id: 'UClpkUMAm6FDf3aLpLpL5cug',
+    url: 'https://www.youtube.com/@BeckettAi',
+    description: 'I break down the latest viral AI niches and tools into simple, step-by-step tutorials that anyone can follow.'
+  )
+  if sync_youtube
+    beckett_ai_channel_result = Youtube::ChannelFetcher.call('UClpkUMAm6FDf3aLpLpL5cug')
+    beckett_ai_channel.apply_youtube_data(beckett_ai_channel_result.data, overwrite: true) if beckett_ai_channel_result.success?
+  end
+  beckett_ai_channel.save!
+  puts "Seeded Channel: #{beckett_ai_channel.handle} (#{beckett_ai_channel.name})"
+end
+
+# Video: Create Viral Stickman Horror Story Videos Using FREE Skill File & Gemini 4 Neon (Full Tutorial) (jhNz1tpev-0)
+puts 'Seeding Beckett Ai stickman horror video...'
+stickman_horror_video = Video.find_or_initialize_by(youtube_video_id: 'jhNz1tpev-0')
+stickman_horror_video.channel ||= beckett_ai_channel
+stickman_horror_video.category ||= ai_studio_category
+stickman_horror_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  stickman_horror_result = Youtube::VideoFetcher.call('jhNz1tpev-0')
+  if stickman_horror_result.success?
+    stickman_horror_video.apply_youtube_data(stickman_horror_result.data, overwrite: true)
+    stickman_horror_video.channel ||= beckett_ai_channel
+    stickman_horror_video.category ||= ai_studio_category
+    stickman_horror_video.save!
+    puts "Synced Video live from YouTube: #{stickman_horror_video.title} (#{stickman_horror_video.formatted_duration}, #{stickman_horror_video.view_count} views)"
+  end
+end
+
+stickman_horror_video.title = stickman_horror_video.title.presence || 'Create Viral Stickman Horror Story Videos Using FREE Skill File & Gemini 4 Neon (Full Tutorial)'
+stickman_horror_video.url = stickman_horror_video.url.presence || 'https://www.youtube.com/watch?v=jhNz1tpev-0'
+stickman_horror_video.thumbnail_url ||= 'https://i.ytimg.com/vi/jhNz1tpev-0/maxresdefault.jpg'
+stickman_horror_video.duration_seconds ||= 241
+stickman_horror_video.view_count ||= 818
+stickman_horror_video.published_at ||= Time.utc(2026, 12, 8, 15, 16, 58)
+stickman_horror_video.description ||= <<~DESC.strip
+  #stickmananimation #ai #horrorstories
+  Stickman style horror story videos are taking off on YouTube right now, with brand new channels already pulling in hundreds of thousands, and even millions, of views per video. In this video, you're going to learn the exact step-by-step process to create your own using just one skill file and Gemini 4 Neon. No animation skills and no Claude Code needed, and the whole video comes together in just a couple of minutes.
+
+  What you'll learn:
+  - How to set up Gemini's Task mode with the Gemini 4 Neon model
+  - How to install a skill file and get fresh, clickbait-style horror topic ideas
+  - How to pick a topic and video duration
+  - How to get a voiceover script with pauses already marked
+  - How to create a voiceover with ElevenLabs
+  - How to render and download your final horror video
+  - How to create unlimited videos by repeating the same process
+
+  Skill File:
+  https://drive.google.com/drive/folders/1pr_JEa4q5M6t2jg0A2yll8krYleaH5P2?usp=sharing
+
+  Tools used: Google Gemini (Gemini 4 Neon, Task mode), ElevenLabs
+DESC
+stickman_horror_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Activate the Stickman Horror Skill File',
+    timestamp_seconds: 69,
+    content: 'use this skill file',
+    notes: 'Download the free stickman horror skill file linked in the video description, open Google Gemini, switch to Task mode, select the Gemini 4 Neon model under deeper analysis, upload the skill file with the plus icon, then send this. Gemini analyzes the skill and returns fresh, non-copied viral horror topic ideas with clickbait-style titles.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Pick a Horror Topic',
+    timestamp_seconds: 94,
+    content: 'They spend one night in a 35-room palace.',
+    notes: 'The demo goes with topic #1 from the generated list; copy the full topic text and paste it straight into the chat bar. Gemini then asks for the desired video duration.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Choose the Video Duration',
+    timestamp_seconds: 109,
+    content: '45 seconds',
+    notes: 'Choose one of the suggested durations or type any custom length. The demo uses 45 seconds. Gemini researches the topic and writes a complete voiceover script with pauses already marked for professional-sounding narration.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 141,
+    content: <<~'CONTENT_4'.strip,
+Paste the full voiceover script into ElevenLabs, select a voice, model, and settings, then press Generate and download the finished MP3.
+CONTENT_4
+    notes: 'Scroll up and copy the complete voiceover script from Gemini (it already includes pause markers), then generate the audio in ElevenLabs. ElevenLabs is the only paid tool in the workflow.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Render the Video from the Voiceover',
+    timestamp_seconds: 157,
+    content: 'Here is the voice over. Render the video now.',
+    notes: 'Upload the ElevenLabs MP3 back into the same Gemini 4 Neon task and send this. Gemini renders the final stickman horror video in a couple of minutes; download it when it appears in the chat. Repeat the whole process for unlimited videos.'
+  }
+].each do |attrs|
+  prompt = stickman_horror_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Rick's Clips Hit 489M Views With Stickmen (Make Your Own With Gemini 4 Neon) (qH-Wf8Rw7u0)
+puts "Seeding iampauljames Rick's Clips stickman video..."
+ricks_stickman_video = Video.find_or_initialize_by(youtube_video_id: 'qH-Wf8Rw7u0')
+ricks_stickman_video.channel ||= iampauljames_channel
+ricks_stickman_video.category ||= ai_studio_category
+ricks_stickman_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  ricks_stickman_result = Youtube::VideoFetcher.call('qH-Wf8Rw7u0')
+  if ricks_stickman_result.success?
+    ricks_stickman_video.apply_youtube_data(ricks_stickman_result.data, overwrite: true)
+    ricks_stickman_video.channel ||= iampauljames_channel
+    ricks_stickman_video.category ||= ai_studio_category
+    ricks_stickman_video.save!
+    puts "Synced Video live from YouTube: #{ricks_stickman_video.title} (#{ricks_stickman_video.formatted_duration}, #{ricks_stickman_video.view_count} views)"
+  end
+end
+
+ricks_stickman_video.title = ricks_stickman_video.title.presence || "Rick's Clips Hit 489M Views With Stickmen (Make Your Own With Gemini 4 Neon)"
+ricks_stickman_video.url = ricks_stickman_video.url.presence || 'https://www.youtube.com/watch?v=qH-Wf8Rw7u0'
+ricks_stickman_video.thumbnail_url ||= 'https://i.ytimg.com/vi/qH-Wf8Rw7u0/maxresdefault.jpg'
+ricks_stickman_video.duration_seconds ||= 493
+ricks_stickman_video.view_count ||= 519
+ricks_stickman_video.published_at ||= Time.utc(2026, 12, 8, 1, 43, 38)
+ricks_stickman_video.description ||= <<~DESC.strip
+  Comment MASTERCLASS and I'll send you my free on-demand masterclass at https://www.pauljames.com/NewTraining
+  Want the free stickman kit (playbook, skill file, and three.js)? Subscribe and comment STICKMAN and I'll send it to you.
+  Stickman Shorts are pulling millions of views, and Gemini 4 Neon can now build one for you. No Claude, no Blender.
+
+  Thousands of new channels are copying the exact same stick characters. That's the mistake that quietly kills them (6:20).
+
+  In this video I make a Rick's Clips style stickman Short from scratch inside Gemini's Task mode with Gemini 4 Neon: the kit, the story pick, the hook script, a free narrator voice from Google AI Studio, the full render, and the fix for a bad shot. Then I show you the finished Short.
+
+  Numbers in this video belong to the creators who published them: the Rick's Clips view counts and payout estimates are from Caffeinated Blogger, and the 27 million views in a week figure is from Mark Ai Guy.
+
+  Chapters:
+  00:00 Stickman Shorts with Gemini 4 Neon
+  00:19 Why Rick's Clips style Shorts blow up
+  00:54 Why not Claude Code or Blender
+  01:15 What you need: Gemini 4 Neon and Task mode
+  01:42 Step 1: The kit
+  02:20 Step 2: Set up the task and get 10 ideas
+  02:55 Why true stories get 4x the views
+  03:22 Step 3: The voiceover script
+  03:56 Step 4: A free narrator voice
+  04:31 Step 5: The render
+  05:10 How to fix a bad shot
+  05:23 Step 6: Title, description and thumbnail
+  05:35 Step 7: How you'd post it
+  05:54 How these channels make money
+  06:20 The mistake that kills these channels
+  06:41 Another way I like even better
+  06:57 The finished Short
+
+  #stickmananimation #aishorts #gemini
+DESC
+ricks_stickman_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Move Forward Without Reference Clips',
+    timestamp_seconds: 154,
+    content: 'move forward',
+    notes: 'Step 2. In Gemini Task mode with Gemini 4 Neon selected, upload the playbook and skill file, hit enter, then upload three.js. If you do not have reference clips, send this so it moves on. Gemini then asks one question at a time: how long, which language, and whether you want story ideas.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Generate 10 Story Ideas',
+    timestamp_seconds: 164,
+    content: 'next',
+    notes: 'Send next to get 10 story ideas built for this exact format. The playbook only writes true stories because Rick\'s Clips-style "what if" stories averaged ~4M views while true stories where someone looks like an idiot and is proven right sat around ~16M (roughly 4x). Gemini flags its top two picks.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Ask for a Fresh Batch of Ideas',
+    timestamp_seconds: 170,
+    content: 'more',
+    notes: 'If none of the 10 ideas grab you, send more for a new batch in a few seconds.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Pick the Story and Request 45-60 Seconds',
+    timestamp_seconds: 201,
+    content: 'The engineer who bought 12,150 cups of pudding. 45 to 60 seconds.',
+    notes: 'Step 3. Paste the chosen idea (the demo uses Gemini\'s favorite) and ask for 45 to 60 seconds. Gemini returns two versions — one natural and one that opens with a harder hook. Take the hook version: open on a person doing something strange with a specific number, since the first second decides everything on Shorts.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Punch Up a Clunky Line',
+    timestamp_seconds: 234,
+    content: 'Punch up this line: [paste the line].',
+    notes: 'You are the director. If a line sounds clunky, tell Gemini to punch it up and it will rewrite it stronger.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Narrator in Google AI Studio',
+    timestamp_seconds: 248,
+    content: <<~'CONTENT_6'.strip,
+Open Google AI Studio's Speech Playground, paste the voiceover script, and try voices until one fits the story. Hit Run, listen, and download the audio.
+CONTENT_6
+    notes: 'Step 4. Free and safe for monetization, unlike the ElevenLabs free plan which lacks a commercial license. The demo uses Mako with the dramatic campfire storyteller style for a wry, energetic Shorts pacing. ElevenLabs\' cheapest paid plan covers commercial use if you prefer those voices.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Render the Video from the Voiceover',
+    timestamp_seconds: 281,
+    content: 'Here is the voiceover. Render the video.',
+    notes: 'Step 5. Upload the voiceover to the same task (Gemini already has the playbook, skill, and three.js) and submit. Gemini plans every shot, builds the scenes, moves the camera, and renders frame by frame into a real video file. It is not instant; start it and come back. You can run another task at the same time to stack up a week of Shorts.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Fix a Bad Shot',
+    timestamp_seconds: 316,
+    content: 'Shot [number] is wrong. [Describe exactly what should happen instead].',
+    notes: 'Watch the whole video before posting. If a shot comes out wrong, do not start over — type the fix into the same task and Gemini re-renders just that part.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Generate Title, Description and Hashtags',
+    timestamp_seconds: 325,
+    content: 'next',
+    notes: 'Step 6. Send next and the playbook outputs a title, description, and hashtags for the upload.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Generate the Vertical Thumbnail',
+    timestamp_seconds: 330,
+    content: 'next',
+    notes: 'Send next again and Gemini makes a vertical thumbnail that matches the story, completing the upload package in about a minute.'
+  }
+].each do |attrs|
+  prompt = ricks_stickman_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Learn 90% of OpenCode's New Features in 20 Minutes (Late 2026 Update) (RGOKwSCPang)
+puts "Seeding James NoCode OpenCode new features video..."
+opencode_new_features_category = Category.where('LOWER(name) = ?', 'opencode').first
+james_opencode_features_video = Video.find_or_initialize_by(youtube_video_id: 'RGOKwSCPang')
+james_opencode_features_video.channel ||= jamesnocode_channel
+james_opencode_features_video.category ||= opencode_new_features_category
+james_opencode_features_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  james_opencode_features_result = Youtube::VideoFetcher.call('RGOKwSCPang')
+  if james_opencode_features_result.success?
+    james_opencode_features_video.apply_youtube_data(james_opencode_features_result.data, overwrite: true)
+    james_opencode_features_video.channel ||= jamesnocode_channel
+    james_opencode_features_video.category ||= opencode_new_features_category
+    james_opencode_features_video.save!
+    puts "Synced Video live from YouTube: #{james_opencode_features_video.title} (#{james_opencode_features_video.formatted_duration}, #{james_opencode_features_video.view_count} views)"
+  end
+end
+
+james_opencode_features_video.title = james_opencode_features_video.title.presence || "Learn 90% of OpenCode's New Features in 20 Minutes (Late 2026 Update)"
+james_opencode_features_video.url = james_opencode_features_video.url.presence || 'https://www.youtube.com/watch?v=RGOKwSCPang'
+james_opencode_features_video.thumbnail_url ||= 'https://i.ytimg.com/vi/RGOKwSCPang/maxresdefault.jpg'
+james_opencode_features_video.duration_seconds ||= 1281
+james_opencode_features_video.view_count ||= 472
+james_opencode_features_video.published_at ||= Time.utc(2026, 12, 8, 14, 23, 41)
+james_opencode_features_video.description ||= <<~DESC.strip
+  Check out Mastering Opencode (my new training): https://masteringopencode.com/go/RGOKwSCPang
+
+  Grab The Full Prompt Pack: https://www.patreon.com/jamesnocode
+
+  Business: sponsors@jamesnocode.com (paid sponsorships only; no free-product reviews or affiliate-only deals)
+
+  CHAPTERS
+  0:00 Intro
+  0:23 What OpenCode is
+  1:13 Download and install
+  1:40 Free vs paid models
+  4:06 Automations
+  5:13 Follow-ups: steer vs queue
+  7:33 Background activity
+  8:06 New themes
+  8:25 Built-in browser settings
+  9:53 /goal: work until it's done
+  10:44 Image generation
+  11:57 Background subagents
+  13:27 Build a camping trip app with /goal
+  15:22 Add features with two subagents
+  16:33 Generate images for the app
+  17:38 Test the app in the built-in browser
+  18:33 Leave a note on the page
+  19:09 Comment on a line of code
+  19:54 Automation: refresh the packing list every morning
+  20:24 Final thoughts
+DESC
+james_opencode_features_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Build the Camping Trip Packer with /goal',
+    timestamp_seconds: 843,
+    content: '/goal build camping trip packer. I enter a trip, place, dates, people and it makes a packing list for each person, splits the shared gear fairly and adds extras for the weather. Done means it works in the browser with no errors.',
+    notes: 'In a new OpenCode project and conversation (demo uses GPT 6.2 Sol via an OpenAI plan), prefix the prompt with /goal. OpenCode keeps working and tests its results against the stopping point ("works in the browser with no errors") until the goal is met. The demo verifies in Chromium with zero console errors and balances 13 shared items across three people.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Add Two Features with Parallel Subagents',
+    timestamp_seconds: 929,
+    content: 'Use two sub agents in parallel. One adds a shopping list of gear the group still needs to buy. The other adds a button that copies a sharable trip summary. Then check both in open codes built in browser.',
+    notes: 'Subagents are separate chats with their own context and model, so they work on separate features in parallel while the main chat waits, checks their work, and merges. Do not have them edit the same files; use separate worktrees for that. The demo confirms both features fit at 320px with no horizontal scrolling or console errors.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Generate a Hero Image In-App',
+    timestamp_seconds: 997,
+    content: "Use image generation to make a photo style hero image of a tent by a lake at sunrise. Save it in the project, use it as the app's header and open the app in Open Code's built-in browser.",
+    notes: 'Requires a connected image-capable provider/model (the demo uses an OpenAI API key). OpenCode generates the image directly, saves it in the project, and wires it into the app as the header — no jumping to another tool.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Test the App in the Built-in Browser',
+    timestamp_seconds: 1063,
+    content: 'test the app in the browser. Plan a three-day trip for four people and fix anything that breaks.',
+    notes: 'The built-in browser keeps your sign-ins and lets the agent drive the app to test it. The demo exposed duplicate footwear and sleeping-pad recommendations from a rain-and-snow forecast; the agent fixed them and reran with zero console errors.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Fix a Page with an Inline Note',
+    timestamp_seconds: 1122,
+    content: 'make the header image taller on wide screens.',
+    notes: 'In the built-in browser, select part of the page and leave a note describing the change. The agent applies it and refreshes the OpenCode tab (demo: 500px current view, scaling to 600px on wider screens).'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Refine a Line of Code with a Comment',
+    timestamp_seconds: 1164,
+    content: 'use a softer green for the buttons.',
+    notes: 'Open a file, click the plus next to a line, and leave a comment for surgical changes. The demo swaps the primary button to a softer sage green while keeping at least 5.59:1 contrast in both states.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Schedule a Morning Automation',
+    timestamp_seconds: 1200,
+    content: 'every morning at 7:00, check the weather for my next trip and update the packing extras.',
+    notes: 'Automations are on by default. Triggers can be a set time, an interval, a schedule, or an MCP event; actions can run a prompt, a code-mode script, or a shell command. The demo schedules this for 7:00 a.m. in your local time zone so the packing list refreshes every morning automatically.'
+  }
+].each do |attrs|
+  prompt = james_opencode_features_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Turn Unstructured Data into an Interactive Web Dashboard with Google Antigravity (dKpQi191h-M)
+puts 'Seeding Caroline Dunn Antigravity dashboard video...'
+caroline_dashboard_video = Video.find_or_initialize_by(youtube_video_id: 'dKpQi191h-M')
+caroline_dashboard_video.channel ||= caroline_channel
+caroline_dashboard_video.category ||= antigravity_category
+caroline_dashboard_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  caroline_dashboard_result = Youtube::VideoFetcher.call('dKpQi191h-M')
+  if caroline_dashboard_result.success?
+    caroline_dashboard_video.apply_youtube_data(caroline_dashboard_result.data, overwrite: true)
+    caroline_dashboard_video.channel ||= caroline_channel
+    caroline_dashboard_video.category ||= antigravity_category
+    caroline_dashboard_video.save!
+    puts "Synced Video live from YouTube: #{caroline_dashboard_video.title} (#{caroline_dashboard_video.formatted_duration}, #{caroline_dashboard_video.view_count} views)"
+  end
+end
+
+caroline_dashboard_video.title = caroline_dashboard_video.title.presence || 'Turn Unstructured Data into an Interactive Web Dashboard with Google Antigravity'
+caroline_dashboard_video.url = caroline_dashboard_video.url.presence || 'https://www.youtube.com/watch?v=dKpQi191h-M'
+caroline_dashboard_video.thumbnail_url ||= 'https://i.ytimg.com/vi/dKpQi191h-M/maxresdefault.jpg'
+caroline_dashboard_video.duration_seconds ||= 362
+caroline_dashboard_video.view_count ||= 111
+caroline_dashboard_video.published_at ||= Time.utc(2026, 12, 8, 17, 0, 3)
+caroline_dashboard_video.description ||= <<~DESC.strip
+  In this tutorial, I'll show you how to take a messy folder of over 50 unorganized script files and automatically transform them into a fully organized directory, a structured README catalog, and a searchable web dashboard using Google Antigravity.
+
+  Instead of reading through backlogs or manually renaming files, we leverage Antigravity's desktop agentic capabilities. You'll see how a single prompt instructs the agent to read each document, derive its own logical categories, sort files into clean folders, and generate a lightweight HTML/JS teleprompter & script dashboard running locally on my machine.
+
+  We also take it a step further into autonomous agent workflows: Antigravity spins up a headless browser to test and verify its own web code, captures a screenshot proof, securely commits everything to a GitHub repository, and seamlessly handles ongoing change management whenever a new file is added.
+
+  Whether you are a woman in STEM, a developer, or a DIY enthusiast looking to streamline messy data, this project shows the real power of local AI agents beyond typical chat interfaces.
+
+  Presentation Slides (Atlanta Developers Conference): https://docs.google.com/presentation/d/1nu4UOvATkrAEUiazdo8jtW6KUU5EZ4_EwyBu7FBIafo/edit?usp=sharing
+
+  Download Google Antigravity: https://antigravity.google/download
+
+  Timestamps:
+  0:00 - The Confession: My Messy File System
+  0:37 - Turning Unstructured Data into Organized Data with Google Antigravity
+  1:16 - Where to Download Antigravity (Windows, Mac, Linux, Chromebook, Pi)
+  1:39 - The Raw Files: 50+ Messy YouTube Scripts
+  2:02 - Step 1: Prompting Antigravity to Categorize & Organize Files
+  2:37 - Step 2: Generating a Searchable Local HTML/JS Dashboard
+  3:23 - Step 3: Autonomous Verification (Browser Launch & Screenshot)
+  3:52 - Step 4: Pushing to a Secure GitHub Repository
+  4:20 - Step 5: Change Management (Adding New Files on the Fly)
+  5:08 - Google AI Studio vs. Google Antigravity (Why Local Access Matters)
+
+  A Woman's Guide to Winning in Tech
+  Learn more: https://winningintech.com/
+
+  #cruisingintotheholidays
+DESC
+caroline_dashboard_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Organize the Scripts',
+    timestamp_seconds: 142,
+    content: 'Organize my scripts for me.',
+    notes: 'Step 1. Place all the raw files into one directory, open a new Antigravity project, and send this. Antigravity reads each file, derives its own logical categories, creates the folders, and sorts everything into place without you supplying the categories — the demo turns 50+ cryptically named scripts into 10 clean folders (3D printing, AI comedy skits, Raspberry Pi, etc.).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Build a Searchable Dashboard',
+    timestamp_seconds: 173,
+    content: 'Take this readme and turn it into a lightweight searchable HTML JavaScript dashboard. Include the category filter, a search bar, clean cards linking to each script.',
+    notes: 'Step 2. Antigravity generates a complete local web interface. It parses each file to put clear descriptive titles on the cards, replacing the cryptic file names with real titles, and adds a category filter and keyword search so you can find past scripts without digging through subfolders.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Verify the Dashboard Autonomously',
+    timestamp_seconds: 216,
+    content: 'Launch the browser to verify and capture a screenshot.',
+    notes: 'Step 3. Instead of clicking every link yourself, let Antigravity verify its own work. It launches its integrated browser subagent, loads the page, confirms the layout rendered properly, and saves a screenshot directly into your workspace.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Push to a New GitHub Repo',
+    timestamp_seconds: 236,
+    content: 'Push project to a new GitHub repo: <paste your new private repo URL here>.',
+    notes: 'Step 4. Antigravity pauses to request confirmation before running Git commands. Create a private repository, paste its URL into the prompt, and approve the action to push the entire categorized library to GitHub.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Index a New Script',
+    timestamp_seconds: 284,
+    content: 'I have added a new script to my folder. Add it to my readme and webpage.',
+    notes: 'Step 5. Drop a new file into the main folder without sorting or tagging it. Antigravity parses it, places it in the correct category folder, updates the README, adds a card to the web dashboard, increments the script count, and syncs the changes to Git — so you can keep dumping raw files and let the agent index them.'
+  }
+].each do |attrs|
+  prompt = caroline_dashboard_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Nano Banana 3 is Here: Everything You Need to Know in 9 Minutes (o1tilkUmdlU)
+puts 'Seeding Peter Yang Nano Banana 3 video...'
+nano_banana_3_video = Video.find_or_initialize_by(youtube_video_id: 'o1tilkUmdlU')
+nano_banana_3_video.channel ||= peteryang_channel
+nano_banana_3_video.category ||= nano_banana_category
+nano_banana_3_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  nano_banana_3_result = Youtube::VideoFetcher.call('o1tilkUmdlU')
+  if nano_banana_3_result.success?
+    nano_banana_3_video.apply_youtube_data(nano_banana_3_result.data, overwrite: true)
+    nano_banana_3_video.channel ||= peteryang_channel
+    nano_banana_3_video.category ||= nano_banana_category
+    nano_banana_3_video.save!
+    puts "Synced Video live from YouTube: #{nano_banana_3_video.title} (#{nano_banana_3_video.formatted_duration}, #{nano_banana_3_video.view_count} views)"
+  end
+end
+
+nano_banana_3_video.title = nano_banana_3_video.title.presence || 'Nano Banana 3 is Here: Everything You Need to Know in 9 Minutes'
+nano_banana_3_video.url = nano_banana_3_video.url.presence || 'https://www.youtube.com/watch?v=o1tilkUmdlU'
+nano_banana_3_video.thumbnail_url ||= 'https://i.ytimg.com/vi/o1tilkUmdlU/maxresdefault.jpg'
+nano_banana_3_video.duration_seconds ||= 536
+nano_banana_3_video.view_count ||= 4766
+nano_banana_3_video.published_at ||= Time.utc(2026, 12, 8, 18, 53, 10)
+nano_banana_3_video.description ||= <<~DESC.strip
+  This video is sponsored by Google. Try Nano Banana 3 now: http://gemini.google.com/images
+
+  Copy my best AI workflows to save time and automate busywork: https://www.behindthecraft.com/?utm_source=youtube&utm_medium=news
+
+  Google just launched Nano Banana 3, and it might be the best image model in the world right now. I took it for a test run on 4 everyday use cases: turning a blog post into an infographic, editing a real travel photo, turning my kid's pencil sketches into stickers, t-shirts, and a shop design, and updating a YouTube thumbnail with one prompt.
+
+  What I cover:
+  (00:00) Nano Banana 3 is here: What I tested
+  (00:29) Quick tour of the new templates and editing tools
+  (01:33) Turn a blog post into an infographic
+  (02:41) Edit everyday photos: remove crowds, upscale, and restyle
+  (04:41) Turn a kid's sketch into stickers, t-shirts, and a shop design
+  (07:26) Update a YouTube thumbnail with one prompt
+  (08:10) Recap and where to try Nano Banana 3
+
+  Check out my daughter's t-shirt shop: https://serenas-shop.fourthwall.com
+
+  Where to find me:
+  X: https://x.com/petergyang
+  LinkedIn: https://www.linkedin.com/in/petergyang/
+
+  Subscribe to this channel - more tutorials coming soon!
+DESC
+nano_banana_3_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Turn a Blog Post into an Infographic',
+    timestamp_seconds: 111,
+    content: 'Generate a really amazing infographic for this blog post.',
+    notes: 'Paste the blog post link into Nano Banana 3, pick an aspect ratio (the demo uses 16:9), and optionally attach a reference image (the demo uses Google\'s Nano Banana 3 splash image) so the infographic matches the style. Best tip: give it a template or example of the style you want.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Remove the Crowd from a Photo',
+    timestamp_seconds: 214,
+    content: 'remove the crowd from this photo',
+    notes: 'In Edit, hit Select and Nano Banana 3 splits the image into components (cathedral, crowd, plaza, you, etc.). Select the crowd and ask to remove it; it erases the crowd and fills the area with matching cobblestone steps.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Upscale the Photo',
+    timestamp_seconds: 237,
+    content: 'upscale to 8K',
+    notes: 'A blurry travel photo looks noticeably clearer after asking Nano Banana 3 to upscale it to 8K.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Restyle the Photo',
+    timestamp_seconds: 250,
+    content: 'restyle this image as an illustration',
+    notes: 'Restyling makes the photo more colorful and illustration-like. You can also apply preset templates such as golden hour before editing.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Imagine the Landmark in the Future',
+    timestamp_seconds: 259,
+    content: 'Show me what Notre Dame looks like in 2099.',
+    notes: 'A fun creative test: the result adds subtle futuristic details like flying cars and extra spires in the background.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Make a Character Collage',
+    timestamp_seconds: 294,
+    content: "Can you make a collage with this character art showing the characters in various poses like idle, dancing, waving, and so on? And make the design in a way where it's really good for T-shirt and sticker character art.",
+    notes: 'Creator hack: ask for a collage. It puts multiple poses on one image and generates much faster, giving you ready-to-use sticker art for T-shirts and stickers.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Make T-Shirt Collages with Slogans',
+    timestamp_seconds: 337,
+    content: 'Make another collage showing some of this character art on T-shirts with various cute slogans that kids would love to buy.',
+    notes: 'Extends the kid\'s art into product mockups. The demo notes it drifted a bit from the original cat drawing, which the next prompt corrects.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Stay Closer to the Kid\'s Art',
+    timestamp_seconds: 354,
+    content: "Hey, your drawings are pretty good, but I think you should stick closer to the illustrated art that my daughter made. Can you try again with the T-shirts?",
+    notes: 'Iteration prompt to preserve the child\'s original style. The retry makes the cat look much more like what the daughter actually drew.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Animate the Penguin',
+    timestamp_seconds: 369,
+    content: 'Can you make an animated GIF of the penguin dancing?',
+    notes: 'Nano Banana 3 can produce animated GIFs, not just stills — here it animates the penguin dancing.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Design the Whole Shop',
+    timestamp_seconds: 383,
+    content: "This looks really good. Now I want you to design the e-commerce shop where my daughter Serena can sell T-shirts and stickers. Can you show me what a design for this looks like using her art?",
+    notes: 'Turns the art into a full shop design ("Serena\'s Shop" with hand-drawn tees and sticker packs). You can then hand the design to Antigravity or Neon to actually build it.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Update a YouTube Thumbnail',
+    timestamp_seconds: 464,
+    content: 'Update this thumbnail, replace the anti-gravity logo with the banana, replace the word anti-gravity with Nano Banana 3, keep it in a icon format, and change beginner to pro to best image model.',
+    notes: 'Attach the existing thumbnail plus the new banana image, then describe every swap in one prompt. The demo gets a usable new thumbnail in one shot.'
+  }
+].each do |attrs|
+  prompt = nano_banana_3_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: The ONLY Gemini Skills Tutorial Beginners Need Before 2026 Ends. (9vUnjlOFhz4)
+puts 'Seeding Yuri Souza Gemini Skills video...'
+gemini_skills_video = Video.find_or_initialize_by(youtube_video_id: '9vUnjlOFhz4')
+gemini_skills_video.channel ||= yurisouza_channel
+gemini_skills_video.category ||= ai_studio_category
+gemini_skills_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  gemini_skills_result = Youtube::VideoFetcher.call('9vUnjlOFhz4')
+  if gemini_skills_result.success?
+    gemini_skills_video.apply_youtube_data(gemini_skills_result.data, overwrite: true)
+    gemini_skills_video.channel ||= yurisouza_channel
+    gemini_skills_video.category ||= ai_studio_category
+    gemini_skills_video.save!
+    puts "Synced Video live from YouTube: #{gemini_skills_video.title} (#{gemini_skills_video.formatted_duration}, #{gemini_skills_video.view_count} views)"
+  end
+end
+
+gemini_skills_video.title = gemini_skills_video.title.presence || 'The ONLY Gemini Skills Tutorial Beginners Need Before 2026 Ends.'
+gemini_skills_video.url = gemini_skills_video.url.presence || 'https://www.youtube.com/watch?v=9vUnjlOFhz4'
+gemini_skills_video.thumbnail_url ||= 'https://i.ytimg.com/vi/9vUnjlOFhz4/maxresdefault.jpg'
+gemini_skills_video.duration_seconds ||= 1074
+gemini_skills_video.view_count ||= 183
+gemini_skills_video.published_at ||= Time.utc(2026, 12, 8, 15, 30, 18)
+gemini_skills_video.description ||= <<~DESC.strip
+  Prompts, example skills and brand guideline file used in this video: https://docs.google.com/document/d/1uanMQLe486-X2PktGGhmFMeXzcR2dEVe/edit?usp=sharing
+
+  Google's official documentation on Gems moving to Skills: https://support.google.com/gemini/answer/18560919
+
+  Everything on screen in this video was made with Gemini from one short line of text, thanks to a feature called Skills. A skill is like giving Gemini a recipe to follow, so you get consistent results without explaining what you want every single time. In this video I show you how to use the skills already inside Gemini, build your own from scratch, test and improve them, and combine several skills in one prompt. I use the free version of Gemini, so you don't need a paid plan to follow along.
+
+  What you'll learn in this video:
+  - What a Gemini skill is and the 3 parts every skill has (name, description and instructions)
+  - How to turn on Google's pre-built skills
+  - How to create your own skill with Gemini or manually
+  - Why vague instructions give weak results, and how to write specific ones
+  - How to attach reference documents like brand guidelines to a skill
+  - How to use a skill with the @ symbol
+  - How to share a skill as a zip file and upload one from someone else
+  - How to stack multiple skills in a single prompt
+  - What's changing with Gems, which Google is replacing with Skills
+
+  Timestamps:
+  0:00 What is a Gemini skill
+  1:02 What you need
+  2:19 The 3 parts of a skill
+  4:07 3 ways to create a skill
+  5:54 Test your first skill
+  7:38 Start a new chat after every edit
+  8:31 Add reference documents
+  9:54 2 ways to use a skill
+  13:10 Stack multiple skills
+  14:36 Housekeeping and limits
+  15:50 Gems are being replaced by Skills
+  17:02 Wrap up
+
+  Good to know:
+  - Skills are still new, so Gemini might not follow every instruction. Refine your instructions, or ask Gemini to adjust directly in the chat.
+  - Create video, music, Canvas, Deep Research and Guided Learning don't work with skills yet.
+  - If you update a skill, open a new chat and select it again so Gemini uses the latest version.
+
+  #Gemini #GeminiSkills #GoogleGemini #AITools
+DESC
+gemini_skills_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Create a Skill with Gemini',
+    timestamp_seconds: 248,
+    content: 'Create a skill that writes product descriptions for my online store.',
+    notes: 'Open Customize > Skills, click Create, and choose Create with Gemini. Explain what you are after in a normal chat and Gemini drafts the skill; then tidy it up by hand. Best starting point for beginners because describing something out loud is easier than writing instructions on a blank page.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Manually Define the Skill',
+    timestamp_seconds: 301,
+    content: "Name: product-description\nDescription: Writes product descriptions for my online store.\nInstructions: Write a short product description in a friendly tone.",
+    notes: 'Create manually uses the same three parts: name (lowercase with dashes, no spaces), description (tells Gemini when to use the skill — be clear, not clever), and instructions (tells it what to do). This intentionally simple first version is meant to be tested and refined.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Run the Skill with @',
+    timestamp_seconds: 364,
+    content: '@product-description A ceramic coffee mug, handmade, dark green.',
+    notes: 'Open a new chat, type @, select the skill, then add your message. The first result is fine but invents details (durable, glaze), sounds too promotional, and ignores that the details were not provided — exactly why the next step makes the instructions specific.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Make the Instructions Specific',
+    timestamp_seconds: 431,
+    content: 'Write a product description of 40 to 60 words in a warm, plain-spoken tone. Only use the details I provide. Do not mention durability, materials, or quality, and do not add promotional claims or a closing summary.',
+    notes: 'The key rule: spell out exactly what the result should look like using plain, specific words. Replace "short" with a word count, describe the actual tone instead of "friendly", and add what not to do. Then open a new chat and select the skill again so Gemini uses the updated version.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Attach a Reference Document',
+    timestamp_seconds: 531,
+    content: 'Attach this brand guideline PDF to the skill and save it.',
+    notes: 'Most people miss this: a skill can carry documents, images, and other reference materials that it reads every time it runs. Use files from your computer, Google Drive, Google Photos, or notebooks. Always save afterward or you lose the changes.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Share or Upload a Skill as a Zip',
+    timestamp_seconds: 684,
+    content: 'Download this skill as a .zip to share; to import, go to Create > Upload and choose the zip file without unzipping it.',
+    notes: 'Sharing via the three-dot menu uses Google Drive, but a zip is easier to email or drop in a group chat. The zip contains a skill.md text file with the name, description, and instructions. If a skill with the same name exists, use the three dots > Replace instead.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Stack Multiple Skills in One Prompt',
+    timestamp_seconds: 830,
+    content: '@social-media-caption @product-image Write a caption and generate a professional product image for this photo.',
+    notes: 'Google calls this stacking. Select two or more skills with @ in the same message, attach the product photo, and tell Gemini what you want. The first skill handles how it is written, the second how it looks — no need to build one complicated skill.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Ask Gemini to Adjust in Chat',
+    timestamp_seconds: 931,
+    content: 'Adjust the product description so it [describe the change you want].',
+    notes: 'Skills are still new and may not follow every instruction. First refine the skill instructions; if that still misses, ask Gemini to make the adjustment directly in the chat. Remember to open a new chat after editing a skill.'
+  }
+].each do |attrs|
+  prompt = gemini_skills_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: เลิกพิมพ์ Prompt ยาวๆ! สอนใช้ Google Gemini เสกคำสั่งสั้นๆ ให้เก่งระดับโปร มือใหม่ทำตามได้ทันที (vAWdSMXwNnA)
+puts 'Seeding The Coding Cat RCTF Gemini video...'
+rctf_gemini_video = Video.find_or_initialize_by(youtube_video_id: 'vAWdSMXwNnA')
+rctf_gemini_video.channel ||= thecodingcat_channel
+rctf_gemini_video.category ||= ai_studio_category
+rctf_gemini_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  rctf_gemini_result = Youtube::VideoFetcher.call('vAWdSMXwNnA')
+  if rctf_gemini_result.success?
+    rctf_gemini_video.apply_youtube_data(rctf_gemini_result.data, overwrite: true)
+    rctf_gemini_video.channel ||= thecodingcat_channel
+    rctf_gemini_video.category ||= ai_studio_category
+    rctf_gemini_video.save!
+    puts "Synced Video live from YouTube: #{rctf_gemini_video.title} (#{rctf_gemini_video.formatted_duration}, #{rctf_gemini_video.view_count} views)"
+  end
+end
+
+rctf_gemini_video.title = rctf_gemini_video.title.presence || 'เลิกพิมพ์ Prompt ยาวๆ! สอนใช้ Google Gemini เสกคำสั่งสั้นๆ ให้เก่งระดับโปร มือใหม่ทำตามได้ทันที'
+rctf_gemini_video.url = rctf_gemini_video.url.presence || 'https://www.youtube.com/watch?v=vAWdSMXwNnA'
+rctf_gemini_video.thumbnail_url ||= 'https://i.ytimg.com/vi/vAWdSMXwNnA/maxresdefault.jpg'
+rctf_gemini_video.duration_seconds ||= 740
+rctf_gemini_video.view_count ||= 7585
+rctf_gemini_video.published_at ||= Time.utc(2026, 11, 15, 7, 36, 9)
+rctf_gemini_video.description ||= <<~DESC.strip
+  เคยไหมครับ? สั่งงาน Google Gemini ด้วยประโยคสั้นๆ แล้วได้คำตอบกว้างๆ ไม่ตรงใจ ครั้นจะมานั่งเขียน Prompt ยาวๆ ตามโครงสร้าง R-C-T-F (Role, Context, Task, Format) ทุกครั้งก็เสียเวลาและคิดไม่ออกว่าจะเรียงยังไงดี
+
+  🚀 สนใจจ้างทำระบบ Web App + AI & n8n Automation เฉพาะทางสำหรับธุรกิจ (ปรึกษาฟรี):
+  👉 https://fastwork.co/user/notcis07/ai-automation-53508938?source=seller-center_my-service_share-link
+
+  ในคลิปนี้เราจะมาปูพื้นฐานการใช้ Google Gemini สำหรับมือใหม่แบบจับมือทำ Step-by-Step ตั้งแต่การเปรียบเทียบผลลัพธ์จริง ไปจนถึงการสร้าง Skill (Custom Gem) ชื่อว่า "rctf-prompt-enhancer" ที่ทำหน้าที่เป็น "ผู้ช่วยอัปเกรดคำสั่ง" เปลี่ยนประโยคสั้นๆ ของคุณให้กลายเป็น Prompt โครงสร้าง R-C-T-F ที่สมบูรณ์แบบ พร้อมนำไปรันใช้งานต่อได้ทันที!
+
+  00:00 - บทนำ เปลี่ยนวิธีสั่ง AI จากชวนคุยสู่การบรีฟงานอย่างมืออาชีพ
+  00:42 - ปัญหาของการพิมพ์ Prompt แบบทั่วไป vs ประโยชน์ของ Advance Prompt
+  01:04 - ถอดรหัสสูตรลับ RCTF 4 เสาหลัก (Role, Context, Task, Format)
+  02:14 - ทดสอบเขียน Prompt แบบธรรมดาใน Google Gemini (ผลลัพธ์ทั่วไป)
+  03:02 - ทดสอบเขียน Advance Prompt ตามสูตร RCTF (พร้อม Constraints ข้อห้าม)
+  04:39 - เปรียบเทียบผลลัพธ์: Prompt ธรรมดา vs Advance Prompt
+  06:40 - ทางลัดไม่ต้องเขียนเอง แนะนำการใช้ Custom Skill เปลี่ยนคำสั่งสั้นเป็นมือโปร
+  07:10 - ทดสอบพิมพ์คำสั่งสั้นลงใน Skill แล้วให้สร้าง Advance Prompt อัตโนมัติ
+  08:33 - วิธีปรับแต่งค่าตัวแปรใน Prompt Template (กลุ่มเป้าหมาย, โปรโมชัน, ลิงก์)
+  09:28 - นำ Advance Prompt มาร่างอีเมลขายคอร์สจริง พร้อมเลือก Hook โดนใจ
+  10:24 - ผลลัพธ์ร่างอีเมลฉบับสมบูรณ์ที่จับ Pain Point คนทำงานออฟฟิศ
+  11:23 - สรุปภาพรวม Workflow และประโยชน์ของการใช้สูตร RCTF ร่วมกับ Skill
+
+  ---
+  #GoogleGemini #สอนAI #PromptEngineering #RCTF #GeminiPro #มือใหม่หัดใช้AI #ทักษะAI #CustomGems #AIสำหรับคนทำงาน #Productivity
+DESC
+rctf_gemini_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The RCTF Framework',
+    timestamp_seconds: 64,
+    content: <<~'CONTENT_1'.strip,
+Role (R): who the AI is — e.g. CTO, tech consultant, senior content creator.
+Context (C): the background — what the company sells, the current situation, the problem, and who the end audience is.
+Task (T): the action verb — what you want done (e.g. extract three risk factors and calculate a reserve).
+Format (F): the output — comparison table, bullets, JSON, markdown, max 150 words, etc.
+CONTENT_1
+    notes: 'RCTF = Role, Context, Task, Format. A vague prompt makes the AI guess the context and needs 4-5 rounds to get it right; a fully briefed advanced prompt hits the target in one shot and saves roughly 80% of time and tokens. Add Constraints (things to avoid) for the best results.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Basic Prompt (Baseline)',
+    timestamp_seconds: 134,
+    content: 'ช่วยเขียนอีเมลแนะนำคอร์ส Gemini สำหรับผู้เริ่มต้นให้ลูกค้าหน่อย',
+    notes: 'A normal, vague prompt ("help write an email recommending the Gemini course for beginners to a customer"). Gemini drafts a generic email and you fill in the customer name and blanks yourself; the result is plain and lacks a hook.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Advanced RCTF Prompt',
+    timestamp_seconds: 185,
+    content: <<~'CONTENT_3'.strip,
+Role: คุณคือที่ปรึกษาด้านการพัฒนาดิจิทัลและผู้เชี่ยวชาญการสื่อสารกับคนออฟฟิศ น้ำเสียงสุภาพ
+Context: ฉันต้องการส่งอีเมลแนะนำคอร์สเรียนออนไลน์สดแบบตัวต่อตัว "ปลดล็อก Gemini บนเบราว์เซอร์สำหรับผู้เริ่มต้น" ระยะเวลาเรียน 2.5 ชั่วโมง กลุ่มเป้าหมายคือพนักงานออฟฟิศที่สมัคร Gemini Pro แล้วแต่ยังใช้ไม่คุ้ม
+Task: ช่วยร่างอีเมลเพื่อกระตุ้นให้ลูกค้าสนใจตอบกลับมาจองเรียนกับเรา สรุป 4 สิ่งสำคัญหลังจบคลาส ชูจุดเด่นเรียนออนไลน์ตัวต่อตัว มีเอกสารประกอบ และปิดท้ายด้วยการชวนจอง
+Format: เสนอหัวข้ออีเมล 3 ทางเลือก (เน้นแก้ปัญหา / เน้นประหยัดเวลา / แบบกระชับ) เนื้อหาอีเมลยาว 150-180 คำ
+Constraints: ห้ามใช้ภาษาขายตรงที่ดูยัดเยียดหรือโฆษณาเกินจริง ห้ามใช้ศัพท์ที่เข้าใจยาก
+CONTENT_3
+    notes: 'Same request as the basic prompt but fully briefed with Role, Context, Task, Format, plus Constraints. One shot produces a punchy hook ("สมัคร Gemini Pro แล้วแต่ยังใช้ไม่คุ้มใช่ไหม") instead of a plain, generic email.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Expand a Short Prompt with the rctf-prompt-enhancer Skill',
+    timestamp_seconds: 437,
+    content: 'ช่วยเขียนอีเมลแนะนำคอร์ส Gemini สำหรับผู้เริ่มต้นให้ลูกค้าหน่อย',
+    notes: 'Create or select the custom Skill "rctf-prompt-enhancer" (a Custom Gem). Send the same short prompt and the skill rewrites it into a full advanced RCTF prompt (Role, Context, Task, Format, Constraints) automatically — no need to master prompt engineering yourself.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Customize the Generated Prompt',
+    timestamp_seconds: 520,
+    content: <<~'CONTENT_5'.strip,
+กลุ่มเป้าหมาย: [ระบุกลุ่มเป้าหมาย]
+จุดเด่น: [ระบุ 2-3 จุดเด่น]
+โปรโมชั่น: [ราคา/ส่วนลด/จำนวนสิทธิ์/วันหมดเขต]
+ลิงก์: [URL]
+CONTENT_5
+    notes: 'Edit the variables in the generated prompt template to match your own course: target audience, 2-3 highlights, promotion (price/discount/limited slots/deadline), and link.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Draft the Email from the Expanded Prompt',
+    timestamp_seconds: 558,
+    content: 'ช่วยร่างเป็นอีเมลพร้อมส่งจาก Prompt ด้านบน',
+    notes: 'Paste the customized advanced prompt back into a new chat and ask it to draft the email. Pick one of the 3 subject-line hooks (problem-focused, time-saving, concise), then copy the body into Gmail.'
+  }
+].each do |attrs|
+  prompt = rctf_gemini_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Taelo Kim (@TaeloKim)
+taelo_channel = Channel.where('LOWER(handle) = ?', '@taelokim').first ||
+                Channel.find_by(youtube_channel_id: 'UC_DpDqm8PcWmvOWZhUWVBPg')
+
+if taelo_channel.nil?
+  taelo_channel = Channel.new(
+    handle: '@TaeloKim',
+    name: 'Taelo Kim',
+    youtube_channel_id: 'UC_DpDqm8PcWmvOWZhUWVBPg',
+    url: 'https://www.youtube.com/@TaeloKim',
+    description: <<~TEXT.strip
+      I run my life and my businesses on AI. This channel is the screen recording. Every week I build a real AI system on camera with Claude Code, Codex and AI agents, then hand you the exact setup: the skills, the prompts, the files. Free community + every build: skool.com/ai-movers-1936
+    TEXT
+  )
+  if sync_youtube
+    taelo_channel_result = Youtube::ChannelFetcher.call('UC_DpDqm8PcWmvOWZhUWVBPg')
+    taelo_channel.apply_youtube_data(taelo_channel_result.data, overwrite: true) if taelo_channel_result.success?
+  end
+  taelo_channel.save!
+  puts "Seeded Channel: #{taelo_channel.handle} (#{taelo_channel.name})"
+end
+
+# Video: Google Antigravity Just Dropped 10 MASSIVE Features (Master in 6 mins) (uKpYdD-GiRU)
+puts 'Seeding Taelo Kim Antigravity 10 features video...'
+taelo_antigravity_video = Video.find_or_initialize_by(youtube_video_id: 'uKpYdD-GiRU')
+taelo_antigravity_video.channel ||= taelo_channel
+taelo_antigravity_video.category ||= antigravity_category
+taelo_antigravity_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  taelo_antigravity_result = Youtube::VideoFetcher.call('uKpYdD-GiRU')
+  if taelo_antigravity_result.success?
+    taelo_antigravity_video.apply_youtube_data(taelo_antigravity_result.data, overwrite: true)
+    taelo_antigravity_video.channel ||= taelo_channel
+    taelo_antigravity_video.category ||= antigravity_category
+    taelo_antigravity_video.save!
+    puts "Synced Video live from YouTube: #{taelo_antigravity_video.title} (#{taelo_antigravity_video.formatted_duration}, #{taelo_antigravity_video.view_count} views)"
+  end
+end
+
+taelo_antigravity_video.title = taelo_antigravity_video.title.presence || 'Google Antigravity Just Dropped 10 MASSIVE Features (Master in 6 mins)'
+taelo_antigravity_video.url = taelo_antigravity_video.url.presence || 'https://www.youtube.com/watch?v=uKpYdD-GiRU'
+taelo_antigravity_video.thumbnail_url ||= 'https://i.ytimg.com/vi/uKpYdD-GiRU/maxresdefault.jpg'
+taelo_antigravity_video.duration_seconds ||= 345
+taelo_antigravity_video.view_count ||= 450
+taelo_antigravity_video.published_at ||= Time.utc(2026, 12, 1, 16, 6, 46)
+taelo_antigravity_video.description ||= <<~DESC.strip
+  Google Antigravity just got 10 big features, and I tested every one on my real channel work: /swarm AI agent teams, moving 75 Claude Code skills and tools over in one prompt, plugins, a built-in browser, two-way voice, phone remote control, and what you get on the free plan vs the $20 plan.
+
+  FREE: the package I used to move my Claude Code skills into Antigravity. Drop your email and I'll send it: https://taeloai.com/prompts/?ref=yt-antigravity#antigravity-migration
+
+  If you're coming from Claude Code or Codex, you don't start over. One prompt scans your folders read-only and wraps your skills into a single plugin you can toggle. Edit a skill in Claude Code and Antigravity picks up the change.
+
+  CHAPTERS
+  0:00 10 Antigravity features in 6 minutes
+  0:13 1. /swarm: a team of AI agents in one prompt
+  1:14 2. /grill-me: answer questions before it builds
+  1:39 3. Move your Claude Code skills in one prompt
+  2:20 Why I leave Turbo on
+  2:47 4. Gmail, Docs, Sheets and Slides plugins
+  3:12 5-6. Generative UI + side-panel browser
+  3:29 7. Gemini Live two-way voice
+  3:44 8-9. Phone remote control + /automation
+  4:14 10. Free plan vs $20 plan
+  4:53 3 mistakes that make Antigravity feel broken
+  5:24 Free migration package
+
+  LINKS Free Community: https://www.skool.com/ai-movers-1936
+  Google Antigravity: https://antigravity.google
+  X: https://x.com/taelo_kim
+  Instagram: https://instagram.com/taelokim_
+
+  #antigravity #claudecode #gemini
+DESC
+taelo_antigravity_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Run an Agent Swarm with /swarm',
+    timestamp_seconds: 16,
+    content: "/swarm Build and fact-check a go-to-market plan for [product]. Use a product analyst, market researcher, growth marketer, strategy consultant, and a verifier, and have them check each other's work.",
+    notes: 'Feature 1. /swarm spins up a team of agents that research, build, and fact-check each other in parallel (the demo runs five). Open the swarm panel to see who is active or sleeping and to open any worker\'s chat. Works on the $20 Google AI Pro plan; Neon is cheap, so Turbo/Neon High is fine.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Clarify the Brief with /grill-me',
+    timestamp_seconds: 75,
+    content: '/grill-me',
+    notes: 'Feature 2. Run this before a swarm so Antigravity asks one clarifying question at a time (e.g. "target market: Korea?"). Correct any off-base recommendation before the agents start, so the swarm does not build on the wrong assumptions.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Migrate Claude Code Skills in One Prompt',
+    timestamp_seconds: 110,
+    content: 'Scan my Claude Code and Codex folders read-only and wrap all my skills and tools into a single toggleable plugin in Antigravity.',
+    notes: 'Feature 3. One prompt migrates ~75 skills and tools — no rebuild. The scan is read-only, and editing a skill in Claude Code updates Antigravity live. The demo also skimmed 1 hook, 11 plugins, and old chat history (regrab the package if needed).'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Leave Turbo On',
+    timestamp_seconds: 141,
+    content: 'Leave Turbo on so sessions run without stopping to confirm every step.',
+    notes: 'Taelo trusts Gemini, Claude, and Codex and leaves everything on Turbo so he never comes back to a session stuck on the first confirmation question. Auto is a reasonable safe default if you prefer to approve each step.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Connect Workspace and Match Sponsor Emails',
+    timestamp_seconds: 168,
+    content: 'Read my local YouTube Studio CSV and match it against sponsor emails in Gmail, then draft replies. Do not send anything without my approval.',
+    notes: 'Feature 4. Enable the first-party Gmail, Docs, Slides, and Sheets plugins with one toggle — no Cloud console or API keys. One chat reads the CSV and matches sponsor emails; it stops for approval before anything sends.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Browse Competitors in the Side Panel',
+    timestamp_seconds: 203,
+    content: 'Open these competitor channels in the side-panel browser and summarize what each one is doing.',
+    notes: 'Features 5-6. Antigravity renders real UIs inside chat (that is how the swarm board is built), and the side-panel browser shows every click beside the chat. At a login screen it hands control back to you.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Schedule Recurring Work with /automation',
+    timestamp_seconds: 248,
+    content: "/automation Every Monday at 9am, summarize last week's YouTube Studio numbers from my CSV and email me the report.",
+    notes: 'Feature 9. /automation builds a scheduler sidecar for recurring work; the lower Hydrogen model can run it, so you do not need Neon. Pair it with phone remote control (add to home screen on iOS) to steer runs while away from your computer.'
+  }
+].each do |attrs|
+  prompt = taelo_antigravity_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Howfinity (@Howfinity)
+howfinity_channel = Channel.where('LOWER(handle) = ?', '@howfinity').first ||
+                    Channel.find_by(youtube_channel_id: 'UCrSvDunJEc1CME4-KvhW_3Q')
+
+if howfinity_channel.nil?
+  howfinity_channel = Channel.new(
+    handle: '@Howfinity',
+    name: 'Howfinity',
+    youtube_channel_id: 'UCrSvDunJEc1CME4-KvhW_3Q',
+    url: 'https://www.youtube.com/@Howfinity',
+    description: 'We cut through the tech and AI noise with simple, straight-to-the-point tutorials. No fluff, just the good stuff to get you from confused to confident.'
+  )
+  if sync_youtube
+    howfinity_channel_result = Youtube::ChannelFetcher.call('UCrSvDunJEc1CME4-KvhW_3Q')
+    howfinity_channel.apply_youtube_data(howfinity_channel_result.data, overwrite: true) if howfinity_channel_result.success?
+  end
+  howfinity_channel.save!
+  puts "Seeded Channel: #{howfinity_channel.handle} (#{howfinity_channel.name})"
+end
+
+# Video: How to Use Gemini in 2026 (jlgasOAUBwc)
+puts 'Seeding Howfinity How to Use Gemini video...'
+howfinity_gemini_video = Video.find_or_initialize_by(youtube_video_id: 'jlgasOAUBwc')
+howfinity_gemini_video.channel ||= howfinity_channel
+howfinity_gemini_video.category ||= ai_studio_category
+howfinity_gemini_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  howfinity_gemini_result = Youtube::VideoFetcher.call('jlgasOAUBwc')
+  if howfinity_gemini_result.success?
+    howfinity_gemini_video.apply_youtube_data(howfinity_gemini_result.data, overwrite: true)
+    howfinity_gemini_video.channel ||= howfinity_channel
+    howfinity_gemini_video.category ||= ai_studio_category
+    howfinity_gemini_video.save!
+    puts "Synced Video live from YouTube: #{howfinity_gemini_video.title} (#{howfinity_gemini_video.formatted_duration}, #{howfinity_gemini_video.view_count} views)"
+  end
+end
+
+howfinity_gemini_video.title = howfinity_gemini_video.title.presence || 'How to Use Gemini in 2026'
+howfinity_gemini_video.url = howfinity_gemini_video.url.presence || 'https://www.youtube.com/watch?v=jlgasOAUBwc'
+howfinity_gemini_video.thumbnail_url ||= 'https://i.ytimg.com/vi/jlgasOAUBwc/maxresdefault.jpg'
+howfinity_gemini_video.duration_seconds ||= 866
+howfinity_gemini_video.view_count ||= 18_370
+howfinity_gemini_video.published_at ||= Time.utc(2026, 11, 4, 18, 34, 1)
+howfinity_gemini_video.description ||= <<~DESC.strip
+  Transform Your Work With Gemini: https://clickhubspot.com/i0bv
+
+  Learn how to use Gemini for work in this step by step Gemini tutorial for beginners, from your first prompt to handing off real tasks.
+
+  I start with a simple prompt formula, task, details, format, that gets you a usable answer the first time.
+
+  Then I set up a Gemini notebook, so every chat already knows your files and your instructions.
+
+  You'll see Deep Research write a full report with sources, and Canvas build a working quote calculator without any code.
+
+  I also create a Gemini skill that follows your rules in every chat, which is what replaces Gems.
+
+  And I connect Gmail and Google Calendar, then use Task mode to draft email replies with open times on a schedule.
+DESC
+howfinity_gemini_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Follow-Up Email with Task, Details, Format',
+    timestamp_seconds: 200,
+    content: 'Write a short, friendly follow-up email to a homeowner after sending them an estimate. Ask if she has any questions, mention that we have an opening next week, and keep it under 120 words.',
+    notes: 'The everyday prompt formula: task (write a short friendly follow-up email) + details (homeowner, estimate, your business) + format (ask about questions, mention next-week opening, under 120 words). Telling it how the answer should come back is what gets a usable result the first time.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Make It More Casual',
+    timestamp_seconds: 230,
+    content: 'Make it a little more casual.',
+    notes: 'A quick follow-up to adjust tone without re-explaining the whole request.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Notebook Instructions',
+    timestamp_seconds: 306,
+    content: <<~'CONTENT_3'.strip,
+We are [company name]. We do [what you do]. The sources contain [describe your files and websites]. When I ask a question, respond with [the format you want, e.g. a brief bulleted summary].
+CONTENT_3
+    notes: 'Put this in a Gemini notebook\'s settings so every chat in that notebook already knows your business, your sources, and your preferred response style. Notebooks fix having to re-upload files and repeat context in every new chat; add sources from Google Drive, your computer, or websites.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Run Deep Research for a Comparison Report',
+    timestamp_seconds: 379,
+    content: 'Find me three popular estimating software tools for a roofing company and compare them side by side in a table, with pricing, best-fit company size, and key strengths.',
+    notes: 'Use + > More tools > Deep research. It shows its plan first, then spends 5-10 minutes across hundreds of sources and returns a full report with a source list. You can turn the report into an infographic, an audio overview (AI podcast), or a web page, and share or export it.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Build a Quote Calculator in Canvas',
+    timestamp_seconds: 473,
+    content: 'Build a quote calculator for a roofing company. Let me enter roof size, pitch, material, and labor, and calculate a total estimate. Add buttons to copy the estimate and save it as a PDF.',
+    notes: 'Use + > Canvas. Canvas builds interactive mini apps and tools inside Gemini without code, and Share & export creates a link so your whole team can use it.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Create an Estimate Follow-Up Skill',
+    timestamp_seconds: 573,
+    content: 'Create a skill that writes estimate follow-up emails for my roofing company. Keep it under 100 words.',
+    notes: 'Settings > Skills > Create > with Gemini. Skills (which replace Gems) are instructions saved once and applied automatically in any relevant chat. You can keep 50-70+ skills and Gemini picks the right one; edit with Gemini, download, or share with teammates.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Draft Replies with Task Mode',
+    timestamp_seconds: 685,
+    content: "Find this week's roof inspection requests from my Gmail, and for each one, check my calendar and find two open one-hour slots this week.",
+    notes: 'Task mode requires a paid plan and a personal Google account. First connect Google Workspace under Settings > Connectors so Gemini can read Gmail and Calendar. Task mode drafts the replies directly inside your Gmail with the available times, ready to send.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Use Argon + High Thinking for Complex Work',
+    timestamp_seconds: 794,
+    content: 'Switch the model to Argon and set thinking to High for complex builds or big CSV analysis.',
+    notes: 'Flash gives fast everyday answers. For budget calculators or analyzing a CSV with lots of numbers, pick Argon (the Gemini 4 model) and raise thinking to high for a slower but much better answer.'
+  }
+].each do |attrs|
+  prompt = howfinity_gemini_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: AI With Shane (@AIWithShane)
+shane_channel = Channel.where('LOWER(handle) = ?', '@aiwithshane').first ||
+                Channel.find_by(youtube_channel_id: 'UC06rnBjyqAUnMXAArtV3a5A')
+
+if shane_channel.nil?
+  shane_channel = Channel.new(
+    handle: '@AIWithShane',
+    name: 'AI With Shane',
+    youtube_channel_id: 'UC06rnBjyqAUnMXAArtV3a5A',
+    url: 'https://www.youtube.com/@AIWithShane',
+    description: 'Helping you to find the best AI niches and tools, all in one place.'
+  )
+  if sync_youtube
+    shane_channel_result = Youtube::ChannelFetcher.call('UC06rnBjyqAUnMXAArtV3a5A')
+    shane_channel.apply_youtube_data(shane_channel_result.data, overwrite: true) if shane_channel_result.success?
+  end
+  shane_channel.save!
+  puts "Seeded Channel: #{shane_channel.handle} (#{shane_channel.name})"
+end
+
+# Video: I Made Viral Cinematic Map Documentary Videos (FREE Skill File + Gemini 4 Neon) (wLhwH660pu0)
+puts 'Seeding AI With Shane cinematic map documentary video...'
+shane_map_doc_video = Video.find_or_initialize_by(youtube_video_id: 'wLhwH660pu0')
+shane_map_doc_video.channel ||= shane_channel
+shane_map_doc_video.category ||= ai_studio_category
+shane_map_doc_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  shane_map_doc_result = Youtube::VideoFetcher.call('wLhwH660pu0')
+  if shane_map_doc_result.success?
+    shane_map_doc_video.apply_youtube_data(shane_map_doc_result.data, overwrite: true)
+    shane_map_doc_video.channel ||= shane_channel
+    shane_map_doc_video.category ||= ai_studio_category
+    shane_map_doc_video.save!
+    puts "Synced Video live from YouTube: #{shane_map_doc_video.title} (#{shane_map_doc_video.formatted_duration}, #{shane_map_doc_video.view_count} views)"
+  end
+end
+
+shane_map_doc_video.title = shane_map_doc_video.title.presence || 'I Made Viral Cinematic Map Documentary Videos (FREE Skill File + Gemini 4 Neon)'
+shane_map_doc_video.url = shane_map_doc_video.url.presence || 'https://www.youtube.com/watch?v=wLhwH660pu0'
+shane_map_doc_video.thumbnail_url ||= 'https://i.ytimg.com/vi/wLhwH660pu0/maxresdefault.jpg'
+shane_map_doc_video.duration_seconds ||= 347
+shane_map_doc_video.view_count ||= 17_606
+shane_map_doc_video.published_at ||= Time.utc(2026, 12, 6, 16, 48, 7)
+shane_map_doc_video.description ||= <<~DESC.strip
+  #documentary #aianimation #history
+
+  Cinematic map documentary videos are taking off on YouTube right now, with brand new channels already pulling in millions of views. A moving map, shifting borders, and empires rising and falling make these videos so engaging that people forget to scroll past. In this video, you're going to learn the exact step-by-step process to create your own using just one skill file and Gemini 4 Neon. No animation skills and no Claude Code needed.
+
+  What you'll learn:
+  - How to set up Gemini's Task mode with the Gemini 4 Neon model
+  - How to install a skill file and get engaging map documentary topics
+  - How to pick a topic and video duration
+  - How to get a fully researched voiceover script
+  - How to create a voiceover with ElevenLabs
+  - How to render and download your final map documentary video
+  - How to create unlimited videos by repeating the same process
+
+  Skill File Used: https://drive.google.com/drive/folders/1QHltkSWvAPaLibKxbdAsiui9a_XeU3nE
+
+  Tools used: Google Gemini (Gemini 4 Neon, Task mode) and ElevenLabs.
+DESC
+shane_map_doc_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Load the Map Documentary Skill File',
+    timestamp_seconds: 119,
+    content: 'use this skill file',
+    notes: 'Download the free skill file from the description, open Gemini, switch Chat to Task mode, select the deeper analysis Gemini 4 Neon model, click + and upload the skill file, then send this. Gemini analyzes the skill and returns 10 engaging cinematic map documentary topic ideas.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Pick a Topic That Stops the Scroll',
+    timestamp_seconds: 158,
+    content: 'The Mughal Empire on the map.',
+    notes: 'Choose a topic from the 10 ideas that would make you stop if you saw it as a video title, or ask for more ideas or type your own. Paste the full topic into the chat and send.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Choose the Video Duration',
+    timestamp_seconds: 172,
+    content: '1 minute 30 seconds',
+    notes: 'Gemini asks for a target duration. Pick one of its options or enter a custom length. It then researches the topic and drafts the complete voiceover script in chat.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 199,
+    content: <<~'CONTENT_4'.strip,
+Paste the Gemini voiceover script into ElevenLabs, choose a calm, deep documentary-style voice with a suitable model and settings, then click Generate and download the finished MP3.
+CONTENT_4
+    notes: 'The voice has a big effect on how the final video feels. A calm, deep voice usually works best for this documentary style. Return to Gemini and upload the MP3 when it is downloaded.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Render the Final MP4 Video',
+    timestamp_seconds: 227,
+    content: 'here is the voiceover, render the video now',
+    notes: 'Upload the ElevenLabs voiceover and send this. Gemini builds the final MP4, handling the map visuals, camera movement, and voiceover timing. Download the finished video when it appears in chat; repeat the same process for unlimited videos.'
+  }
+].each do |attrs|
+  prompt = shane_map_doc_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Make Viral Stickman Horror Story Videos Using Gemini 4 Neon & FREE Skill File (92UWjrft0PM)
+puts 'Seeding AI With Shane stickman horror video...'
+shane_stickman_video = Video.find_or_initialize_by(youtube_video_id: '92UWjrft0PM')
+shane_stickman_video.channel ||= shane_channel
+shane_stickman_video.category ||= ai_studio_category
+shane_stickman_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  shane_stickman_result = Youtube::VideoFetcher.call('92UWjrft0PM')
+  if shane_stickman_result.success?
+    shane_stickman_video.apply_youtube_data(shane_stickman_result.data, overwrite: true)
+    shane_stickman_video.channel ||= shane_channel
+    shane_stickman_video.category ||= ai_studio_category
+    shane_stickman_video.save!
+    puts "Synced Video live from YouTube: #{shane_stickman_video.title} (#{shane_stickman_video.formatted_duration}, #{shane_stickman_video.view_count} views)"
+  end
+end
+
+shane_stickman_video.title = shane_stickman_video.title.presence || 'Make Viral Stickman Horror Story Videos Using Gemini 4 Neon & FREE Skill File'
+shane_stickman_video.url = shane_stickman_video.url.presence || 'https://www.youtube.com/watch?v=92UWjrft0PM'
+shane_stickman_video.thumbnail_url ||= 'https://i.ytimg.com/vi/92UWjrft0PM/maxresdefault.jpg'
+shane_stickman_video.duration_seconds ||= 347
+shane_stickman_video.view_count ||= 1_506
+shane_stickman_video.published_at ||= Time.utc(2026, 12, 8, 16, 29, 25)
+shane_stickman_video.description ||= <<~DESC.strip
+  #aianimation #stickmanhorror #stickfigure
+
+  Stickman horror story videos are taking off on YouTube right now, mixing 2D characters with a 3D environment so it feels like a horror movie and a stickman animation at the same time. In this video, you're going to learn the exact step-by-step process to create your own using just one skill file and Gemini 4 Neon. No animation skills needed, and the whole video comes together in just a couple of minutes.
+
+  What you'll learn:
+  - How to set up Gemini's Task mode with the Gemini 4 Neon model
+  - How to install a skill file and get fresh, clickbait-style horror topic ideas
+  - How to pick a topic and video duration
+  - How to clean up your script so it's ready for a professional voiceover
+  - How to create a voiceover with ElevenLabs
+  - How to render and download your final stickman horror video
+  - How to create unlimited videos by repeating the same process
+
+  Skill File: https://drive.google.com/drive/folders/1FXMyVPT1KRwPElslQq_1Cqa5j5ACw_eW
+
+  Tools used: Google Gemini (Gemini 4 Neon, Task mode) and ElevenLabs.
+DESC
+shane_stickman_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Load the Stickman Horror Skill File',
+    timestamp_seconds: 106,
+    content: 'use this skill file',
+    notes: 'Download the free stickman horror skill file from the description, open Gemini, switch Chat to Task mode, select the deeper analysis Gemini 4 Neon model, click + and upload the skill file, then send this. Gemini analyzes the skill and returns fresh, original viral horror topic ideas in clickbait style.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Pick a Horror Topic',
+    timestamp_seconds: 145,
+    content: '9:30 teenagers vanished inside an abandoned mansion.',
+    notes: 'Choose the topic you would stop and click on if you saw it as a video title. Copy the full topic into the chat and send. Gemini handles the research so the story and facts hold up.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Choose the Video Duration',
+    timestamp_seconds: 158,
+    content: '45 seconds',
+    notes: 'Pick one of the offered durations or enter a custom length. Gemini researches the topic and drafts the complete voiceover script in chat, with pauses marked.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Clean Up the Voiceover Script',
+    timestamp_seconds: 195,
+    content: 'provide me the voiceover script with only the pauses and words that need to be spoken so it looks like a professional voiceover.',
+    notes: 'The draft script marks pauses but also includes words you do not want spoken. This prompt returns a clean, copy-ready version, which makes the final voiceover sound noticeably more professional.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 213,
+    content: <<~'CONTENT_5'.strip,
+Paste the cleaned Gemini script into ElevenLabs, choose a deeper, slower horror-style voice with a suitable model and settings, then click Generate and download the finished MP3.
+CONTENT_5
+    notes: 'Voice choice has a big effect on the mood. A deeper, slower voice usually works best for horror. Return to Gemini and upload the MP3 when it is downloaded.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Render the Final Stickman Horror Video',
+    timestamp_seconds: 238,
+    content: 'here is the voiceover. Render the video now.',
+    notes: 'Upload the ElevenLabs voiceover and send this. Gemini builds the final video, handling the 2D characters, 3D environment, and voiceover timing. Download the finished video when it appears in chat; repeat the same process for unlimited videos.'
+  }
+].each do |attrs|
+  prompt = shane_stickman_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: AI with Surya (@suryakunju)
+surya_channel = Channel.where('LOWER(handle) = ?', '@suryakunju').first ||
+                Channel.find_by(youtube_channel_id: 'UCz80JEs56coMRDd5OzYe_lw')
+
+if surya_channel.nil?
+  surya_channel = Channel.new(
+    handle: '@suryakunju',
+    name: 'AI with Surya',
+    youtube_channel_id: 'UCz80JEs56coMRDd5OzYe_lw',
+    url: 'https://www.youtube.com/@suryakunju',
+    description: 'Hands-on breakdowns of the newest AI models, agents, and tools the day they drop, for business leaders, product managers, and builders who want results, not theory.'
+  )
+  if sync_youtube
+    surya_channel_result = Youtube::ChannelFetcher.call('UCz80JEs56coMRDd5OzYe_lw')
+    surya_channel.apply_youtube_data(surya_channel_result.data, overwrite: true) if surya_channel_result.success?
+  end
+  surya_channel.save!
+  puts "Seeded Channel: #{surya_channel.handle} (#{surya_channel.name})"
+end
+
+# Video: Google Nano Banana 3 Is Here: 11 Things I Tested (Layers, Eraser, 8K) (FQEPC61ejco)
+puts 'Seeding AI with Surya Nano Banana 3 video...'
+surya_nano_banana_video = Video.find_or_initialize_by(youtube_video_id: 'FQEPC61ejco')
+surya_nano_banana_video.channel ||= surya_channel
+surya_nano_banana_video.category ||= nano_banana_category
+surya_nano_banana_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  surya_nano_banana_result = Youtube::VideoFetcher.call('FQEPC61ejco')
+  if surya_nano_banana_result.success?
+    surya_nano_banana_video.apply_youtube_data(surya_nano_banana_result.data, overwrite: true)
+    surya_nano_banana_video.channel ||= surya_channel
+    surya_nano_banana_video.category ||= nano_banana_category
+    surya_nano_banana_video.save!
+    puts "Synced Video live from YouTube: #{surya_nano_banana_video.title} (#{surya_nano_banana_video.formatted_duration}, #{surya_nano_banana_video.view_count} views)"
+  end
+end
+
+surya_nano_banana_video.title = surya_nano_banana_video.title.presence || 'Google Nano Banana 3 Is Here: 11 Things I Tested (Layers, Eraser, 8K)'
+surya_nano_banana_video.url = surya_nano_banana_video.url.presence || 'https://www.youtube.com/watch?v=FQEPC61ejco'
+surya_nano_banana_video.thumbnail_url ||= 'https://i.ytimg.com/vi/FQEPC61ejco/maxresdefault.jpg'
+surya_nano_banana_video.duration_seconds ||= 728
+surya_nano_banana_video.view_count ||= 4_959
+surya_nano_banana_video.published_at ||= Time.utc(2026, 12, 8, 21, 15, 41)
+surya_nano_banana_video.description ||= <<~DESC.strip
+  Google Nano Banana 3 is Google's new image model, and it can change one thing in a photo while everything else stays exactly the same. I tested all 11 new things on real photos, with the real business job behind each one.
+
+  In this video:
+  - Tap one thing in a photo and change only that (layers, eraser brush)
+  - Fix the text and the price on a poster without redoing the design
+  - Clean cut-outs on a transparent background
+  - 4K vs 8K side by side
+  - Brand style with exact hex colours, and the same ad in Hindi, Spanish and Tamil
+  - Nano Banana 2.1 vs 3: same photo, same 10 edits. 2.1 changed about 10% of the picture per edit, Nano Banana 3 about 4%
+  - Where to get it and what it costs (about 3 cents a normal image in AI Studio, about 34 cents at 8K)
+
+  Prompts from this video: https://github.com/suryakunju/ai-with-surya
+
+  #NanoBanana3 #GoogleGemini #AIImageEditing
+DESC
+surya_nano_banana_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Tap a Layer and Change Only It',
+    timestamp_seconds: 102,
+    content: 'make it navy blue',
+    notes: 'In the Gemini app, tap the object first so it is outlined edge to edge, then send the edit. Same demo also uses "make it dark green velvet" on the chair and "make them yellow" on the tulips; the face, lamp, and books stay untouched across all three edits.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Split a Poster into Editable Layers',
+    timestamp_seconds: 166,
+    content: 'Split this poster into separate layers: the background, the sofa, the floor lamp, the price and the title lettering. Keep every layer at its original position and size; do not re-center, enlarge or crop anything.',
+    notes: 'Google AI Studio / Nano Banana 3. Compared with circling an area, the model now finds object edges itself and even fills in what was hidden behind each piece, so moving something leaves no hole.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Run the Nano Banana 2.1 vs 3 Drift Test',
+    timestamp_seconds: 228,
+    content: 'Apply the same 10 edits in a row to the same photo on both Nano Banana 2.1 and Nano Banana 3, and after each edit highlight every pixel that changed.',
+    notes: 'Result from the video: 2.1 changed about 10% of the picture per edit, Nano Banana 3 about 4%. At step eight it was 63% vs 14%, showing edits hold up over many turns.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Erase Clutter with the Eraser Brush',
+    timestamp_seconds: 283,
+    content: 'Brush over the clothes on the chair, the basket, and the moving boxes to remove them. Keep the same room, same window, and same light.',
+    notes: 'Use the adjustable eraser brush in the Gemini app. This turns a messy tenant photo into a listing photo you can post today.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Fix a Price While Keeping the Poster Design',
+    timestamp_seconds: 348,
+    content: 'change the price $12.99 to $9.99, same font, size and position',
+    notes: 'Tap the price first. Follow with "make the headline bold"; the text sits on its own layer, so the rest of the poster does not shift. Useful for shelf signs, sale posters, and menus that change weekly.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Clean Cut-Out on a Transparent Background',
+    timestamp_seconds: 380,
+    content: 'Extract only the handbag from this photo. Center it on the canvas with even transparent margins and preserve all fine details.',
+    notes: 'Returns a PNG with nothing behind it, keeping fine edges like hair, fur, leaves, and glass. Ideal for clean Amazon, Flipkart, or Etsy product images without paying for cut-outs.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Upscale to 8K',
+    timestamp_seconds: 410,
+    content: 'Upscale this image to 8K. Keep everything exactly the same, only add resolution and detail.',
+    notes: 'Nano Banana 3 replaces the old 4K ceiling. A wide 8K image is about 10,000 pixels across, for printed banners, trade-show stands, and billboards. In AI Studio an 8K image costs about 34 cents; a normal image is about 3 cents.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Color Every Object to Show Understanding',
+    timestamp_seconds: 451,
+    content: 'Color every object in this living room photo differently. Give each object its own color, edge to edge.',
+    notes: 'Demonstrates that the model understands the photo, not just generates it. It can also estimate depth and 3D surface shape. Google reports about 89% on precise object cut-outs vs 66% for the best prior tool, though specialist tools still win on exact distance measurement.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Recolor to an Exact Brand Hex Code',
+    timestamp_seconds: 510,
+    content: 'Recolor the handbag to exactly #1F4D3A',
+    notes: 'Save a mood board (deep green, terracotta, serif font) as a brand style, then type @Hayes Valley and ask for a flyer, sticker, and store sign to get three assets that look like one brand. Exact color and font carry through.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Translate an Ad Without Moving the Design',
+    timestamp_seconds: 562,
+    content: 'translate all the text in this ad into Hindi, keep the photo, the layout and the button exactly the same',
+    notes: 'Then repeat for Spanish and Tamil. Google lists Hindi and Spanish among its strongest languages, so have a native speaker check other languages before publishing.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Resize One Image into Every Format',
+    timestamp_seconds: 599,
+    content: 'turn this into a wide YouTube banner, keep the armchair exactly where it is and extend the room at the edges',
+    notes: 'Follow with "now make it a tall phone story". It adds new picture at the edges instead of stretching or cropping. Check the edges, because the new area can invent details.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Reference: Use a Ready-Made Style with @',
+    timestamp_seconds: 629,
+    content: 'Use @[style name] on this photo and create an invitation for a team event.',
+    notes: 'Ready-made styles in the Gemini app let non-prompt people get a polished look by tagging the style instead of writing a long prompt.'
+  },
+  {
+    position: 13,
+    prompt_type: 'text',
+    title: 'Make a 3D Avatar and a Waving GIF',
+    timestamp_seconds: 656,
+    content: 'turn me into a 3D avatar for my profile picture',
+    notes: 'Follow with "make a short looping GIF of me waving". Useful for welcome gifts, team-page avatars, and chat reactions. These are short loops, not videos; use Veo or Omni for real video.'
+  },
+  {
+    position: 14,
+    prompt_type: 'text',
+    title: 'Bonus: Turn a YouTube Video into a Poster',
+    timestamp_seconds: 677,
+    content: 'Turn this YouTube video into a poster or thumbnail: [paste YouTube link]',
+    notes: 'Nano Banana 2.1 could already do this; Nano Banana 3 keeps the workflow. Every image carries Google\'s hidden SynthID watermark, so anyone can check whether it was AI-generated.'
+  }
+].each do |attrs|
+  prompt = surya_nano_banana_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Paul J Lipsky (@PaulJLipsky)
+paullipsky_channel = Channel.where('LOWER(handle) = ?', '@paullipsky').first ||
+                     Channel.find_by(youtube_channel_id: 'UCmeU2DYiVy80wMBGZzEWnbw')
+
+if paullipsky_channel.nil?
+  paullipsky_channel = Channel.new(
+    handle: '@PaulJLipsky',
+    name: 'Paul J Lipsky',
+    youtube_channel_id: 'UCmeU2DYiVy80wMBGZzEWnbw',
+    url: 'https://www.youtube.com/@PaulJLipsky',
+    description: 'Cutting through the AI noise to find the tools that actually work for regular people, with hands-on reviews and tutorials.'
+  )
+  if sync_youtube
+    paullipsky_channel_result = Youtube::ChannelFetcher.call('UCmeU2DYiVy80wMBGZzEWnbw')
+    paullipsky_channel.apply_youtube_data(paullipsky_channel_result.data, overwrite: true) if paullipsky_channel_result.success?
+  end
+  paullipsky_channel.save!
+  puts "Seeded Channel: #{paullipsky_channel.handle} (#{paullipsky_channel.name})"
+end
+
+# Video: Nano Banana 3 Is Here (Fully Tested) (DJL4sFZQNUg)
+puts 'Seeding Paul J Lipsky Nano Banana 3 video...'
+paullipsky_nano_banana_video = Video.find_or_initialize_by(youtube_video_id: 'DJL4sFZQNUg')
+paullipsky_nano_banana_video.channel ||= paullipsky_channel
+paullipsky_nano_banana_video.category ||= nano_banana_category
+paullipsky_nano_banana_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  paullipsky_nano_banana_result = Youtube::VideoFetcher.call('DJL4sFZQNUg')
+  if paullipsky_nano_banana_result.success?
+    paullipsky_nano_banana_video.apply_youtube_data(paullipsky_nano_banana_result.data, overwrite: true)
+    paullipsky_nano_banana_video.channel ||= paullipsky_channel
+    paullipsky_nano_banana_video.category ||= nano_banana_category
+    paullipsky_nano_banana_video.save!
+    puts "Synced Video live from YouTube: #{paullipsky_nano_banana_video.title} (#{paullipsky_nano_banana_video.formatted_duration}, #{paullipsky_nano_banana_video.view_count} views)"
+  end
+end
+
+paullipsky_nano_banana_video.title = paullipsky_nano_banana_video.title.presence || 'Nano Banana 3 Is Here (Fully Tested)'
+paullipsky_nano_banana_video.url = paullipsky_nano_banana_video.url.presence || 'https://www.youtube.com/watch?v=DJL4sFZQNUg'
+paullipsky_nano_banana_video.thumbnail_url ||= 'https://i.ytimg.com/vi/DJL4sFZQNUg/maxresdefault.jpg'
+paullipsky_nano_banana_video.duration_seconds ||= 1106
+paullipsky_nano_banana_video.view_count ||= 123_601
+paullipsky_nano_banana_video.published_at ||= Time.utc(2026, 12, 8, 17, 2, 34)
+paullipsky_nano_banana_video.description ||= <<~DESC.strip
+  Nano Banana 3 is here. I've been testing Google's new image model for the past week alongside the redesigned image creation experience in Gemini. In this video I walk through the new style templates and editing tools, Google's AI Studio and API demos, and a blind test against Nano Banana Pro and Nano Banana 2.1.
+
+  0:00 Intro
+  0:32 New Gemini Image UI
+  0:59 Style Templates
+  3:29 Posters and Social Posts
+  3:59 Image Editing Tools
+  7:49 AI Studio, API Demos
+  9:07 3 vs Pro vs 2.1
+  16:35 Where it wins
+  17:50 Availability
+DESC
+paullipsky_nano_banana_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Transform a Photo with a Style Template',
+    timestamp_seconds: 69,
+    content: 'Apply the Bloom style to this photo.',
+    notes: 'In the Gemini app: Create image, pick a pre-built style (Bloom, Light Patterns, Mini Me, Direct Flash, etc.), upload a photo or describe an image, choose an aspect ratio (e.g. 9:6), and generate 2-3 outputs. Rerunning usually gives a better result than accepting the first one.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Change the Camera Angle',
+    timestamp_seconds: 174,
+    content: 'Change the camera angle to a low angle.',
+    notes: 'Useful on uploaded photos and template outputs. A high angle also works, and the result can look like a real photograph rather than an edit.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Make a Groovy Street-Style Product Poster',
+    timestamp_seconds: 215,
+    content: 'Create a groovy street-style poster using this product image of a pair of headphones.',
+    notes: 'Select the groovy street-style poster template, upload the product image, and submit. This is where the new model stands out for posters and social media posts.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Edit One Selected Element',
+    timestamp_seconds: 310,
+    content: 'red, black, and green fleece pullover with half zip',
+    notes: 'Click the uploaded image, then Select. Gemini scans the image and segments the man, fleece, shelves, mirror frame, pants, and sneakers. Pick an element, edit its text description, and submit; only that element changes and the face stays identical.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Change the Pants',
+    timestamp_seconds: 341,
+    content: 'these are white pants',
+    notes: 'Same select-an-element workflow. Repeated edits keep the consistency of everything else in the photo.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Change the Phone to Black',
+    timestamp_seconds: 365,
+    content: 'Change the white iPhone to a black one.',
+    notes: 'If an element was not auto-selected, click it directly in the image and describe the change. Works for objects Gemini did not list on the left.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Add a New Element',
+    timestamp_seconds: 379,
+    content: 'a cute small dog',
+    notes: 'There is no need to say "add"; describing the new object is enough. The rest of the scene, including the face, stays unchanged.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Use the Color Picker on an Element',
+    timestamp_seconds: 419,
+    content: 'Select the sweater and use the color picker to set it to a new color.',
+    notes: 'For color-only changes, some elements let you pick the new color directly with the color picker instead of typing a prompt.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Resize to a New Aspect Ratio',
+    timestamp_seconds: 431,
+    content: 'Resize this image to 9:16.',
+    notes: 'The resize tool in the left editing rail changes the aspect ratio of an uploaded or generated image.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Erase Unwanted Lines',
+    timestamp_seconds: 438,
+    content: 'Erase this line.',
+    notes: 'Use the eraser tool, make the brush bigger or smaller, brush over each unwanted line, then confirm; the background is filled in cleanly.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Restyle Any Image',
+    timestamp_seconds: 452,
+    content: 'Restyle this image in the Punk Comics style.',
+    notes: 'The restyle tool applies the pre-built styles to an existing image, including generated images. New styles keep appearing, so check the list again later.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Reference: Blind Test Prompts',
+    timestamp_seconds: 554,
+    content: <<~'CONTENT_12'.strip,
+Use these to compare Nano Banana Pro, Nano Banana 3, and Nano Banana 2.1 side by side:
+- A rainy night at a Tokyo market.
+- A cluttered Tuesday morning kitchen.
+- An intricate, hyperdetailed architectural cutaway diorama of a three-story modern wooden creator's studio built into a tree.
+- An infographic of an espresso machine and how it works.
+- An unretouched, intimate, medium close-up documentary portrait of a 17-year-old Portuguese fisherman standing on a wooden pier.
+- Friends laughing at a rooftop dinner, a candid shot with a 35mm film camera.
+- An exploded view of a vintage camera.
+CONTENT_12
+    notes: 'The creator picked Nano Banana 3 out of the three almost every time, mainly because of its fine detail and textures. It also launched in Gemini, AI Studio, and the API at the same price tier as Nano Banana 2.1.'
+  }
+].each do |attrs|
+  prompt = paullipsky_nano_banana_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: RANAsVFX (@RANAsVFX)
+ranasvfx_channel = Channel.where('LOWER(handle) = ?', '@ranasvfx').first ||
+                   Channel.find_by(youtube_channel_id: 'UCWtG2h1I4hyUudSsIBw1cwA')
+
+if ranasvfx_channel.nil?
+  ranasvfx_channel = Channel.new(
+    handle: '@RANAsVFX',
+    name: 'RANAsVFX',
+    youtube_channel_id: 'UCWtG2h1I4hyUudSsIBw1cwA',
+    url: 'https://www.youtube.com/@RANAsVFX',
+    description: 'Tutorials on building faceless YouTube Shorts automation, free Google Antigravity video editing plugins, Remotion 3D workflows, and unlimited AI setups at $0 cost.'
+  )
+  if sync_youtube
+    ranasvfx_channel_result = Youtube::ChannelFetcher.call('UCWtG2h1I4hyUudSsIBw1cwA')
+    ranasvfx_channel.apply_youtube_data(ranasvfx_channel_result.data, overwrite: true) if ranasvfx_channel_result.success?
+  end
+  ranasvfx_channel.save!
+  puts "Seeded Channel: #{ranasvfx_channel.handle} (#{ranasvfx_channel.name})"
+end
+
+# Video: How I Make Viral 3D Shorts with Google Antigravity for FREE (Like Rick Clips) (6oAmAegKhT0)
+puts 'Seeding RANAsVFX Antigravity 3D Shorts video...'
+ranasvfx_3d_shorts_video = Video.find_or_initialize_by(youtube_video_id: '6oAmAegKhT0')
+ranasvfx_3d_shorts_video.channel ||= ranasvfx_channel
+ranasvfx_3d_shorts_video.category ||= antigravity_category
+ranasvfx_3d_shorts_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  ranasvfx_3d_shorts_result = Youtube::VideoFetcher.call('6oAmAegKhT0')
+  if ranasvfx_3d_shorts_result.success?
+    ranasvfx_3d_shorts_video.apply_youtube_data(ranasvfx_3d_shorts_result.data, overwrite: true)
+    ranasvfx_3d_shorts_video.channel ||= ranasvfx_channel
+    ranasvfx_3d_shorts_video.category ||= antigravity_category
+    ranasvfx_3d_shorts_video.save!
+    puts "Synced Video live from YouTube: #{ranasvfx_3d_shorts_video.title} (#{ranasvfx_3d_shorts_video.formatted_duration}, #{ranasvfx_3d_shorts_video.view_count} views)"
+  end
+end
+
+ranasvfx_3d_shorts_video.title = ranasvfx_3d_shorts_video.title.presence || 'How I Make Viral 3D Shorts with Google Antigravity for FREE (Like Rick Clips)'
+ranasvfx_3d_shorts_video.url = ranasvfx_3d_shorts_video.url.presence || 'https://www.youtube.com/watch?v=6oAmAegKhT0'
+ranasvfx_3d_shorts_video.thumbnail_url ||= 'https://i.ytimg.com/vi/6oAmAegKhT0/maxresdefault.jpg'
+ranasvfx_3d_shorts_video.duration_seconds ||= 481
+ranasvfx_3d_shorts_video.view_count ||= 404
+ranasvfx_3d_shorts_video.published_at ||= Time.utc(2026, 12, 9, 2, 30, 25)
+ranasvfx_3d_shorts_video.description ||= <<~DESC.strip
+  Upload the free plugin, paste the master prompt, drop your voiceover, and press Enter - Google Antigravity builds million-view Rick Clips style 3D animated YouTube Shorts completely for FREE!
+
+  Using Google Antigravity (powered by Gemini 4 Hydrogen) and Remotion, it automatically picks high-stakes What-If topics, writes the script, codes 2D/3D characters, buildings, camera movement and Python sound effects, and renders a finished MP4 right on your computer for $0.
+
+  Free downloads:
+  - Google Antigravity: https://antigravity.google
+  - Remotion skill: https://github.com/remotion-dev/remotion
+  - All 3 free files (plugin + master prompt + prompt file): https://drive.google.com/drive/folders/1divxF4XeGZcmJU-IclJH0iUnuhX8I-Dw
+  - ElevenLabs: https://elevenlabs.io
+
+  Antigravity settings: Model Gemini 4 Hydrogen, Thinking Level Extra High, Local Permission Auto.
+
+  #antigravity #googleantigravity #rickclips #3dshorts #youtubeshorts #remotion #aishorts #facelessyoutube
+DESC
+ranasvfx_3d_shorts_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Install the Remotion Skill',
+    timestamp_seconds: 186,
+    content: 'Install the Remotion skill from this GitHub link globally on this system: https://github.com/remotion-dev/remotion',
+    notes: 'Antigravity does not know Remotion by default. Installing the skill lets it write and render Remotion code locally. Remotion is free and open source.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Initialize the 3D Shorts Plugin',
+    timestamp_seconds: 211,
+    content: <<~'CONTENT_2'.strip,
+Analyze the attached plugin file and set it up completely. Configure everything it needs for the Rick Clips style 3D Shorts workflow, and tell me when setup is ready to receive a script and voiceover.
+CONTENT_2
+    notes: 'Drag and drop the plugin file into Antigravity, then paste the master prompt from the provided Prompt File. Settings: model Gemini 4 Hydrogen, thinking level Extra High, local permission Auto. Wait until it says "Setup is ready. Please send your script and voice over."'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Start a New Chat and Pick a Niche',
+    timestamp_seconds: 235,
+    content: '2',
+    notes: 'Open a new chat, paste the full workflow prompt from the provided Prompt File, set permission to Auto, and run. Antigravity lists niches; reply with a number or type a custom niche. This example picks niche two.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Pick One of the 20 What-If Topics',
+    timestamp_seconds: 273,
+    content: '7',
+    notes: 'Antigravity writes 20 high-stakes What-If topics for the niche. Review them, then type the number of the topic you want (1-20). It then does deep research and writes the complete script.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 296,
+    content: <<~'CONTENT_5'.strip,
+Paste the generated script into ElevenLabs Text to Speech, choose an audio narrator voice, click Generate Speech, then download the voiceover file.
+CONTENT_5
+    notes: 'Any text-to-speech tool works; the video uses ElevenLabs. Log in, open the Text to Speech tab, and download the finished audio.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Auto-Render the 3D Short',
+    timestamp_seconds: 316,
+    content: <<~'CONTENT_6'.strip,
+here's the voiceover file and the script
+
+[Paste the full script here, then drag and drop the voiceover MP3]
+CONTENT_6
+    notes: 'Return to the original setup chat, send this with the MP3 attached. Antigravity plans the storyboard, builds the 3D scenes and animation, creates Python sound effects, inspects the scale, and renders the final MP4. The first render is slow; later runs reuse the updated package and are faster.'
+  }
+].each do |attrs|
+  prompt = ranasvfx_3d_shorts_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Make Viral "What If You Were Born As" Videos Using Gemini (FREE Skill File ) (hNI_jdMvh3k)
+puts 'Seeding Beckett Ai What If You Were Born As video...'
+what_if_born_video = Video.find_or_initialize_by(youtube_video_id: 'hNI_jdMvh3k')
+what_if_born_video.channel ||= beckett_ai_channel
+what_if_born_video.category ||= ai_studio_category
+what_if_born_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  what_if_born_result = Youtube::VideoFetcher.call('hNI_jdMvh3k')
+  if what_if_born_result.success?
+    what_if_born_video.apply_youtube_data(what_if_born_result.data, overwrite: true)
+    what_if_born_video.channel ||= beckett_ai_channel
+    what_if_born_video.category ||= ai_studio_category
+    what_if_born_video.save!
+    puts "Synced Video live from YouTube: #{what_if_born_video.title} (#{what_if_born_video.formatted_duration}, #{what_if_born_video.view_count} views)"
+  end
+end
+
+what_if_born_video.title = what_if_born_video.title.presence || 'Make Viral "What If You Were Born As" Videos Using Gemini (FREE Skill File )'
+what_if_born_video.url = what_if_born_video.url.presence || 'https://www.youtube.com/watch?v=hNI_jdMvh3k'
+what_if_born_video.thumbnail_url ||= 'https://i.ytimg.com/vi/hNI_jdMvh3k/maxresdefault.jpg'
+what_if_born_video.duration_seconds ||= 271
+what_if_born_video.view_count ||= 3_168
+what_if_born_video.like_count ||= 47
+what_if_born_video.comment_count ||= 5
+what_if_born_video.published_at ||= Time.utc(2026, 12, 5, 15, 27, 31)
+what_if_born_video.description ||= <<~DESC.strip
+  #whatif #aianimation #facelessyoutube 
+  What If You Were Born As" videos are going extremely viral on YouTube right now, with new channels already pulling in millions of views per video. In this video, you're going to learn the exact step-by-step process to create your own using just one free skill file and Gemini 4 Neon. No complicated setup, no paid course, and no paid skill file needed.
+
+  What you'll learn:
+
+  How to set up Gemini's Task mode with the Gemini 4 Neon model
+  How to install a skill file and get topics sorted by concept
+  How to pick a topic and video duration
+  How to get a visual shot plan and clean voiceover script
+  How to create a voiceover with ElevenLabs
+  How to sync audio timing and generate a character sheet
+  How to render and download your final video
+
+  SKILL FILE:
+  https://drive.google.com/drive/folders/1HpTJ4i13RuzzKXtldeue1Dyjl0yOUEpj?usp=sharing
+
+  Tools used:
+
+  Google Gemini (Gemini 4 Neon, Task mode)
+  ElevenLabs
+
+  #ai #trending #aicontentcreation #gemini4neon #googlegemini #history #aitrends
+DESC
+what_if_born_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Activate the "What If You Were Born As" Skill File',
+    timestamp_seconds: 66,
+    content: 'use this skill file',
+    notes: 'Download the free "what-if-born-beckett-ai.zip" skill file from the Google Drive folder in the description (https://drive.google.com/drive/folders/1HpTJ4i13RuzzKXtldeue1Dyjl0yOUEpj?usp=sharing), open Google Gemini, switch from Chat to Task mode, select Gemini 4 Neon, click the plus icon to upload the skill file, then send this. Gemini analyzes the skill and returns 15 story titles grouped by concept (Mythology, Ancient History, Survival/Outlaws, Sci-Fi/Fantasy).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Skill File: what-if-born-beckett-ai SKILL.md',
+    timestamp_seconds: 66,
+    content: <<~'WHAT_IF_SKILL'.strip,
+      ---
+      name: what-if-born-beckett-ai
+      description: End-to-end 16:9 1080p 30 FPS "What If You Were Born as ___?" animated life-story video production workflow and offline Python rendering engine. Pipeline powered by Beckett AI. Use when the user wants fresh "What If You Were Born as ___?" topic ideas, second-person life-story scripts, or a voiceover-synced 2D cartoon explainer video.
+      allowed-tools: google image_gen
+      ---
+      # What If You Were Born as ___? - Animated Life-Story Engine (Beckett AI)
+
+      **Pipeline powered by Beckett AI.** Create fast-paced, 1080p 30 FPS 16:9 animated "What If You Were Born as ___?" life-story videos where the viewer steps into the shoes of a historical figure, mythological hero, or original archetype, rises to greatness, faces an unexpected turn, and answers a closing moral question.
+
+      Every spoken phrase triggers a fresh camera angle, blurred parallax location, or punchy graphic cutaway so no screen ever sits static. Runs 100% offline using Python (`Pillow`, `opencv-python`, `numpy`, `ffmpeg`).
+
+      ## When to Use
+
+      - The user activates this skill or asks to make a "What If You Were Born as ___?" animated video.
+      - The user wants fresh, high-CTR "What If You Were Born as ___?" story concepts across history, mythology, sci-fi, or survival.
+      - The user wants a duration-calibrated second-person life-story script ready for voiceover recording.
+      - The user uploads a voiceover audio file and wants it rendered into a finished 1080p 16:9 cartoon video.
+
+      ## Mandatory 5-Stage Workflow (One Stage per Reply)
+
+      Always execute one stage at a time and wait for the user's input before advancing. Include clean **Beckett AI** headers at each stage handoff.
+
+      ### Stage 1: Fresh Story Titles (Beckett AI)
+
+      1. Generate **15 fresh numbered titles** in the format `What If You Were Born as ___?` spanning at least 4 genres (Mythology, Ancient History, Survival/Outlaws, Sci-Fi/Fantasy).
+      2. Exclude any title already pitched earlier in the conversation.
+      3. For each title, include a 1-sentence cold-open hook teasing 3 defining feats and 1 ironic twist.
+      4. Present the batch under **`Beckett AI - Story Title Batch`** and ask: *"Pick a number (1-15), or tell me your own character."*
+
+      ### Stage 2: Video Duration Selection (Beckett AI)
+
+      Once the user picks a character, confirm under **`Beckett AI - Duration Setup`** and ask them to select a target runtime (calibrated at **175-180 words per minute** for brisk storytelling):
+
+      - **1 minute** (~180 words)
+      - **3 minutes** (~540 words)
+      - **5 minutes** (~900 words)
+      - **8 minutes** (~1,440 words)
+      - **10 minutes** (~1,800 words)
+      - **Custom duration** (calculate target words at 180 WPM)
+
+      Wait for duration confirmation before writing the script.
+
+      ### Stage 3: Dual-Format Script Delivery (Beckett AI)
+
+      1. Research verified historical or mythological facts (`google:search`) so every beat is grounded and accurate.
+      2. Follow the second-person present-tense formula:
+         - **Cold Open Hook**: *"If you were born as [Name], you'd [feat 1], [feat 2], and [feat 3]. And the thing that finally stops you? [Twist]. Right now, though, you're just a baby..."*
+         - **Short Visual Sentences**: Average 7-9 words per sentence so every phrase maps cleanly to a 1.5-3.5 second cut.
+         - **Callback Seeds**: Plant 2-5 *"Remember that ___."* details that pay off later on the Memory Board.
+         - **Dry Punchlines and Time Skips**: Use crisp beats (*"Years pass. The kid is gone."*, *"Bad idea."*).
+         - **Closing Arc**: Three-point life recap card, final ironic stamp slam, and a quiet sunrise moral question (*"So tell me. Would you have ___?"*).
+      3. Deliver two clean sections under **`Beckett AI - Production Script`**:
+         - **Part A (Visual Shot Plan)**: Compact table mapping each beat to visual mode, camera motion, overlay text, and SFX.
+         - **Part B (Clean Voiceover Script)**: Spoken text only (with total word count and estimated runtime).
+      4. Prompt the user to record or generate the voiceover (`.mp3` or `.wav`) and upload it for Stage 4.
+
+      ### Stage 4: Audio Timing Sync and Character Sheet (Beckett AI)
+
+      Once the user uploads the voiceover:
+
+      1. Probe exact duration with `ffprobe` and map phrase breaks using `ffmpeg silencedetect`.
+      2. Assign every 1.5-3.5 second phrase to a rotating visual mode:
+         - **Blurred Parallax Location Set**: Soft Gaussian-blurred environment (`cv2.GaussianBlur`) behind razor-sharp 2D vector characters with slow camera zoom/pan, idle breathing, and blinking.
+         - **Close-Up Object / Rack-Focus**: Dramatic foreground prop with sparkles over a blurred background.
+         - **Comic Sunburst Clash**: Pure-black action silhouettes over spinning warm gold or crimson radial sunburst rays for battles and turning points.
+         - **Live Graphic Cutaways**: Pop-in icon badges, cream checklist cards, filling rage/power meters, and slammed ink stamps with screen shake.
+         - **Recurring Memory Board**: Framed corkboard where *"Remember that ___."* notes get pinned early and stamped with a bright green checkmark on payoff.
+      3. Generate a **1920x1080 Character & Style Sheet PNG** showing the main adult rig and chibi baby/kid rig for consistency.
+
+      ### Stage 5: Full 1080p Render and Visual QA (Beckett AI)
+
+      1. Customize character palettes, scenes, and shot timestamps in `scripts/render_engine.py` and event-matched SFX cues in `scripts/audio_engine.py`.
+      2. Run `python3 scripts/audio_engine.py` and `python3 scripts/render_engine.py` to render the full **1920x1080 30 FPS** `.mp4` (`libx264`, `yuv420p`, `+faststart`, duration = `VO + 1.5s` tail) with normalized voiceover and ducked (`-24 dB`) orchestral drone + event SFX.
+      3. Extract a **16-frame QA contact sheet PNG** and inspect every frame with `view_file` to verify zero text clipping, clean character outlines, proper background blur, and high-contrast readability. Fix any flaw before delivery.
+      4. Deliver the final `.mp4` via `google:show_file` under **`Beckett AI - Final Video Ready`**.
+
+      ## Bundled Offline Engine (`scripts/`)
+
+      - `scripts/audio_engine.py` - Procedural event SFX synthesizer (stamp thuds, metallic clangs, whooshes, pops, dings, subtle orchestral drone) and FFmpeg audio mixer.
+      - `scripts/render_engine.py` - Complete 1080p 30 FPS 2D vector-cartoon renderer with modular adult + chibi baby rigs, Gaussian-blurred backdrops, sunburst duel generator, memory corkboard, slammed stamps, summary cards, character sheet builder, and QA contact sheet exporter.
+
+      ## Gotchas
+
+      - **Never Skip Stages**: Always pause after Stage 1 (titles) and Stage 2 (duration) before writing a script.
+      - **No Static Holds**: Cut or switch visual modes every 1.5 to 3.5 seconds aligned to voiceover pauses.
+      - **Keep Scenes Bright and Legible**: Avoid muddy or near-black frames; maintain crisp `#1B1919` ink outlines and high-contrast typography.
+      - **Visual QA Before Delivery**: Always inspect the generated contact sheet PNG with `view_file` before presenting the final video.
+
+      ---
+
+      *Pipeline powered by **Beckett AI**. Thanks to **Beckett AI**.*
+    WHAT_IF_SKILL
+    notes: 'Verbatim SKILL.md from "what-if-born-beckett-ai.zip" (Google Drive: https://drive.google.com/drive/folders/1HpTJ4i13RuzzKXtldeue1Dyjl0yOUEpj?usp=sharing). Also bundles scripts/audio_engine.py and scripts/render_engine.py for offline 1080p 30 FPS 16:9 cartoon video rendering.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Stage 1: Pick a Topic ("Time Traveler Stuck in 1347")',
+    timestamp_seconds: 86,
+    content: 'What if you were born as a time traveler stuck in 1347?',
+    notes: 'Copy your chosen topic from Gemini\'s Stage 1 list (or reply with a number 1-15 or your own custom character) and paste it directly into the chat. Gemini then advances to Stage 2 and asks for the desired video duration.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Stage 2: Choose the Video Duration',
+    timestamp_seconds: 100,
+    content: '1 minute',
+    notes: 'Select one of the offered durations (1, 3, 5, 8, or 10 minutes, calibrated at ~175-180 WPM) or enter a custom duration. Gemini researches verified facts and delivers Stage 3: Part A (Visual Shot Plan with camera motion, overlay text, and SFX) and Part B (Clean Voiceover Script).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 131,
+    content: <<~'CONTENT_5'.strip,
+      Scroll up, copy the complete voiceover script from Stage 3, paste it into ElevenLabs, select your desired voice, model, and settings, then hit Generate and download the finished MP3.
+    CONTENT_5
+    notes: 'Once the ElevenLabs MP3 is ready, return to the same Gemini 4 Neon task to upload it for Stage 4 (audio timing sync and character sheet).'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Stage 4: Upload Voiceover & Sync Timing + Character Sheet',
+    timestamp_seconds: 145,
+    content: 'begin the next stage',
+    notes: 'Upload the ElevenLabs MP3 back into the Gemini chat and send "begin the next stage". Gemini probes audio timing with ffprobe/ffmpeg silencedetect, generates a 1920x1080 character & style sheet, and presents the synced beat timing map for review.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Stage 5: Approve Timing & Render Final 1080p Video',
+    timestamp_seconds: 162,
+    content: 'yes',
+    notes: 'Review the character sheet and synced beat timing map (ask for any changes first if needed), then send "yes" to run Stage 5. Gemini renders the final 1920x1080 30 FPS MP4 with procedural SFX, ducked orchestral drone, and a 16-frame QA contact sheet; download the MP4 directly from chat.'
+  }
+].each do |attrs|
+  prompt = what_if_born_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Krishna Aggarwal (@preparemytech)
+preparemytech_channel = Channel.where('LOWER(handle) = ?', '@preparemytech').first ||
+                        Channel.find_by(youtube_channel_id: 'UCtn8kFr-vYT4ujH35-INXYw')
+
+if preparemytech_channel.nil?
+  preparemytech_channel = Channel.new(
+    handle: '@preparemytech',
+    name: 'Krishna Aggarwal',
+    youtube_channel_id: 'UCtn8kFr-vYT4ujH35-INXYw',
+    url: 'https://www.youtube.com/@preparemytech',
+    description: <<~TEXT.strip
+      I’m Krishna Aggarwal. I build high-converting websites, AI agents, and complete AI systems for businesses.
+
+      Here you’ll find practical, step-by-step tutorials on:
+
+      • Building AI websites for real businesses
+      • AI automation with n8n, Claude Code, and Codex
+      • AI agents, chatbots, and voice agents
+      • Lead generation and automated follow-up systems
+      • Building, deploying, and delivering AI projects to clients
+
+      Whether you are a beginner, freelancer, AI builder, or business owner, these videos will help you build useful AI projects and understand how AI automation works in the real world.
+
+      If you want to work with me, contact me via email or book a call using the links below.
+    TEXT
+  )
+  if sync_youtube
+    preparemytech_channel_result = Youtube::ChannelFetcher.call('UCtn8kFr-vYT4ujH35-INXYw')
+    preparemytech_channel.apply_youtube_data(preparemytech_channel_result.data, overwrite: true) if preparemytech_channel_result.success?
+  end
+  preparemytech_channel.save!
+  puts "Seeded Channel: #{preparemytech_channel.handle} (#{preparemytech_channel.name})"
+end
+
+# Video: I made a FREE alternative to ElevenLabs (Google Antigravity) (Htuiy4n27JE)
+puts 'Seeding Krishna Aggarwal free audio skill video...'
+free_audio_video = Video.find_or_initialize_by(youtube_video_id: 'Htuiy4n27JE')
+free_audio_video.channel ||= preparemytech_channel
+free_audio_video.category ||= antigravity_category
+free_audio_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  free_audio_result = Youtube::VideoFetcher.call('Htuiy4n27JE')
+  if free_audio_result.success?
+    free_audio_video.apply_youtube_data(free_audio_result.data, overwrite: true)
+    free_audio_video.channel ||= preparemytech_channel
+    free_audio_video.category ||= antigravity_category
+    free_audio_video.save!
+    puts "Synced Video live from YouTube: #{free_audio_video.title} (#{free_audio_video.formatted_duration}, #{free_audio_video.view_count} views)"
+  end
+end
+
+free_audio_video.title = free_audio_video.title.presence || 'I made a FREE alternative to ElevenLabs (Google Antigravity)'
+free_audio_video.url = free_audio_video.url.presence || 'https://www.youtube.com/watch?v=Htuiy4n27JE'
+free_audio_video.thumbnail_url ||= 'https://i.ytimg.com/vi/Htuiy4n27JE/maxresdefault.jpg'
+free_audio_video.duration_seconds ||= 231
+free_audio_video.view_count ||= 273
+free_audio_video.like_count ||= 16
+free_audio_video.comment_count ||= 4
+free_audio_video.published_at ||= Time.utc(2026, 12, 9, 5, 54, 33)
+free_audio_video.description ||= <<~DESC.strip
+  💻 Work with me: https://calendly.com/kbansal1213/30min
+  📧 talktokrishna321@gmail.com
+
+  🎁 Get the Free Audio Skill (free): comment "I want audio" or "I want library" and my bot will send you the link.
+
+  Check out my other skills: https://skilluplibrary.vercel.app
+
+  Generate studio-quality voiceovers for free using Google Antigravity. Skip the expensive APIs and subscriptions for your projects.
+
+  This video demonstrates a simple process to produce professional audio with effects directly within your agent workflow. You just drop in your audio, provide instructions to the agent, and complete the task without needing external tools. It is designed for creators who want high-quality results without the recurring costs of voiceover services.
+
+  By leveraging this free audio skill, you can streamline your production pipeline while maintaining full control over your sound design. The workflow is built to be fast, efficient, and accessible for anyone already using Antigravity for their creative tasks.
+
+  Subscribe for weekly AI tool breakdowns, and comment which voice effects you want to see me test next.
+
+  ⏱️ Timestamps
+  0:00 Free AI voiceovers, SFX and music for $0
+  0:31 The problem with ElevenLabs and paid credits
+  0:59 What the Free Audio Skill does
+  2:07 The cheat code: vo_manifest.json auto sync
+  2:31 How to install it in Google Antigravity
+  3:08 The $0 end-to-end AI video pipeline
+  3:17 Get the skill free
+  3:38 What's next
+
+  If this helped, like the video and subscribe for a new free AI skill every week.
+
+  #googleantigravity #elevenlabs #aivoiceover #freeaitools #texttospeech #aiautomation #facelessyoutube
+DESC
+free_audio_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Install the Free Audio Skill in Antigravity',
+    timestamp_seconds: 154,
+    content: 'install this complete skill for me',
+    notes: 'Download free-shortform-audio.zip from the Skillup Library (https://skilluplibrary.vercel.app/p/free-shortform-audio) and drop it into Google Antigravity. You do not have to write the config yourself: tell the agent this one line and it downloads all the necessary files and plugins (Python, ffmpeg, edge-tts) to make the skill work. In about a minute you can start building voiceovers in one command.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Skill File: free-shortform-audio SKILL.md',
+    timestamp_seconds: 154,
+    content: <<~'AUDIO_SKILL'.strip,
+      ---
+      name: free-shortform-audio
+      description: Generate human-sounding neural voiceover (edge-tts), procedural sound effects (whoosh, pop, boom, gasp, cheer), background music, and a mixed master audio track for short-form videos using only free local Python + FFmpeg — no paid TTS or SFX APIs required. Use when a user wants voiceover, SFX, or BGM for Shorts, Reels, TikToks, or 3D/HTML videos without external paid tools.
+      ---
+
+      # Free Short-Form Audio (Neural TTS + Procedural SFX & BGM)
+
+      Generate broadcast-ready narration, punchy sound effects, background music, and a synced `master_audio.wav` using **only** `edge-tts` (free Microsoft Edge neural voices), Python's standard library (`wave`, `math`, `random`, `struct`), and `ffmpeg`/`ffprobe`.
+
+      ## Prerequisites
+
+      1. `ffmpeg` and `ffprobe` on `PATH`
+      2. Python 3.10+ with `edge-tts` installed (`python -m pip install edge-tts`)
+
+      ## Quick Workflow
+
+      1. Create a JSON spec file (e.g., `audio_spec.json`):
+
+      ```json
+      {
+        "voice": "en-US-AndrewNeural",
+        "rate": "+12%",
+        "total_sec": 38.0,
+        "bgm_gain": 0.20,
+        "vo_gain": 1.15,
+        "lines": [
+          { "id": "vo_01", "startSec": 0.15, "text": "This man handed every superhero a 500 dollar bill." },
+          { "id": "vo_02", "startSec": 3.05, "text": "And the next day, they quit being heroes forever." }
+        ],
+        "sfx": [
+          { "type": "pop", "atSec": 1.80, "gain": 0.70 },
+          { "type": "boom", "atSec": 3.05, "gain": 0.90 }
+        ]
+      }
+      ```
+
+      2. Run the bundled generator script (needs network access only for `edge-tts` synthesis):
+
+      ```powershell
+      python scripts/generate_audio.py --spec audio_spec.json --out audio
+      ```
+
+      3. Outputs written to `--out`:
+         - `vo/vo_01.wav`, ... — Silence-trimmed `44100 Hz` mono narration clips
+         - `vo_manifest.json` — Exact measured duration (seconds) for every VO clip so you can align video cuts & captions to the millisecond
+         - `sfx/{whoosh,pop,boom,gasp,cheer}.wav` — Synthesized SFX waveforms
+         - `bgm.wav` — 120 BPM warm storytelling chord progression with pulsing sub-bass
+         - `master_audio.wav` — Final mixed track ready to mux with `ffmpeg`
+
+      ## Recommended Voices (`edge-tts`)
+
+      - `en-US-AndrewNeural` (warm, natural male storyteller — great default)
+      - `en-US-ChristopherNeural` (crisp, dramatic male narrator)
+      - `en-US-AvaNeural` (natural, expressive female narrator)
+      - `en-US-BrianNeural` (conversational, upbeat male)
+      AUDIO_SKILL
+    notes: 'Verbatim SKILL.md from the free free-shortform-audio.zip (https://skilluplibrary.vercel.app/p/free-shortform-audio). The ZIP also bundles scripts/generate_audio.py; the skill runs entirely on free local Python + FFmpeg with edge-tts neural voices, no paid TTS or SFX APIs.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Generate Voiceover, SFX, BGM and Master Audio in One Command',
+    timestamp_seconds: 170,
+    content: <<~'CONTENT_3'.strip,
+      Using the free audio skill, generate the audio for this script: clean silence-trimmed neural voiceover lines, procedural sound effects, built-in background music, and one final mixed master_audio.wav file ready to drop onto my video.
+    CONTENT_3
+    notes: 'Create audio_spec.json with voice, rate, per-line text/startSec and SFX cues, then run: python scripts/generate_audio.py --spec audio_spec.json --out audio. Outputs four things at once: silence-trimmed 44100 Hz mono vo/*.wav clips, vo_manifest.json, sfx/{whoosh,pop,boom,gasp,cheer}.wav, bgm.wav (120 BPM chord progression with pulsing sub-bass), and the mixed master_audio.wav.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Auto-Sync Video Cuts and Captions with vo_manifest.json',
+    timestamp_seconds: 136,
+    content: <<~'CONTENT_4'.strip,
+      Use vo_manifest.json to lock my video cuts and captions to the exact duration of every voice line. No manual syncing.
+    CONTENT_4
+    notes: 'The real cheat code for editors and AI video workflows: every time the skill generates voice lines, vo_manifest.json records the exact duration of each line down to the millisecond, so faceless shorts and long explainers cut and caption automatically against the voice.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Iterate Free: Bump the Rate or Swap the Voice',
+    timestamp_seconds: 178,
+    content: 'Bump the rate to +15% and swap Andrew for Christopher, then rerun it.',
+    notes: 'If a line feels too slow, tell the agent to raise the rate to +15%; to change the vibe, swap en-US-AndrewNeural for en-US-ChristopherNeural or en-US-AvaNeural and rerun in about two seconds. It costs nothing to iterate, unlike paid ElevenLabs credits.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Combine with the 3D Video Skills for a $0 End-to-End Pipeline',
+    timestamp_seconds: 189,
+    content: <<~'CONTENT_6'.strip,
+      Combine the free 3D video skills from the last video with this free audio skill: generate the voiceover, sound effects and music from my script, render the video, then mux master_audio.wav into the final MP4. The whole pipeline should cost $0.
+    CONTENT_6
+    notes: 'The free Skillup Library also has low-poly-3d-video and roblox-3d-story-shorts (https://skilluplibrary.vercel.app). Pair either with free-shortform-audio for a complete AI video pipeline that runs on Python + FFmpeg + edge-tts with no paid voice platform or API keys.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Get the Free Skill',
+    timestamp_seconds: 199,
+    content: <<~'CONTENT_7'.strip,
+      Like this video, subscribe to the channel, and comment "I want audio" or "I want library" so the bot sends you the link to the free audio skill.
+    CONTENT_7
+    notes: 'The skill is in the creator’s free library at https://skilluplibrary.vercel.app/p/free-shortform-audio (direct ZIP: https://skilluplibrary.vercel.app/downloads/free-shortform-audio.zip); new skills are added every week at no charge.'
+  }
+].each do |attrs|
+  prompt = free_audio_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: How I create any style of viral 3D shorts in Antigravity for free (like Zack D. Flims) (wC3Bh3kk1OY)
+puts 'Seeding Krishna Aggarwal any-style 3D shorts video...'
+any_style_3d_video = Video.find_or_initialize_by(youtube_video_id: 'wC3Bh3kk1OY')
+any_style_3d_video.channel ||= preparemytech_channel
+any_style_3d_video.category ||= antigravity_category
+any_style_3d_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  any_style_3d_result = Youtube::VideoFetcher.call('wC3Bh3kk1OY')
+  if any_style_3d_result.success?
+    any_style_3d_video.apply_youtube_data(any_style_3d_result.data, overwrite: true)
+    any_style_3d_video.channel ||= preparemytech_channel
+    any_style_3d_video.category ||= antigravity_category
+    any_style_3d_video.save!
+    puts "Synced Video live from YouTube: #{any_style_3d_video.title} (#{any_style_3d_video.formatted_duration}, #{any_style_3d_video.view_count} views)"
+  end
+end
+
+any_style_3d_video.title = any_style_3d_video.title.presence || 'How I create any style of viral 3D shorts in Antigravity for free (like Zack D. Flims)'
+any_style_3d_video.url = any_style_3d_video.url.presence || 'https://www.youtube.com/watch?v=wC3Bh3kk1OY'
+any_style_3d_video.thumbnail_url ||= 'https://i.ytimg.com/vi/wC3Bh3kk1OY/maxresdefault.jpg'
+any_style_3d_video.duration_seconds ||= 328
+any_style_3d_video.view_count ||= 21_239
+any_style_3d_video.like_count ||= 500
+any_style_3d_video.comment_count ||= 110
+any_style_3d_video.published_at ||= Time.utc(2026, 12, 4, 16, 28, 28)
+any_style_3d_video.description ||= <<~DESC.strip
+  Make viral 3D shorts like Zack D. Films, Ricks Clips, Pixel 3D explainers and Roblox stories with AI, for free. No Blender, no After Effects, no editing software. Just Google Antigravity and Gemini.
+
+  The prompt, the 5 skills and the free skill library are below.
+
+  THE PROMPT (copy it):
+  I want you to recreate this style in 3D code. Study the reference and create a very detailed prompt, together with the reference. Look at every frame of the reference video: how they script their videos, the scenes, and how each scene is directed. Make the prompt detailed enough to give a one of one replica of the reference style. Put it in a Markdown file.
+
+  THE 5 SKILLS:
+  1. Watch skill: https://github.com/bradautomates/claude-video
+  2. REA Video: https://github.com/JuneYaooo/rea-video
+  3. Three.js skills:  https://github.com/CloudAI-X/threejs-skills
+  4. Shot Director: https://github.com/AustinZ21/cinematic-skills
+  5. Webapp Testing: https://github.com/anthropics/skills/tree/main/skills/webapp-testing
+
+  Email: talktokrishna321@gmail.com
+
+  FREE SKILL LIBRARY:
+  Like this video, subscribe, and comment "I want Library". The bot will send you the link.
+
+  CHAPTERS
+  0:00 Beginning
+  0:59 Install these 5 skills first
+  1:32 The framework for any style
+  2:04 Part 1: Roblox stories
+  2:57 Part 2: Pixel 3D explainers
+  3:44 Part 3: Zack D. Films style
+  4:20 Part 4: Ricks Clips style
+  4:53 The free skill library
+  5:15 What's next
+
+  In this video you'll learn how to copy any viral faceless style with AI. You download three videos of the style you like, give them to Antigravity with the prompt above, and get back an MD file that describes the style. Then you ask for a 10 second demo, tell it what looks off, and keep going until it's right. We do this four times: Roblox stories, pixelated 3D explainers, Zack D. Films style 3D shorts, and Ricks Clips style stickman stories.
+
+  These videos are written as code (Three.js), so your character looks the same in every shot, there's no watermark, and the style is yours. Everything here runs on the free plan, and you don't need Claude Code or a graphics card.
+
+  #Antigravity #AIVideo #ZackDFilms
+DESC
+any_style_3d_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Install the 5 Skills First',
+    timestamp_seconds: 59,
+    content: <<~'CONTENT_1'.strip,
+      Install these five skills in Google Antigravity:
+      1. Watch skill: https://github.com/bradautomates/claude-video
+      2. REA Video: https://github.com/JuneYaooo/rea-video
+      3. Three.js skills: https://github.com/CloudAI-X/threejs-skills
+      4. Shot Director: https://github.com/AustinZ21/cinematic-skills
+      5. Webapp Testing: https://github.com/anthropics/skills/tree/main/skills/webapp-testing
+    CONTENT_1
+    notes: 'Think of them as cheat codes for your agent. Watch lets it study a reference video frame by frame; REA Video breaks a video down shot by shot; Three.js skills cover lighting, materials and camera moves; Shot Director supplies real camera language instead of random zooms; Webapp Testing checks its own renders before showing you anything. All five links are in the video description.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Master Prompt: Decode Any Style into a Markdown File',
+    timestamp_seconds: 92,
+    content: <<~'CONTENT_2'.strip,
+      I want you to recreate this style in 3D code. Study the reference and create a very detailed prompt, together with the reference. Look at every frame of the reference video: how they script their videos, the scenes, and how each scene is directed. Make the prompt detailed enough to give a one of one replica of the reference style. Put it in a Markdown file.
+    CONTENT_2
+    notes: 'Verbatim from the video description. Download three videos of the style you like, give their links or files to Antigravity (model: Gemini 4 Neon) along with this prompt. It studies everything and returns an MD file describing the style; the same prompt works for every style in the video.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Part 1: Roblox Stories — Pick the Most Popular References',
+    timestamp_seconds: 124,
+    content: <<~'CONTENT_3'.strip,
+      Study these 2-3 most popular videos from the channel as style references, then apply the style-decode prompt.
+    CONTENT_3
+    notes: 'Go to the target channel (example: Ryax, whose Roblox story short has 5M+ views), sort by most popular, and grab two or three of those videos — those are the ones the algorithm already likes. Paste the master prompt with the links; it returns a full MD file.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Generate a 10-Second Demo in the Decoded Style',
+    timestamp_seconds: 148,
+    content: <<~'CONTENT_4'.strip,
+      Open a new chat, drag in the MD file and the reference videos again, select Gemini 4 Neon, then: When you're done reading this file, make a 10 second video in this style.
+    CONTENT_4
+    notes: 'Why 10 seconds? A bad 10-second test costs a few minutes; a bad 10-minute video costs a whole day of credits. Start small, fix the style, then scale up.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Iterate on the Demo Like You Would with an Editor',
+    timestamp_seconds: 168,
+    content: <<~'CONTENT_5'.strip,
+      Don't rewrite the style file. Just tell me what feels wrong in the 10-second demo and what looks good, like you're talking to your editor, then fix it.
+    CONTENT_5
+    notes: 'You keep going until the demo is right. For Zack D. Films-style clips you can also say "use real textures and lighting" and the agent downloads free ones by itself — nothing runs on Blender and no graphics card is needed.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Approve the Style and Render the Full Video',
+    timestamp_seconds: 174,
+    content: 'Once you are happy with everything, create the whole video in this style.',
+    notes: 'After the 10-second demo matches the reference, tell Antigravity to create the complete short. Because videos are written as Three.js code, characters stay consistent across shots, there is no watermark, and the style is yours.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Part 2: Pixel 3D Explainers — Study Pace and Music Sync',
+    timestamp_seconds: 206,
+    content: <<~'CONTENT_7'.strip,
+      Grab three or four references and paste the style-decode prompt, but tell it to study how the pace matches the upbeat music and the pixelated 3D look.
+    CONTENT_7
+    notes: 'Example: the Instagram page Engineered Within has only eight posts and 106,000 followers with clips like "How does an electric toothbrush work?" The secret is that every cut lands on a beat of the music. Then paste the MD file plus references back in and ask for a 10-second video in this style.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Part 3: Zack D. Films Style — Use Real Textures and Lighting',
+    timestamp_seconds: 247,
+    content: 'Use real textures and lighting.',
+    notes: 'Same workflow: download 2-3 references, run the style-decode prompt to get the MD file, recreate the video from it, then describe whatever feels off. The agent downloads free textures and lighting by itself, so nothing has to be made from scratch in Blender.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Part 4: Ricks Clips Style — 2D Stickmen in a 3D World',
+    timestamp_seconds: 279,
+    content: <<~'CONTENT_9'.strip,
+      Take two or three references from the channel. In the prompt, describe the style: the background is 3D, the characters are 2D stickmen, and it must be one to one. Also look at how the script is written, how the camera moves, and how the video is directed.
+    CONTENT_9
+    notes: 'Ricks Clips is a 3D stickman style with about 227,000 subscribers and 10M+ views on a single short: flat stickmen walking around a painted 3D world. Add this style description to the master prompt before decoding the references.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Reference: Get the Free Skill Library',
+    timestamp_seconds: 293,
+    content: <<~'CONTENT_10'.strip,
+      Like this video, subscribe to the channel, and comment "I want Library" so the bot sends you the link to the free skill library.
+    CONTENT_10
+    notes: 'The creator adds new skills every week (at least 10 by the end of the year) and charges nothing. The library at https://skilluplibrary.vercel.app includes free skills such as low-poly-3d-video and roblox-3d-story-shorts that pair with the free-shortform-audio skill for a complete $0 pipeline.'
+  }
+].each do |attrs|
+  prompt = any_style_3d_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Gucha (@mrgucha)
+gucha_channel = Channel.where('LOWER(handle) = ?', '@mrgucha').first ||
+                Channel.find_by(youtube_channel_id: 'UCM_3HrxwXMlbNVoljnsdTtw')
+
+if gucha_channel.nil?
+  gucha_channel = Channel.new(
+    handle: '@mrgucha',
+    name: 'Gucha',
+    youtube_channel_id: 'UCM_3HrxwXMlbNVoljnsdTtw',
+    url: 'https://www.youtube.com/@mrgucha',
+    description: <<~TEXT.strip
+      This channel helps beginners and intermediate users master AI tools through practical, step-by-step tutorials and real-world workflows.
+
+      Whether you're looking to create content, improve productivity, automate repetitive tasks, or simply stay ahead with AI, you'll find clear guides that help you use AI effectively—not just hear about it.
+
+      New tutorials every week.
+    TEXT
+  )
+  if sync_youtube
+    gucha_channel_result = Youtube::ChannelFetcher.call('UCM_3HrxwXMlbNVoljnsdTtw')
+    gucha_channel.apply_youtube_data(gucha_channel_result.data, overwrite: true) if gucha_channel_result.success?
+  end
+  gucha_channel.save!
+  puts "Seeded Channel: #{gucha_channel.handle} (#{gucha_channel.name})"
+end
+
+# Video: How I Make 6 Viral 3D Shorts Styles With Antigravity for 100% FREE (No Coding) (QBqEBwJx_Hc)
+puts 'Seeding Gucha 6-style shorts studio video...'
+six_style_studio_video = Video.find_or_initialize_by(youtube_video_id: 'QBqEBwJx_Hc')
+six_style_studio_video.channel ||= gucha_channel
+six_style_studio_video.category ||= antigravity_category
+six_style_studio_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  six_style_studio_result = Youtube::VideoFetcher.call('QBqEBwJx_Hc')
+  if six_style_studio_result.success?
+    six_style_studio_video.apply_youtube_data(six_style_studio_result.data, overwrite: true)
+    six_style_studio_video.channel ||= gucha_channel
+    six_style_studio_video.category ||= antigravity_category
+    six_style_studio_video.save!
+    puts "Synced Video live from YouTube: #{six_style_studio_video.title} (#{six_style_studio_video.formatted_duration}, #{six_style_studio_video.view_count} views)"
+  end
+end
+
+six_style_studio_video.title = six_style_studio_video.title.presence || 'How I Make 6 Viral 3D Shorts Styles With Antigravity for 100% FREE (No Coding)'
+six_style_studio_video.url = six_style_studio_video.url.presence || 'https://www.youtube.com/watch?v=QBqEBwJx_Hc'
+six_style_studio_video.thumbnail_url ||= 'https://i.ytimg.com/vi/QBqEBwJx_Hc/maxresdefault.jpg'
+six_style_studio_video.duration_seconds ||= 486
+six_style_studio_video.view_count ||= 634
+six_style_studio_video.like_count ||= 41
+six_style_studio_video.comment_count ||= 1
+six_style_studio_video.published_at ||= Time.utc(2026, 12, 9, 12, 50, 37)
+six_style_studio_video.description ||= <<~DESC.strip
+  Learn how I make 6 completely different viral 3D and 2D animated Shorts styles locally on my computer using Google Antigravity and 1 free open-source skill — with free offline AI voiceovers (Kokoro-82M), word-synced captions (Whisper), procedural sound effects, and automated visual checks. No ElevenLabs subscription, no Google Flow daily credits, no Blender, and no Claude Code limits.
+
+  In this step-by-step tutorial, we set up the entire studio with a single prompt, walk through all 6 built-in styles (Stick Story, Inside Out, Paper Atlas, Tall Tale 3D, Night File 3D, and Deep Dive 3D), and build a complete vertical Short from scratch.
+
+  🔧 Free Tools & Prompts:
+  • Google Antigravity: https://antigravity.google
+  • AI Antigravity Video Skill (GitHub): https://github.com/monu564100/ai-antigravity-video-skill
+  • Companion Prompts (FREE Google Doc — no paywall): https://docs.google.com/document/d/1OTpW03QZkPA2v-u-osMl080oUR1eJiqqqDCbSI39x_4/edit?usp=sharing
+
+  🎨 The 6 Built-In Viral Shorts Styles:
+  1. Stick Story — High-retention stick-figure survival Shorts
+  2. Inside Out — Flat 2D X-ray body & science explainers
+  3. Paper Atlas — Cut-paper & animated map history storytelling
+  4. Tall Tale 3D — Funny true stories with flat 2D characters in sunny 3D worlds
+  5. Night File 3D — Dark 3D true crime & unsolved mysteries
+  6. Deep Dive 3D — Zack D. Films-style 3D cutaways & "What happens if...?" explainers
+
+  💬 Which of the 6 styles are you launching a channel with first? Drop it in the comments! (Next video: dedicated free Roblox Story Shorts studio!)
+
+  CHAPTERS:
+  0:00 Intro: 6 viral Shorts styles for free
+
+  0:57 Setting up Google Antigravity
+
+  1:50 Installing the free video skill
+
+  2:23 How the local pipeline works (No credit limits)
+
+  3:00 Exploring the 6 built-in styles
+
+  3:57 Build 1: Stick Story Short
+
+  4:24 Stick Story Short preview
+
+  5:00 Build 2: Deep Dive 3D Short
+
+  6:10 How to tweak individual shots
+
+  6:25 Deep Dive 3D Short preview
+
+  7:15 Recap & what's coming next
+
+  #GoogleAntigravity #3DShorts #AIAnimation #YouTubeShorts #AITutorial #NoCoding #FreeAITools
+
+
+
+  ––––––––––––––––––––––––––––––––
+  Music: Valley by Devyzed https://soundcloud.com/devyzed/valley
+  License: Creative Commons — Attribution-NoDerivs 3.0 Unported
+  Free Download / Stream: https://www.audiolibrary.com.co/devyzed/valley
+  Music promoted by Audio Library: https://youtu.be/cIrDfYx4uTI
+  ––––––––––––––––––––––––––––––––
+DESC
+six_style_studio_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: One-Time Antigravity Setup (Knowledge Work, Quota Indicator, Model, Permissions)',
+    timestamp_seconds: 57,
+    content: <<~'CONTENT_1'.strip,
+      Open Google Antigravity -> Open Folder -> create and select a fresh folder named 6-Style Shorts Studio.
+      Settings -> General -> Interface Layout -> Knowledge Work.
+      Settings -> Appearance -> Advanced Settings -> Context and Quota Indicator -> ON.
+      Model: Gemini 4 Hydrogen (free tier) or Orchestrator Gemini 4 Neon High (Google AI Pro).
+      Permissions: Auto (never Turbo).
+    CONTENT_1
+    notes: 'Verbatim one-time setup steps from the free companion prompts doc (https://docs.google.com/document/d/1OTpW03QZkPA2v-u-osMl080oUR1eJiqqqDCbSI39x_4/edit?usp=sharing). The user link starts at t=76s, in the middle of these settings: the quota indicator and model/permission choices. Knowledge Work hides the developer panels; Auto permissions stretch quota without skipping safety checks.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt 1: One-Step Install & Self-Test',
+    timestamp_seconds: 110,
+    content: <<~'CONTENT_2'.strip,
+      Install the AI Antigravity Video Skill from https://github.com/monu564100/ai-antigravity-video-skill into this workspace (place it in `.agent/skills/ai-antigravity-video-skill` and also mirror it to my global `~/.agent/skills/` folder if supported so every future project can use it).
+
+      Read its `README.md` and `SKILL.md` completely, then:
+      1. Verify Node.js, Python, FFmpeg, and Google Chrome are installed on my computer.
+      2. Run `bash scripts/setup.sh` and `bash scripts/selftest.sh` so `Kokoro-82M` (local voiceover) and `Whisper` (local word-level captions) are ready to run locally on CPU.
+      3. List all 6 built-in styles from `styles/` along with their folder names and confirm we are ready to build our first Short. Do not render a video yet.
+    CONTENT_2
+    notes: 'Verbatim Prompt 1 from the companion doc. Paste into a fresh chat inside the 6-Style Shorts Studio folder and click Approve when asked to run the setup script. First-time setup downloads Kokoro-82M and Whisper locally (1-2 minutes, ~1 GB disk). Once SELFTEST PASSED appears, open a New Conversation before Prompt 2.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Skill File: ai-antigravity-video-skill SKILL.md',
+    timestamp_seconds: 110,
+    content: <<~'GUCHA_SKILL'.strip,
+      ---
+      name: ai-antigravity-video-skill
+      description: Make narrated faceless YouTube Shorts / TikToks / Reels fully in code on the user's computer, with a free local AI voice and word-synced captions, $0. Six styles - Deep Dive 3D (Zack D. Films-like 3D "what happens if" body/science explainers), Night File 3D (unsolved mysteries, true crime), Inside Out (flat 2D x-ray explainers), Stick Story (stick-figure "what would you do if" survival steps), Paper Atlas (history in cut paper with maps), Tall Tale 3D (funny true stories with flat 2D cartoon people in a sunny 3D world, one-word captions). Use whenever someone wants a faceless short, a what-if or what-happens-if explainer, a Zack D. Films style video, a mystery or true-crime short, a stick-figure story, a history short, a funny true story or storytime cartoon short, or a video in one of these styles, even from just a topic. Can also upload the finished short to the user's YouTube channel through Zapier when they ask.
+      ---
+
+      # Faceless Shorts
+
+      You make a finished vertical short from a topic: script, voice, word-synced captions, animated shots, sound and
+      music, rendered to MP4. **Everything is code**: canvas drawing, headless Chrome capture, ffmpeg, a local Kokoro voice,
+      local Whisper word timing, numpy sound. No AI images or video, no API keys, no credits.
+      `SKILL` = the folder this file is in. Projects live in `~/faceless-shorts/<short-name>/`.
+
+      | style | what it makes | length · aspect |
+      |---|---|---|
+      | **Deep Dive 3D** `deep-dive` | the flagship, Zack D. Films-like: sculpted 3D people in sunlit sets, glowing x-ray bodies, camera journeys through blood vessels, shallow focus. "What happens if…?" body and science | 30-45 s · 9:16 |
+      | **Night File 3D** `night-file` | unsolved mysteries / true crime: dark 3D places with one light, faceless people (the subject glows red), typewriter dates, case-file inserts | 30-45 s · 9:16 |
+      | **Inside Out** `inside-out` | flat 2D "What happens if…?" explainer: a simple hero, x-ray cutaways, bold 1-3 word captions, punchy cuts | 25-40 s · 9:16 |
+      | **Stick Story** `stick-story` | "What would you do if…?" survival steps: stick people with acting eyes, flat rooms day/night, gold step cards | 30-45 s · 9:16 |
+      | **Paper Atlas** `paper-atlas` | history in cut paper: parchment maps, crimson routes, gold date ribbons, period figures | 30-45 s · 9:16 |
+      | **Tall Tale 3D** `tall-tale` | funny true stories: flat 2D cartoon people (big round heads, ink outlines) acting in a sunny 3D small-town world, camera always moving, one-word captions | 40-60 s · 9:16 |
+
+      Which style: body / health / science "what happens if" → **Deep Dive 3D** (or **Inside Out** for a lighter, faster 2D
+      look) · creepy, unexplained, true crime, "this happened in 1971" → **Night File 3D** · survival, life hacks, "here's what
+      you do" → **Stick Story** · a historical event, "how X happened" → **Paper Atlas** · a funny or clever true story, a con, a
+      loophole, "this guy did X" → **Tall Tale 3D**. If it isn't obvious, ask once.
+
+      Each style = `styles/<style>/style-sheet.png` (the look in one image, drawn by the style's own code) + `STYLE.md` (the rules + the engine manual) +
+      `example/` (a complete project that renders as-is). **Read the style's STYLE.md in full before planning.**
+
+      ## 0. First use on a computer
+      `bash SKILL/scripts/setup.sh` until it prints **All set** (checks Node 22+, ffmpeg, Chrome; builds `~/.faceless-shorts/venv`;
+      downloads the Kokoro voice ~340 MB and Whisper small.en ~0.5 GB). Install anything missing the free, official way, and ask
+      before anything that needs a password. Then `bash SKILL/scripts/selftest.sh` must print **SELFTEST PASSED**: open the
+      contact sheet and clip it names and look at them.
+
+      ## 1. Intake (ONE message, defaults filled in)
+      Ask only what's unknown, all at once: topic (or "you pick 3 ideas"), a link to a short whose format they like (optional),
+      length (default ~30 s), voice (`SKILL/scripts/py SKILL/scripts/voice.py --list`; default `am_michael`), voiceover mode:
+      **AI voice** (default) · **their own recording** (they record after seeing the script; `words.py --audio`) ·
+      **captions-only** (no voice yet; `estimate.py`), music (built-in bed · none · their own royalty-free file), end line / handle.
+      "Just go" = the defaults.
+
+      ## 2. The plan (ONE screen, then wait)
+      Show: title · the full narration, one line per cut, with its caption chunks (`WHAT IF *YOU | SWALLOW *GUM?`) · the shot list,
+      one line each (what we see, what moves, which word it lands on) · new components you'll add to the kit, if any · facts and
+      their sources. Ask **"Build it?"** and wait.
+
+      **Script rules.** Write it the way a person actually talks to a friend: full, flowing sentences with connecting words
+      ("Well,", "where", "but", "so", "which means"), not a list of short caption-like statements. ~90-110 words for 35 s.
+      **A line is a CUT, not a sentence**: split each sentence into 1-3 lines at natural pauses (commas, "and", "where"), so
+      the picture changes every 1.5-3.5 s while the voice keeps flowing (voice.py speaks each whole sentence in one pass).
+      Shape: hook question, then escalation, a myth or surprise, a twist ("but if you…"), a punchy last line that loops.
+      Write numbers as they're said ("seven"). Read it out loud in your head: if it sounds like captions, rewrite it.
+      Original writing only: take a format you like, never another creator's script or shots. Every fact is checked against a
+      reliable source (list them in `script.json` "sources"). Health topics: accurate, no gore, no scary misinformation.
+
+      ## 3. Build
+      1. `bash SKILL/scripts/new_video.sh <style> <short-name>` copies the example into `~/faceless-shorts/<short-name>/`.
+      2. Write `script.json` (lines + caps + gaps; see STYLE.md).
+      3. Timing: `SKILL/scripts/py SKILL/scripts/voice.py <proj>` then `SKILL/scripts/py SKILL/scripts/words.py <proj>`
+         (own recording: `words.py <proj> --audio their.m4a`; captions-only: `estimate.py <proj>`).
+      4. Rewrite `src/shots.js`: one shot per line (or two for long lines), each placed with `cut(i)` and its key moments on
+         words with `Wd('word', line)`. Reuse the kit (`src/core/kit.js`); add new components there, in the style's look.
+      5. In the project: `node tools/capture.mjs check` (must say CHECK OK) → `node tools/capture.mjs cues` →
+         `SKILL/scripts/py tools/mix.py .` → QA (section 4) → `node tools/capture.mjs video renders/<name>.mp4`.
+         Iterating on one shot: `node tools/capture.mjs frames review/f "4.2,4.6"` and look.
+
+      ## 4. QA: never show a frame you haven't looked at
+      `node tools/capture.mjs sheet review/all.jpg 0.5 10` (a frame every 0.5 s, time-stamped) and read the whole sheet, then key
+      frames full size. For every frame ask:
+      - **Does it make sense?** One visual mode per shot: if the body is x-ray, ALL of it is x-ray (no shirt sleeves on an x-ray
+        body). Props move with whatever holds them (gum stays in the hand until the hand reaches the mouth). Nothing appears before
+        its cause.
+      - **Does it match the narration at that moment?** The picture changes just before its line; reveals land on their word.
+      - **Is anything colliding?** Moving things never cross labels, pills, the caption zone (y 1250-1550) or each other by accident.
+      - **Captions:** 1-3 words, exactly one yellow word, spelled right, on the word being said, readable on a phone.
+      - **Style sheet:** only the palette, flat shapes, x-ray views in cyan, danger in red.
+      - **Sound:** voice clear over the music; effects soft (no harsh ticks or beeps).
+      Fix, re-render the sheet, re-check. Tell the user what you caught and fixed.
+
+      ## 5. Deliver
+      Open the MP4 for the user. Also give: a share copy if > 35 MB (`ffmpeg -i in.mp4 -c:v libx264 -crf 21 -preset slow -c:a aac
+      -b:a 160k -movflags +faststart share.mp4`), the best cover frame (`capture.mjs frames`), a title, a caption and 5-8 hashtags.
+      For own-recording mode, also give them the script with each line's timing to read against. Offer one round of precise changes
+      and re-render only what changed.
+
+      ## 5b. Publish to YouTube via Zapier (only when the user asks to upload)
+      All calls are Code Mode tools: run them inside `execute` as `tools.zapier.*` (do not call them as normal tools). Validated once in a real upload; the values below are exact.
+
+      1. **Connect.** If `list_zapier_skills` has a saved skill for uploading, use it. Otherwise make sure the YouTube app is enabled:
+         `discover_zapier_actions({ app: "YouTube" })` → `enable_zapier_action({ selected_api: "YouTubeV4CLIAPI", app_display_name: "YouTube", action: "upload_video" })`.
+         If no connection exists yet, `manage_zapier_connections({ selected_api: "YouTubeV4CLIAPI" })` returns a connect URL for the user.
+      2. **Host the file.** The action's `video` / `thumbnail` params need a URL Zapier's servers can fetch; a local path is silently wrong.
+         Put the MP4 on a temp host, in this order (all tested 2026-11-03; on Windows use `curl.exe`):
+         - a. **litterbox** (1 h to 72 h expiry, up to 1 GB): `curl -F "reqtype=fileupload" -F "time=1h" -F "fileToUpload=@renders/<name>.mp4" https://litterbox.catbox.moe/resources/internals/api.php` → returns the direct URL as plain text.
+         - b. **uguu.se** (about 3 h expiry, good for shorts under 35 MB): `curl -F "files[]=@renders/<name>.mp4" https://uguu.se/upload` → returns JSON; use `files[0].url` (the `d.uguu.se/...` link).
+         - c. **catbox** (permanent, no expiry): same call as (a) without `-F "time=1h"`. Public forever, so only with the user's OK.
+         - Skip these (verified broken 2026-11-03, don't waste retries): 0x0.st (uploads disabled), tmpfiles.org (link is a viewer page, not the raw file), gofile.io (raw download needs an account token), file.io (curl API redirects to its web app), bashupload.com, temp.sh (dead).
+         - **Always verify** the URL before using it: `curl -sSI <url>` must return 200/206 with a video content-type. Never trust a host's JSON without checking.
+         - Tell the user this puts their video on a public temp host that expires by itself.
+      3. **Confirm first.** This writes to the user's real channel, so confirm before executing: title, visibility (private / unlisted / public) and category.
+         Resolve `category_id` with `inspect_zapier_actions({ tool_name: "youtube_upload_video", enum_property: "category_id" })` if needed.
+         Comedy = 23 (default suggestion for Tall Tale and Deep Dive), Education = 27, Pets & Animals = 15.
+      4. **Upload.**
+         `execute_zapier_write_action({ selected_api: "YouTubeV4CLIAPI", action: "upload_video", tool_name: "youtube_upload_video", params: { video: "<temp URL>", title, description (end it with #shorts), tags: [5-8 hashtags without #], category_id: "23", privacy_status, made_for_kids: false, embeddable: true, notify_subscribers: true, default_language: "en", license: "youtube" } })`
+      5. **Report.** The result contains `id`; the link is `https://www.youtube.com/watch?v=<id>`. A vertical video of 60 s or less becomes a Short automatically (no extra field).
+         Open the local file for the user (`tools.browser.preview({ path: "renders/<name>.mp4" })`) and give the YouTube URL in text. The in-app browser often fails to load youtube.com with ERR_ABORTED; that is not a failed upload.
+      6. **Thumbnails.** Unlisted uploads don't take a custom thumbnail through this action; offer the saved cover frame if the user later makes the video public.
+
+      ## Adding a new style (when the user asks)
+      Make `styles/<new-style>/` with `style-sheet.png`, `STYLE.md` (same sections as Inside Out: look rules, palette, format,
+      engine/kit map, components, shot anatomy, cue types, QA pitfalls) and a complete `example/`. Copy Inside Out's
+      `tools/`, `index.html`, `src/main.js`, `src/core/{lib,timing,captions}.js`, then build the new look's kit and shots. The
+      shared scripts (voice, words, estimate, new_video, selftest) work unchanged. Add a row to the table above and run
+      `selftest.sh` until every style passes.
+
+      ## 3D styles (Deep Dive, Night File, Tall Tale)
+      They render real 3D with three.js in headless Chrome. With a graphics card it's fast and full quality. Without one
+      (a laptop without GPU acceleration, a cloud sandbox) render with `SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024'
+      FPS=24` in front of `node tools/capture.mjs ...` (≈2 s per frame; tell the user the render time up front, run it in the
+      background, and QA with `sheet review/all.jpg 1 10` first). Their STYLE.md files list the 3D API.
+
+      ## Never
+      Generate images or video with AI; spend the user's money or credits; upload to YouTube or any host without the user asking and confirming; copy another creator's script, shots or frames;
+      overwrite a user's project without asking; ship a frame you haven't looked at.
+    GUCHA_SKILL
+    notes: 'Verbatim SKILL.md from https://github.com/monu564100/ai-antigravity-video-skill. Everything is code: canvas drawing, headless Chrome capture, ffmpeg, local Kokoro voice, local Whisper word timing, numpy sound — no AI images or video, no API keys, no credits. Six built-in styles: Deep Dive 3D, Night File 3D, Inside Out, Stick Story, Paper Atlas, Tall Tale 3D.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt 2: Build a Brand-New Short in Any of the 6 Styles (Interactive)',
+    timestamp_seconds: 180,
+    content: <<~'CONTENT_4'.strip,
+      Using the `ai-antigravity-video-skill` skill, let's create a brand-new 30-to-40 second vertical (9:16) YouTube Short from scratch.
+
+      Follow this exact interactive step-by-step flow:
+
+      STEP 1 (STYLE & TOPIC):
+      First, list the 6 built-in styles from `styles/` numbered 1 to 6 in this exact order with a one-line description of each:
+      1. `stick-story` — High-retention stick-figure survival Shorts
+      2. `inside-out` — Flat 2D X-ray body & science explainers
+      3. `paper-atlas` — Cut-paper & animated map history storytelling
+      4. `tall-tale-3d` — Funny true stories with flat 2D characters in sunny 3D worlds
+      5. `night-file-3d` — Dark 3D true crime & unsolved mysteries
+      6. `deep-dive-3d` — Zack D. Films-style 3D cutaways & "What happens if...?" explainers
+
+      Then ask me:
+      - Which style number (1–6) do I want to use?
+      - Do I already have a topic or script to paste in, OR should I tell you a niche so you can generate 10 viral Shorts topics for me to pick from?
+      STOP and wait for my reply.
+
+      STEP 2 (IDEATION — ONLY IF I NEED TOPICS):
+      If I reply with a niche instead of a ready topic/script, generate 10 high-curiosity, viral YouTube Shorts topic ideas tailored to that niche and my chosen style, numbered 1 to 10. STOP and wait for me to pick a number (1–10).
+
+      STEP 3 (GATE 1 — SCRIPT):
+      Once I pick a topic (or paste my own script), read that style's `styles/[style-folder]/STYLE.md` and `styles/[style-folder]/style-sheet.png`, write `script.json` with a punchy 2-second hook, tight visual beats, and a strong twist/rewatch ending. STOP and show me the full narration script before generating audio or code.
+
+      STEP 4 (GATE 2 — VISUAL QA & RENDER):
+      After I approve `script.json`, generate the local Kokoro voiceover, extract exact Whisper word timings, build all scenes in code matching `STYLE.md`, and render a visual contact sheet of key frames from every shot. Inspect the contact sheet yourself against `style-sheet.png` to fix any clipped text, floating limbs, or awkward framing, then show me the clean contact sheet. Once I reply "Approved", render the final 1080x1920 vertical MP4.
+    CONTENT_4
+    notes: 'Verbatim Prompt 2 from the companion doc. Open a fresh chat for each style, paste as-is (no editing needed), hit Enter. Antigravity lists the six styles and asks which number plus whether you have a topic/script or want 10 topics for a niche. The demo builds style 1 (Stick Story) and style 6 (Deep Dive 3D), but the same flow works for all six.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Pick a Style and a Niche (e.g. 1 + survival, 6 + science)',
+    timestamp_seconds: 247,
+    content: '1',
+    notes: 'Reply to Prompt 2 with a style number and a niche: the demo uses "1" plus survival for Stick Story (generates 10 viral topics, then pick one) and "6" plus science for Deep Dive 3D (10 high-curiosity topics, kept around 25-35 seconds so the render stays fast). You can also paste your own script instead of a niche.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Gate 1: Approve the Narration Script',
+    timestamp_seconds: 338,
+    content: 'approved',
+    notes: 'At Gate 1 Antigravity reads the chosen style sheet and rules, writes the full narration with a sharp 2-second hook, clear visual beats and a twist ending, then pauses for approval before making any audio or code. Read the lines and reply "approved" (the Deep Dive 3D demo also types it at 5:38).'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Gate 2: Approve the Contact Sheet and Render the MP4',
+    timestamp_seconds: 364,
+    content: 'approved',
+    notes: 'At Gate 2 it generates the local Kokoro voiceover, extracts exact Whisper word timings, builds every 3D cutaway in code, and renders a contact sheet of key frames. It compares each frame against the style sheet itself to catch clipped text, floating objects or awkward angles; once the sheet looks clean, reply "approved" to render the final 1080x1920 vertical MP4.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt 3: Surgical Shot & Audio Tweaks (No Full Re-Render)',
+    timestamp_seconds: 371,
+    content: <<~'CONTENT_8'.strip,
+      The rendered Short looks great, but make these targeted adjustments without rebuilding the whole project from scratch:
+      1. [e.g., At Shot 3, zoom the camera 20% closer on the main object and brighten the rim light so it stands out clearly.]
+      2. [e.g., Lower the background music volume by 3 dB so the narration cuts through crisply.]
+      Re-render only the updated scenes in a fast preview check first, and once clean, export the updated final 1080x1920 vertical MP4.
+    CONTENT_8
+    notes: 'Verbatim Prompt 3 from the companion doc. Use this after viewing the rendered MP4 to fix one specific shot, camera angle or audio balance without rebuilding the whole project; the demo says "zoom the camera closer on shot three" or "lower the music by three decibels".'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Prompt 4: YouTube Title, Description & Thumbnail Concept',
+    timestamp_seconds: 435,
+    content: <<~'CONTENT_9'.strip,
+      Based on the finished Short we just rendered, generate:
+      1. 5 high-curiosity YouTube Shorts titles (under 55 characters, no clickbait fluff).
+      2. A clean, keyword-rich YouTube Shorts description with relevant hashtags.
+      3. 3 high-contrast 9:16 thumbnail concepts describing the exact focal frame and a 2-to-3 word bold text overlay.
+    CONTENT_9
+    notes: 'Verbatim Prompt 4 from the free companion Google Doc. The video recap (7:15) notes the GitHub skill link, Antigravity download and every copy-paste prompt are linked for free in the description and pinned comment — no paywalls.'
+  }
+].each do |attrs|
+  prompt = six_style_studio_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Nano Banana 3 in Google Flow: Full Tutorial for Beginners (x1xeJlcFaE0)
+puts 'Seeding AI2Play Nano Banana 3 in Google Flow video...'
+flow_nano3_video = Video.find_or_initialize_by(youtube_video_id: 'x1xeJlcFaE0')
+flow_nano3_video.channel ||= ai2play_channel
+flow_nano3_video.category ||= nano_banana_category
+flow_nano3_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  flow_nano3_result = Youtube::VideoFetcher.call('x1xeJlcFaE0')
+  if flow_nano3_result.success?
+    flow_nano3_video.apply_youtube_data(flow_nano3_result.data, overwrite: true)
+    flow_nano3_video.channel ||= ai2play_channel
+    flow_nano3_video.category ||= nano_banana_category
+    flow_nano3_video.save!
+    puts "Synced Video live from YouTube: #{flow_nano3_video.title} (#{flow_nano3_video.formatted_duration}, #{flow_nano3_video.view_count} views)"
+  end
+end
+
+flow_nano3_video.title = flow_nano3_video.title.presence || 'Nano Banana 3 in Google Flow: Full Tutorial for Beginners'
+flow_nano3_video.url = flow_nano3_video.url.presence || 'https://www.youtube.com/watch?v=x1xeJlcFaE0'
+flow_nano3_video.thumbnail_url ||= 'https://i.ytimg.com/vi/x1xeJlcFaE0/maxresdefault.jpg'
+flow_nano3_video.duration_seconds ||= 439
+flow_nano3_video.view_count ||= 893
+flow_nano3_video.like_count ||= 85
+flow_nano3_video.comment_count ||= 8
+flow_nano3_video.published_at ||= Time.utc(2026, 12, 9, 16, 0, 39)
+flow_nano3_video.description ||= <<~DESC.strip
+  Learn the new Nano Banana 3 in Google Flow, step by step: select one object in an image and change only that object. We add a line of text to a product, change a color, move and resize an object, remove what we don't want, get a transparent PNG, put the same person in new styles, and make an image with editable layers and live text in the new SVG Editor.
+
+  Get all the prompts 🍬: https://ai2play.net/nano-banana-3-beginners.html
+
+  In this tutorial, I start from an empty project and show every click: the settings, a product image for a macaron brand that doesn't exist, the click-to-edit menu on any object (Edit, Extract, Color, Remove), the ready-made styles in the Style tab, and the SVG Editor in Flow Tools.
+
+  I recorded on a Pro account because it is faster. The same editing tools are on a free Google account, and making images in Google Flow uses no credits, within the usage limits of your plan. The 2K size and the thinking level need a paid plan. The SVG Editor says it may use credits.
+  ━━━━━━━━━━━━━━━━━━━━
+  🔗 More Resources: http://ai2play.net/
+  💬 Join the Discord: https://discord.com/invite/gggpkVgBf3
+  ▶️ More AI tutorials: https://www.youtube.com/@Pixaroma
+
+  🛠️ Tools I also use:
+  🍌 Nano Banana 3 in Google Flow: https://flow.google.com/
+  🎨 OpenArt (AI images & videos): https://openart.ai/home?via=ioan
+  ☁️ https://www.runninghub.ai/?inviteCode=kol02-rh003
+
+  Some links above are affiliate links. They cost you nothing extra and help support the channel.
+  ━━━━━━━━━━━━━━━━━━━━
+  Every like and comment helps the tutorial reach more people.
+
+  #nanobanana #googleflow #nanobanana3
+
+  Chapters:
+  00:00 Introduction
+  00:26 Start a Project in Google Flow
+  01:22 A Product Image
+  01:50 Change the Text
+  02:29 Color, Move and Size
+  03:06 Remove an Object
+  03:26 Transparent PNG
+  04:04 Same Person, New Styles
+  05:00 The SVG Editor
+  06:18 Recap
+  06:51 Thank You
+DESC
+flow_nano3_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Flow Settings (Image, 16:9, Nano Banana 3, 1 Output)',
+    timestamp_seconds: 74,
+    content: <<~'CONTENT_1'.strip,
+      Open Google Flow (https://flow.google.com/), sign in with your Google account and click New project.
+      Settings: Image (not video); aspect ratio 16:9; model Nano Banana 3; 2K OFF (paid plan only); thinking level skipped (paid plan only); number of images 1.
+      The line under the box says generating will use zero credits.
+    CONTENT_1
+    notes: 'The user link starts at t=74s, right where the creator sets the number of outputs and points out that image generation uses 0 credits. Recorded on a Pro account because it is faster; the same editing tools are on a free Google account, but 2K and thinking level need a paid plan.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Product Image: Christmas Macarons for PIXAROON',
+    timestamp_seconds: 82,
+    content: <<~'CONTENT_2'.strip,
+      Create an elegant, photorealistic 16:9 horizontal patisserie still life for the pastel macaron brand PIXAROON. Use one continuous piece of soft white satin as both the tabletop and the background. Let the satin cover the table and rise smoothly upward behind the products in graceful, gentle folds, like a classic arranged still-life photograph. The satin must continue seamlessly from foreground to background with no wall, no horizon line, and no table edge visible. Place one pale blush-pink macaron box on the LEFT, slightly open with exactly four neatly aligned macarons inside. On the box lid, print the full word PIXAROON in one consistent, refined flowing calligraphic script, in delicate muted gold foil. Spell every letter P-I-X-A-R-O-O-N correctly. Keep the final N fully formed, clear, and comfortably inside the lid. Do not mix the script with block letters. On the RIGHT, place one small ivory porcelain plate with exactly three macarons in soft pistachio, raspberry, and vanilla. Place one single fresh pink rose on the satin tabletop as an elegant accent, with its stem visible, arranged neatly and kept clear of the logo and macarons. Keep the composition calm, gently asymmetrical, and well spaced. Use soft directional studio lighting, realistic contact shadows, refined pastel colors, crisp macaron textures, and a polished luxury food still-life style. Keep PIXAROON sharp and readable. No other words or headline, no extra macarons beyond the seven specified, no extra flowers, no ribbon, no additional plates or stands, no people, no cafe, no wall, no clutter, no mockup frame.
+    CONTENT_2
+    notes: 'Verbatim from the AI2Play tutorial page (https://ai2play.net/nano-banana-3-beginners.html). No images to add, just the prompt; paste it and press the arrow. PIXAROON is a brand invented for this tutorial.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Edit One Object: Add "Merry Christmas" Under the Logo',
+    timestamp_seconds: 110,
+    content: 'Add a small line under PIXAROON that says Merry Christmas, in the same gold script.',
+    notes: 'Verbatim edit prompt. Open the product image (card 01), click Edit, select the logo, then write this in the small menu that opens just for it. The arrow adds the change to a list; nothing changes until Apply, so you can stage several edits and wait only once. The result kept the same gold letters as the brand name.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Color, Move and Resize Two Objects in One Apply',
+    timestamp_seconds: 149,
+    content: <<~'CONTENT_4'.strip,
+      Start again from the first image (found in history), click Edit and select the box: click Color, pick red on the color bar, then a deeper red in the square, and click Done. Then select the rose: drag its middle to move it, drag a corner to change its size, click Done, then click Apply 2 changes.
+    CONTENT_4
+    notes: 'No prompt needed: these are the ready tools in each object’s menu. Both edits are made in one go; the box turns red, the logo stays the same, and the rose moves.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Christmas Table Image (for Remove and Extract)',
+    timestamp_seconds: 186,
+    content: <<~'CONTENT_5'.strip,
+      A cozy Christmas table seen from a slight angle: a red ceramic mug of hot cocoa, a small plate of gingerbread cookies, a lit white candle, and a pine branch with one gold ornament, on a warm wooden table, soft window light, realistic photo.
+    CONTENT_5
+    notes: 'Verbatim from the tutorial page (card 04, 16:9). No images to add, just the prompt. This is the source for the next two edits: removing the candle and extracting the mug.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Remove the Candle, Keep the Rest',
+    timestamp_seconds: 196,
+    content: 'Click Edit under the table image, select the candle, click Remove, then click Apply.',
+    notes: 'The candle disappears and the rest of the table stays the same. The Remove tool works on any selected object without a text prompt.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: Extract the Mug as a Transparent PNG',
+    timestamp_seconds: 207,
+    content: <<~'CONTENT_7'.strip,
+      On the table image after Remove: click Edit, select the mug, click Extract, choose Extract (takes out only the selected object) and click Done. When the message says Extracted Mug, click View image; the gray squares mean the background is transparent. Click Download and choose the original size to get a PNG file.
+    CONTENT_7
+    notes: 'Use the extracted PNG on a thumbnail or any design. Extract (only the selected object) is different from the other choice in that menu.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Add Your Own Portrait as a Reference Image',
+    timestamp_seconds: 244,
+    content: <<~'CONTENT_8'.strip,
+      Click + next to the prompt box, then Upload media, and open a portrait photo. Click Add to prompt: the photo now sits next to the box, so Flow uses it together with what you write.
+    CONTENT_8
+    notes: 'The creator uses a portrait from their own computer. This reference image is reused for every style prompt that follows.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Same Woman, Christmas Look',
+    timestamp_seconds: 257,
+    content: <<~'CONTENT_9'.strip,
+      The same woman, with the same face, hair and smile, now wearing a red Christmas sweater and a Santa hat, in a cozy living room with a softly blurred Christmas tree behind her, warm light.
+    CONTENT_9
+    notes: 'Verbatim from the tutorial page (card 07, 16:9). Images to add: your photo from card 08. Her face and smile stayed the same; only the clothes and room changed.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Style Tab: Illustration',
+    timestamp_seconds: 271,
+    content: 'The same woman, with the same face.',
+    notes: 'Verbatim from the tutorial page (card 08, 16:9). Click +, open the Style tab and pick Illustration; images to add: the Christmas portrait from card 09. Result: a flat illustration.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Style Tab: Tarot Card',
+    timestamp_seconds: 289,
+    content: 'The same woman, with the same face.',
+    notes: 'Verbatim from the tutorial page (card 09, 16:9). Click +, open the Style tab and pick Tarot card; images to add: the Christmas portrait from card 09. Same short prompt, different ready-made style.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Style Tab: Backlit Subject',
+    timestamp_seconds: 293,
+    content: 'The same woman, with the same face.',
+    notes: 'Verbatim from the tutorial page (card 09, 16:9). Click +, open the Style tab and pick Backlit subject; images to add: the Christmas portrait from card 09. Gives a dark background with a red light behind her.'
+  },
+  {
+    position: 13,
+    prompt_type: 'text',
+    title: 'SVG Editor: Christmas Card with Live Text',
+    timestamp_seconds: 316,
+    content: <<~'CONTENT_13'.strip,
+      A flat illustrated Christmas card: a cute raccoon in a red Santa hat holding a wrapped gift box, pine branches and snowflakes around it, and the words Merry Christmas at the top.
+    CONTENT_13
+    notes: 'Verbatim from the tutorial page (card 10). Tool: Tools > Templates > SVG Editor; write it in the box at the bottom and click Create. It takes up to two minutes and makes an image where the text and every object stay editable as separate layers. The SVG Editor says it may use credits.'
+  },
+  {
+    position: 14,
+    prompt_type: 'text',
+    title: 'Reference: Change the Words in the SVG Editor (No Regeneration)',
+    timestamp_seconds: 343,
+    content: <<~'CONTENT_14'.strip,
+      In the layers on the left, select the word Merry; in the text box on the right, type Happy (it keeps the same font and there is no new generation). Select Christmas and type Holidays. Because the gift box is its own layer you can move it away to reveal the complete raccoon behind it; Scale on the right makes it bigger and Rotation turns it. Save to gallery puts the card into your project as a PNG image.
+    CONTENT_14
+    notes: 'This is the big difference from a normal flat image: live text and independent layers. The change shows right away with no new generation.'
+  },
+  {
+    position: 15,
+    prompt_type: 'text',
+    title: 'Reference: All Prompts from the Tutorial',
+    timestamp_seconds: 0,
+    content: <<~'CONTENT_15'.strip,
+      All prompts for this tutorial: https://ai2play.net/nano-banana-3-beginners.html (also available as a .txt download on the page).
+    CONTENT_15
+    notes: 'The tutorial page has 11 copy-ready cards covering the product image, text edit, color/move/size, remove, transparent PNG, styles and the SVG Editor, plus step-by-step click instructions.'
+  }
+].each do |attrs|
+  prompt = flow_nano3_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: Ai Geek (@aigeek-y1h)
+ai_geek_channel = Channel.find_by(youtube_channel_id: 'UCS_hTKGKur8TcESrwV3zqrw') ||
+                  Channel.where('LOWER(handle) = ?', '@aigeek-y1h').first
+
+if ai_geek_channel.nil?
+  ai_geek_channel = Channel.new(
+    handle: '@aigeek-y1h',
+    name: 'Ai Geek',
+    youtube_channel_id: 'UCS_hTKGKur8TcESrwV3zqrw',
+    url: 'https://www.youtube.com/@aigeek-y1h',
+    description: 'AI Geek shares step-by-step tutorials on free AI tools and smart workflows, covering AI automation, viral AI tools, and proven prompts and systems for creators, students, freelancers, and business owners.'
+  )
+  if sync_youtube
+    ai_geek_result = Youtube::ChannelFetcher.call('UCS_hTKGKur8TcESrwV3zqrw')
+    ai_geek_channel.apply_youtube_data(ai_geek_result.data, overwrite: true) if ai_geek_result.success?
+  end
+  ai_geek_channel.save!
+  puts "Seeded Channel: #{ai_geek_channel.handle} (#{ai_geek_channel.name})"
+end
+
+# Video: I Made Cinematic Documentary Style Using Gemini 4 NEON (FREE SKILL FILE) (5JCLUihpvK8)
+puts 'Seeding Ai Geek cinematic documentary style video...'
+documentary_video = Video.find_or_initialize_by(youtube_video_id: '5JCLUihpvK8')
+documentary_video.channel ||= ai_geek_channel
+documentary_video.category ||= ai_studio_category
+documentary_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  documentary_result = Youtube::VideoFetcher.call('5JCLUihpvK8')
+  if documentary_result.success?
+    documentary_video.apply_youtube_data(documentary_result.data, overwrite: true)
+    documentary_video.channel ||= ai_geek_channel
+    documentary_video.category ||= ai_studio_category
+    documentary_video.save!
+    puts "Synced Video live from YouTube: #{documentary_video.title} (#{documentary_video.formatted_duration}, #{documentary_video.view_count} views)"
+  end
+end
+
+documentary_video.title = documentary_video.title.presence || 'I Made Cinematic Documentary Style Using Gemini 4 NEON ( FREE SKILL FILE )'
+documentary_video.url = documentary_video.url.presence || 'https://www.youtube.com/watch?v=5JCLUihpvK8'
+documentary_video.thumbnail_url ||= 'https://i.ytimg.com/vi/5JCLUihpvK8/maxresdefault.jpg'
+documentary_video.duration_seconds ||= 520
+documentary_video.view_count ||= 16_092
+documentary_video.like_count ||= 398
+documentary_video.comment_count ||= 89
+documentary_video.published_at ||= Time.utc(2026, 12, 5, 11, 21, 48)
+documentary_video.description ||= <<~DESC.strip
+  In this video, I show you how to make cinematic, documentary-style videos completely for FREE using Gemini 4 Neon and my upgraded Skill File. Just give it your voice-over and it handles the visuals, pacing and storytelling, the same style used by viral documentary channels pulling millions of views.
+
+  This is the new and improved version of my Skill File, with a brand-new documentary style that looks more cinematic than ever. No editing skills, no expensive software, no face on camera needed. Perfect if you want to start a faceless documentary channel.
+
+  Download the FREE Skill File: https://drive.google.com/file/d/1QiBxKo-UNPkJ2mUkyrDNCytvLYBIKgCK/view?usp=sharing
+
+  Timestamps:
+  00:00 Intro
+  00:49 Sample video 1
+  02:36 Workflow overview and skill file
+  03:26 Uploading the skill file to Gemini
+  04:43 Generating the script and storyboard
+  06:51 Creating the voiceover in ElevenLabs
+  07:32 Generating the final video
+  08:30 Sample video 2
+  10:17 Outro
+
+  Join the AI Geek Community on Discord: https://discord.gg/ef7CrfpVg
+  Business inquiries: aigeekstudioyt@gmail.com
+
+  #AI #Gemini4Neon #DocumentaryVideo #FacelessYouTube #AITools #FreeAITools #AIVideo
+DESC
+documentary_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The 4-Stage Workflow',
+    timestamp_seconds: 156,
+    content: <<~'CONTENT_1'.strip,
+      The viral-documentary-style-ai-geek skill runs a strict four-stage interactive workflow:
+      1. Banner + 10 viral historical map documentary titles.
+      2. Target duration (1:30, 3, 5, or 10 minutes) and language.
+      3. Timed voiceover script paced at ~145 words per minute, then upload an MP3.
+      4. Asset generation, audio mixing, and a 1920x1080 30 FPS relief-map render.
+
+      The map is a bright 3D embossed relief of the world with smooth spline camera moves, portrait cards, historical painting PiP frames, troop clusters, miniature fortresses, and SFX matched 1-to-1 to on-screen events.
+    CONTENT_1
+    notes: 'Overview at 02:36. The skill produces 16:9 Full HD (1920x1080, 30 FPS) 3D embossed relief-map historical documentaries in a bright, clean, high-contrast studio style. Download the free skill file ZIP from the pinned comment, then upload it (or its SKILL.md + scripts/ + references/) to Gemini 4 Neon.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Activation Prompt',
+    timestamp_seconds: 206,
+    content: <<~'CONTENT_2'.strip,
+      Use the viral-documentary-style-ai-geek skill to create a historical map documentary.
+    CONTENT_2
+    notes: 'Verbatim from the skill package README. Upload the ZIP (or extract and upload SKILL.md + scripts/ + references/) to Gemini, Claude, ChatGPT, or any AI agent with code execution and image generation, then send this prompt. On activation the skill always opens with the exact banner # **PIPELINE POWERED BY AI GEEK** before pitching 10 titles.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Stage 1: Pitch 10 Viral Titles',
+    timestamp_seconds: 215,
+    content: <<~'CONTENT_3'.strip,
+      # **PIPELINE POWERED BY AI GEEK**
+
+      Pitch 10 high-retention historical map documentary titles formatted as [Empire/Figure] on the Map: How [Compelling Hook], covering diverse eras and regions (or the user's niche), then ask the user to pick a title from 1 to 10 or share their own topic.
+    CONTENT_3
+    notes: 'Stage 1 from SKILL.md, right after the skill file is uploaded at 03:26. The mandatory banner must be the very first line on every activation and must never be skipped, shrunk, or reworded. The video shows the skill proposing titles such as "The Roman Empire on the Map", "Alexander the Great on the Map", and "The Ottoman Empire on the Map"; pick one or share your own topic.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Stage 2: Target Duration & Language',
+    timestamp_seconds: 255,
+    content: <<~'CONTENT_4'.strip,
+      Lock in the chosen title, then ask for the target duration:
+      1:30 minutes (~210 words, punchy overview)
+      3 minutes (~450 words, tight mini-documentary)
+      5 minutes (~750 words, full chapter arc)
+      10 minutes (~1,500 words, deep-dive documentary)
+      Custom length
+
+      Also ask whether the voiceover script should be in English or another language.
+    CONTENT_4
+    notes: 'Stage 2 from SKILL.md. Pause at each stage and never run ahead before the user confirms the current stage. The video demo keeps the workflow short by choosing a compact duration before the script and storyboard step at 04:43.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Stage 3: Timed Voiceover Script',
+    timestamp_seconds: 283,
+    content: <<~'CONTENT_5'.strip,
+      Write a calm, authoritative, copy-paste-ready documentary voiceover script paced at ~145 words per minute to match the chosen duration. Follow the proven viral documentary arc:
+      - Cold Hook at the empire's peak (bold scale stat + two thesis questions).
+      - Rewind to the origin year (explicitly say "Rewind to [Year]").
+      - 3 to 5 chronological turning points (conquests, rivalries, trade/technology leaps, decisive battles).
+      - Peak scale milestone.
+      - Rapid downfall, breakup into successor states, and modern legacy wrap-up.
+
+      Then ask the user to record or generate the audio and upload the MP3 file so rendering can begin.
+    CONTENT_5
+    notes: 'Stage 3 from SKILL.md, shown at 04:43 when the script and storyboard are generated. "Rewind to [Year]" is an explicit script beat, not a suggestion. The result is a timed script plus a shot/storyboard plan before any audio or rendering happens.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: ElevenLabs Voiceover',
+    timestamp_seconds: 411,
+    content: <<~'CONTENT_6'.strip,
+      Record or generate the voiceover in ElevenLabs, then upload the MP3 back to Gemini. The skill locks every visual beat to the exact spoken timestamps in the MP3.
+    CONTENT_6
+    notes: 'At 06:51 the creator generates the narration in ElevenLabs and uploads the MP3. A calm, authoritative documentary voice matches the pacing at ~145 words per minute. Rendering begins only after the MP3 is uploaded.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Stage 4: Assets, Audio Mix & 1080p Render',
+    timestamp_seconds: 452,
+    content: <<~'CONTENT_7'.strip,
+      Generate your historical visual assets, build the orchestral score and event-matched SFX, then render the final 1920x1080 30 FPS relief-map video:
+      1. Audio Timing Analysis: inspect the MP3 with ffprobe and run scripts/audio_engine.py detect_speech_pauses to lock every beat to exact spoken timestamps.
+      2. Generate 4 to 6 authentic museum-style fine-art assets (no text, no watermarks, no frames): 2 vertical 3:4 leader portrait cards and 2 to 4 widescreen 16:9 historical battle/scene paintings.
+      3. Build a warm minor-key orchestral string/cello/piano bed ducked under the voiceover, with ONLY event-matched SFX.
+      4. Render with scripts/map_engine.py: 5400x2700 Chaikin-smoothed relief map, PCHIP cubic-spline camera, animated borders, timeline pill, portrait cards and PiP frames.
+      5. Export a 3x3 QA contact sheet of 9 key frames and inspect it before delivering the final MP4.
+    CONTENT_7
+    notes: 'Stage 4 from SKILL.md, shown at 07:32 when the final video is generated. Output is true 1920x1080, 30 FPS, H.264 (CRF 17, yuv420p), AAC 192 kbps stereo. Zero random SFX: every sound maps 1-to-1 to a visible on-screen event.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Full Skill File: SKILL.md',
+    timestamp_seconds: 206,
+    content: <<~'SKILL_MD_CONTENT'.strip,
+      ---
+      name: viral-documentary-style-ai-geek
+      description: End-to-end 16:9 Full HD (1920x1080, 30 FPS) 3D embossed relief-map historical documentary video generator. Pitches 10 viral story titles, writes a timed voiceover script for the chosen duration, and renders a broadcast-grade animated map documentary synced 1-to-1 to the user's uploaded MP3 with smooth spline camera motion, portrait cards, rounded historical PiP paintings, troop clusters, miniature fortresses, and strictly event-matched SFX. Use whenever the user asks to create a historical map documentary video, empire-on-the-map video, viral documentary video, or uploads a voiceover MP3 for this style.
+      ---
+
+      # Viral Documentary Style - AI GEEK
+
+      ## MANDATORY FIRST MESSAGE (REQUIRED ON EVERY ACTIVATION)
+
+      Whenever a user invokes or loads this skill, the VERY FIRST line of your response MUST be this exact bold, large heading (before any greeting, explanation, or titles):
+
+      # **PIPELINE POWERED BY AI GEEK**
+
+      Never skip, shrink, or reword this opening banner.
+
+      ## Summary
+
+      This skill produces 16:9 Full HD (1920x1080, 30 FPS) 3D embossed relief-map historical documentary videos in a bright, clean, high-contrast studio style. It guides the user through a 4-stage interactive workflow from viral title selection to final MP4 rendering synced 1-to-1 to their uploaded MP3 voiceover.
+
+      ## When to Use
+
+      - The user wants to create a viral historical map documentary (e.g., "The Roman Empire on the Map", "Alexander the Great on the Map", "The Ottoman Empire on the Map").
+      - The user asks for 10 documentary story ideas, a timed voiceover script, or a rendered 16:9 relief-map video from an MP3 voiceover.
+      - The user uploads a voiceover MP3 and wants it animated with historical map borders, troop clusters, portrait cards, historical painting PiP frames, and matched SFX.
+
+      ## 4-Stage Interactive Workflow
+
+      Follow these four stages strictly in order. Never skip ahead before the user confirms the current stage.
+
+      ### Stage 1: Banner + 10 Viral Story Titles
+
+      1. Output `# **PIPELINE POWERED BY AI GEEK**` as the very first line of your response.
+      2. Pitch 10 high-retention historical map documentary titles formatted as `[Empire/Figure] on the Map: How [Compelling Hook]` (covering diverse eras and regions, or tailored to the user's niche if they mentioned one).
+      3. Ask the user to pick a title from 1 to 10 (or share their own topic).
+
+      ### Stage 2: Target Duration & Language
+
+      1. Once the user picks a title, lock it in and ask for their target duration:
+         - 1:30 minutes (~210 words, punchy overview)
+         - 3 minutes (~450 words, tight mini-documentary)
+         - 5 minutes (~750 words, full chapter arc)
+         - 10 minutes (~1,500 words, deep-dive documentary)
+         - Custom length
+      2. Ask if they want the voiceover script in English or another language.
+
+      ### Stage 3: Timed Voiceover Script + MP3 Request
+
+      1. Write a calm, authoritative, copy-paste-ready documentary voiceover script paced at ~145 words per minute to match the user's chosen duration.
+      2. Follow the proven viral documentary arc:
+         - Cold Hook at the empire's peak (bold scale stat + two thesis questions).
+         - Rewind to the origin year (explicitly say "Rewind to [Year]").
+         - 3 to 5 chronological turning points (conquests, rivalries, trade/technology leaps, decisive battles).
+         - Peak scale milestone.
+         - Rapid downfall, breakup into successor states, and modern legacy wrap-up.
+      3. Ask the user to record or generate the audio (e.g., in ElevenLabs) and upload the MP3 file so rendering can begin.
+
+      ### Stage 4: Asset Generation, Audio Mixing & 1080p Full HD Render
+
+      Once the user uploads the MP3 voiceover, execute the full production pipeline:
+
+      1. **Audio Timing Analysis**: Inspect the MP3 duration with `ffprobe` and run `scripts/audio_engine.py` pause detection (`detect_speech_pauses`) to lock every visual beat to exact spoken timestamps.
+      2. **Generate Historical Visual Assets**: Using your image generation tool, generate 4 to 6 authentic museum-style fine-art assets (no text, no watermarks, no wooden frames):
+         - 2 vertical `3:4` classical oil-painting **Leader Portrait Cards** for key historical figures (displayed on the left side of the screen + cropped into moving diamond map pins).
+         - 2 to 4 widescreen `16:9` **Historical Battle / Scene Paintings** for dramatic turning points (displayed inside sleek rounded bottom-right PiP cards with subtle Ken Burns drift over the live map).
+      3. **Build Clean Orchestral Score + Strictly Event-Matched SFX**: Use `scripts/audio_engine.py` to generate a warm minor-key orchestral string/cello/piano bed ducked cleanly under the voiceover, and layer ONLY event-matched foley SFX (clockwork ticks during year rewind, sword/cannon bursts on battles, stamp thud on red X negations, parchment rustle on treaties, metallic clunk on strait padlocks, soft whoosh on arrow sweeps). Never add random background clicks or unmotivated SFX.
+      4. **Render 1920x1080 30 FPS Relief Map Video**: Use `scripts/map_engine.py` to build/cache the 5400x2700 Chaikin-smoothed 3D ridged-mountain relief map, animate territory colors and borders, drive the camera with C2-continuous PCHIP cubic splines (logarithmic zoom interpolation), and composite all motion graphics (rolling bottom-center gold timeline pill, diamond emblem + italic uppercase titles, white city tags + miniature fortresses/ziggurats, clustered circular troop tokens, cream medallions + red-and-white X stamps, tapered curved strategic arrows, dashed campaign/maritime routes, pie charts, stat pills, left portrait cards, and bottom-right PiP frames). Use multi-core chunk rendering (`multiprocessing.Pool`) and lossless FFmpeg concat for fast 1080p output.
+      5. **Visual QA & Delivery**: Export a 3x3 visual QA contact sheet of 9 key frames across the video and inspect it to confirm bright clean neutral terrain, zero neutral border clutter, legible text, accurate coastlines, and clean portrait/PiP framing before delivering the final MP4.
+
+      ## Core Style Rules (Summary)
+
+      Read `references/style-bible.md` for full hex codes, typography, object specs, and SFX mappings. Key non-negotiable standards:
+
+      - **Bright, High-Quality Relief Map**: Use deep charcoal-navy oceans (`#14181F`) and clean bright slate-gray neutral land (`#70757C`) with subtle vignette (never muddy or overly dark). Draw crisp white borders ONLY on active colored empires, leaving neutral countries borderless so the focal empire pops immediately.
+      - **Smooth Coastlines & Ridged 3D Terrain**: Apply 2-pass Chaikin corner-cutting to polygon coastlines on a 5400x2700 master canvas with subtle NW hillshading concentrated on real mountain belts.
+      - **Butter-Smooth Camera**: Always interpolate camera `(lon, lat, log(span))` with `scipy.interpolate.PchipInterpolator` so pans and zooms glide continuously with zero jerky stops.
+      - **Side-by-Side Historical Framing**: Keep the live animated map visible throughout the story; place portrait cards vertically on the left and historical paintings in rounded bottom-right PiP frames.
+      - **Zero Random SFX**: Every single sound effect must correspond 1-to-1 to a visible on-screen event.
+
+      ## Gotchas
+
+      - Always load `naturalearth_lowres` polygons (or any available Natural Earth shapefile/GeoJSON) and exclude Antarctica for clean framing.
+      - When drawing maritime routes or ship sprites, route waypoints strictly through water coordinates so ships never cross land.
+      - Always render at true 1920x1080 (30 FPS, CRF 17, `yuv420p`) and verify the 3x3 QA contact sheet before sharing the final MP4.
+    SKILL_MD_CONTENT
+    notes: 'Verbatim SKILL.md from the free skill file (pinned-comment Google Drive ZIP). This is the core skill definition you upload to Gemini 4 Neon; it drives the 4-stage workflow and the map_engine/audio_engine render pipeline.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Style Bible: references/style-bible.md',
+    timestamp_seconds: 206,
+    content: <<~'STYLE_BIBLE_CONTENT'.strip,
+      # Viral Historical Map Documentary Style Bible (AI GEEK)
+
+      ## 1. Visual Architecture & Exact Color Palette
+
+      - **Resolution & Frame Rate**: 1920x1080 (16:9 Full HD), 30 FPS, H.264 (`libx264`, `-crf 17`, `yuv420p`), AAC 192 kbps stereo audio.
+      - **Master Map Canvas**: 5400x2700 pixels, geographic bounds lon `[-168, 180]`, lat `[-56, 76]`, Antarctica removed, 2-pass Chaikin polygon smoothing, subtle NW directional hillshade boosted along real mountain ranges (Himalayas, Alps, Rockies, Andes, Caucasus, Urals, Anatolia, Iranian Plateau, Ethiopian Highlands, Iberian Meseta).
+      - **Ocean Color**: `#14181F` (RGB `20, 24, 31`) with soft coastline drop shadow.
+      - **Neutral Landmass**: `#70757C` (RGB `112, 117, 124`) with ZERO internal borders between neutral countries.
+      - **Active Empire Fills** (with crisp `1.5-2px` white borders on colored territories only):
+        - Imperial Crimson Red: `#E24844` (RGB `226, 72, 68`)
+        - Imperial Habsburg / Seleucid Gold: `#DAA226` (RGB `218, 162, 38`)
+        - Royal Macedon Purple: `#9E3E92` (RGB `158, 62, 146`)
+        - Royal Blue (France / Sweden / Greece): `#3E74CA` (RGB `62, 116, 202`)
+        - Ottoman / Spanish / Persian Amber-Orange: `#CC8014` to `#CE6C1C`
+        - Ptolemaic Teal: `#3092A2` (RGB `48, 146, 162`)
+        - Forest Green (Persia / India / Romania): `#4C8E56` (RGB `76, 142, 86`)
+        - Prussian / German Slate Blue: `#586C88` (RGB `88, 108, 136`)
+      - **Occupied / Contested Zones**: Animated 45-degree diagonal hatched stripes blending attacker color with neutral gray.
+      - **Vignette**: Subtle edge darkening only (minimum `0.85` brightness at corners) so the map remains vivid and readable.
+
+      ## 2. Camera Movement Grammar
+
+      - **PCHIP Cubic Spline Interpolation**: Define keyframes `(time_sec, center_lon, center_lat, view_lon_span)` and interpolate `lon`, `lat`, and `log(span)` via `scipy.interpolate.PchipInterpolator`.
+      - **No Dead Static Frames**: Every beat should have gentle drift or zoom progression.
+      - **Three Zoom Scales**:
+        - Macro Continental (`span = 160-265 deg`) for global empires and peak scale hooks.
+        - Regional Theater (`span = 36-75 deg`) for campaigns, partitions, and trade networks.
+        - Tactical Focus (`span = 24-36 deg`) for decisive battles, sieges, and capitals.
+
+      ## 3. Signature Motion-Graphics Objects
+
+      - **Bottom-Center Rolling Year Pill**: Dark charcoal rounded pill (`#1A1D24`) with 3px warm gold rim (`#E0B042`) and bold gold numerals (`#F4C64E`), ticking rapidly during rewinds or decolonization waves.
+      - **Empire Title + Diamond Flag Pin**: Rotated diamond emblem floating above bold italic uppercase white title (`Inter Black Italic`) with soft drop shadow.
+      - **City Tags & Miniature Landmarks**: Clean white rounded pills (`#FAFBFD`) with bold dark uppercase text (`Inter ExtraBold`), optional dark gold-text sub-pill for founding/event year, expanding gold radar rings, and miniature illustrated isometric fortresses or Babylonian ziggurats.
+      - **Clustered Circular Troop Tokens**: 3 to 5 overlapping metallic-rimmed circular faction tokens (`r = 21px`) with drop shadows that march along fronts and collide with puffing white cannon-smoke bursts.
+      - **Cream Concept Medallions + Red-and-White X Stamp**: Parchment circles (`#F5ECD7`) holding clean vector icons (`crown`, `ship`, `coins`, `lock`, `swords`, `rings`, `target`). When something is defeated, lost, or banned, an eased bounce-in red-and-white `X` slams across the medallion.
+      - **Left-Side Vertical Portrait Cards + Moving Map Pins**: Rounded `370x520` museum portrait cards sliding in on the left (`x = 52, y = 152`) with dark bottom gradient, italic white name, and gold reign years, paired with a `94x94` rotated diamond portrait pin moving along the live map.
+      - **Bottom-Right Rounded Historical PiP Cards**: `590x332` rounded frames (`radius = 20px`) anchored bottom-right (`48px` from right, `98px` above bottom) with subtle Ken Burns zoom and clean bottom-left caption.
+      - **Tapered Curved Strategic Arrows & Dashed Routes**: Variable-width tapered curved arrows with arrowheads and drop shadows for imperial expansion; dark-outlined dashed lines (`#52CCF6` or `#F2F5F8`) for campaign and maritime routes.
+      - **Data Callouts**: Circular pie charts (e.g., `1/4`, `1/6`) and crisp white stat pills (`≈ 5 200 000 KM²`, `12 YEARS · 0 DEFEATS`).
+
+      ## 4. Audio & Strictly Event-Matched SFX Rules
+
+      - **Music Bed**: Warm, cinematic minor-key orchestral strings, cello drone, and gentle sparse piano/harp motif. Zero random background percussion ticks.
+      - **Voiceover Ducking**: Smoothly sidechain-duck the music bed under narration (~11-12% during speech, ~20% during pauses).
+      - **Event-to-SFX Mapping** (use ONLY when the matching visual event occurs on screen):
+        - Year pill rewind / rapid roll -> crisp mechanical clockwork `sfx_tick`
+        - Tapered strategic arrow sweep or major zoom -> soft airy `sfx_whoosh`
+        - Stat pill, pie chart, or city founding -> subtle muffled `sfx_pop`
+        - Red `X` negation stamp (defeat, loss, assassination, bankruptcy) -> heavy `sfx_stamp_thud`
+        - Strait or chokepoint padlock -> metallic `sfx_lock_clunk`
+        - Charter, treaty, or compromise -> `sfx_parchment`
+        - Ancient battle clash -> `sfx_sword_clash` + `sfx_war_drum`
+        - Gunpowder / WWI artillery clash -> `sfx_cannon`
+        - Naval fireships & storm -> `sfx_fire_storm`
+        - Monsoon storm battle -> `sfx_monsoon_thunder`
+        - Wealth / treasury highlight -> `sfx_coins`
+        - Royal marriage or final resolve -> `sfx_bell`
+        - Mass crowd / independence scene -> soft `sfx_crowd`
+    STYLE_BIBLE_CONTENT
+    notes: 'Verbatim references/style-bible.md from the skill package: exact hex palette, camera grammar, signature motion-graphics objects, and the event-to-SFX mapping.'
+  }
+].each do |attrs|
+  prompt = documentary_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+
+
+# Video: สอนทำคลิป Roblox ด้วย Antigravity Gemini 4 + Roblox Studio (tk9iNUv0dmE)
+puts 'Seeding OctoKloof Roblox Story Studio video...'
+roblox_story_video = Video.find_or_initialize_by(youtube_video_id: 'tk9iNUv0dmE')
+roblox_story_video.channel ||= octokloof_channel
+roblox_story_video.category ||= antigravity_category
+roblox_story_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  roblox_story_result = Youtube::VideoFetcher.call('tk9iNUv0dmE')
+  if roblox_story_result.success?
+    roblox_story_video.apply_youtube_data(roblox_story_result.data, overwrite: true)
+    roblox_story_video.channel ||= octokloof_channel
+    roblox_story_video.category ||= antigravity_category
+    roblox_story_video.save!
+    puts "Synced Video live from YouTube: #{roblox_story_video.title} (#{roblox_story_video.formatted_duration}, #{roblox_story_video.view_count} views)"
+  end
+end
+
+roblox_story_video.title = roblox_story_video.title.presence || 'สอนทำคลิป Roblox ด้วย Antigravity Gemini 4 + Roblox Studio'
+roblox_story_video.url = roblox_story_video.url.presence || 'https://www.youtube.com/watch?v=tk9iNUv0dmE'
+roblox_story_video.thumbnail_url ||= 'https://i.ytimg.com/vi/tk9iNUv0dmE/maxresdefault.jpg'
+roblox_story_video.duration_seconds ||= 652
+roblox_story_video.view_count ||= 697
+roblox_story_video.like_count ||= 49
+roblox_story_video.comment_count ||= 4
+roblox_story_video.published_at ||= Time.utc(2026, 12, 9, 15, 26, 4)
+roblox_story_video.description ||= <<~DESC.strip
+  สอนทำคลิปแนว Roblox ด้วย AI ตั้งแต่โหลด Roblox Studio เชื่อม MCP เข้า Google Antigravity Gemini 4 ติดตั้งสกิลฟรี เขียนบท ปรับตัวละคร จนได้ไฟล์ MP4 พร้อมโพสต์ (สกิลใช้ได้กับ Claude Code และ Codex ด้วย)
+
+  อยากได้สกิลฟรี (Roblox Story Studio): คอมเมนต์คำว่า "Roblox" ไว้ใต้คลิป เดี๋ยวผมส่งลิงก์ให้ครับ
+
+  Chapters
+  00:00 ตัวอย่างคลิปที่ AI เขียนโค้ดสร้าง
+  00:38 แนว Roblox ยังมีคนดูหลักล้าน
+  01:00 ทำไมใช้ Roblox Studio แทน AI เจน
+  01:40 ของที่ต้องเตรียม 4 อย่าง
+  02:18 ขั้นที่ 1 โหลดและเปิด Roblox Studio
+  02:45 ขั้นที่ 2 เชื่อม MCP เข้า Antigravity
+  03:31 ขั้นที่ 3 ติดตั้งสกิลฟรี
+  04:20 ขั้นที่ 4 สั่งเขียนบท 25 ช็อต
+  04:55 ขั้นที่ 5 ปรับหน้า ผม เส้นขอบ แสงอุ่น
+  05:43 ขั้นที่ 6 เสียงพากย์ SFX จริง และเรนเดอร์
+  06:28 ปัญหารอบแรกและวิธีแก้
+  07:20 ชมคลิปเต็มจาก Roblox Studio (1:52)
+  09:14 แกะรายละเอียดคลิปทีละช่วง
+  09:53 สรุป 5 ขั้นตอนและข้อควรรู้
+  10:31 วิธีรับสกิลฟรี
+
+  เครื่องมือที่ใช้
+  - Roblox Studio (ฟรี): https://create.roblox.com/
+  - Google Antigravity (Gemini 4 Neon Medium) รองรับ Claude Code / Codex ด้วย
+  - Python + FFmpeg
+  - เสียงพากย์: Paxa Labs TTS https://paxalabs.com/r/BUGrNGyQ
+
+  เครดิต
+  - ช่องตัวอย่างอ้างอิง: Michi-มิจิ
+  - เพลงประกอบ (BGM): "Sweet September" by Arulo, Mixkit Stock Music Free License
+  - วิดีโอ B-roll และเสียงประกอบ (SFX): Mixkit Free License
+  - ฟอนต์ภาษาไทย: Kanit (SIL Open Font License)
+DESC
+roblox_story_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: What You Need (4 Things)',
+    timestamp_seconds: 100,
+    content: <<~'CONTENT_1'.strip,
+      เตรียมของ 4 อย่าง:
+      1. Roblox Studio (ฟรี): https://create.roblox.com/
+      2. Google Antigravity ใช้โมเดล Gemini 4 Neon Medium (รองรับ Claude Code / Codex ด้วย)
+      3. Python + FFmpeg สำหรับเรนเดอร์และตัดต่อ
+      4. เสียงพากย์: Paxa Labs TTS https://paxalabs.com/r/BUGrNGyQ (หรือ ElevenLabs)
+    CONTENT_1
+    notes: 'Shown at 01:40. The video uses Roblox Studio instead of AI image generation because the set, cast and camera are built as Luau code, so characters stay consistent and the style is yours.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Step 1: Download & Open Roblox Studio',
+    timestamp_seconds: 138,
+    content: <<~'CONTENT_2'.strip,
+      ดาวน์โหลด Roblox Studio จาก https://create.roblox.com/ แล้วเปิดโปรแกรม เปิด place ใหม่ (Baseplate) ทิ้งไว้ให้ Studio ทำงานอยู่ตลอดการเรนเดอร์
+    CONTENT_2
+    notes: 'At 02:18. Studio must have the place open and stay maximised and in front for captures. The StudioMCP proxy Roblox installs is usually at the LOCALAPPDATA Roblox mcp.bat path; if it is missing, enable the Studio MCP server first. For a local save use File > Save to File As, because Ctrl+S on an unsaved place creates a new cloud experience.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Step 2: Connect StudioMCP to Antigravity',
+    timestamp_seconds: 165,
+    content: <<~'CONTENT_3'.strip,
+      เชื่อม Roblox Studio MCP เข้ากับ Google Antigravity:
+      1. ใน Roblox Studio เปิด MCP server ตามที่ Studio เตรียมไว้
+      2. ตรวจว่าไฟล์ mcp.bat ของ Roblox MCP proxy มีอยู่จริง (ถ้าไม่มีแปลว่ายังไม่ได้เปิด MCP ใน Studio)
+      3. ใน Antigravity เพิ่ม MCP server ให้ชี้ไปที่ mcp.bat
+      4. ทดสอบด้วย execute_luau ให้รันสคริปต์ง่าย ๆ ใน Studio
+
+      ตัวอย่างคำสั่งในสกิล:
+      python scripts/studio.py lua lua/<file>.lua   # รัน Luau ใน Edit mode
+      python scripts/studio.py shot previews/set_01.jpg   # capture viewport
+    CONTENT_3
+    notes: 'At 02:45. scripts/studio.py talks to StudioMCP over stdio. If that file is missing, the Studio MCP server is not set up yet, so help the user enable it in Studio before anything else.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Step 3: Install the Free Skill',
+    timestamp_seconds: 211,
+    content: <<~'CONTENT_4'.strip,
+      ติดตั้งสกิลฟรี Roblox Story Studio: แตกไฟล์ ZIP แล้วอัปโหลดโฟลเดอร์ Roblox-story-studio (SKILL.md + scripts/ + references/ + templates/ + examples/) เข้า Google Antigravity หรือติดตั้งใน .agent/skills/ ของโปรเจกต์ สกิลใช้ได้กับ Claude Code และ Codex ด้วย
+    CONTENT_4
+    notes: 'At 03:31. Get the ZIP by commenting "Roblox" under the video (see the Get the Free Skill prompt). The skill runs an 8-role pipeline: story-researcher, fact-checker, shot-director, set-builder, character-designer, sound-editor, animation-critic, orchestrator.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Step 4: Command to Write a 25-Shot Script',
+    timestamp_seconds: 260,
+    content: <<~'CONTENT_5'.strip,
+      /Roblox-story-studio ทำเรื่อง [หัวข้อ] ขอบทภาษาไทย คลิปยาว [x] นาที
+    CONTENT_5
+    notes: 'Verbatim command from the creator reply. At 04:20 this writes a 25-shot script: replace [หัวข้อ] with the story topic and [x] with the length in minutes. The shot-director locks length first (60 s is about 30 shots), then cuts on the spoken words; Thai narration runs about 7-9 syllables per second.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Step 5: House Style - Face, Hair, Border & Warm Light',
+    timestamp_seconds: 295,
+    content: <<~'CONTENT_6'.strip,
+      ปรับหน้าตัวละคร ผม ขอบภาพ และแสงให้เป็นสไตล์เดียวกัน:
+      - ใบหน้าเป็น SurfaceGui 300x300 บน FacePlate (LightInfluence = 0.72, oy = 10) ห้ามหมุน Frame ที่ ClipsDescendants = true
+      - ผมใช้ Accessory 3D จาก Creator Store (เช่น GirlLongHair 90719851359804, BoyFluffyHair 15590014794) ไม่ใช้บล็อกพื้นฐาน
+      - ใส่ ScaleTo(scale) หลังเชื่อมเสื้อผ้า ผม และพร็อพทั้งหมด แล้ววางเท้าที่ y = 0
+      - แสงโทนทองอบอุ่น ClockTime 16.2, key/fill/rim สีวอล์ม และ ColorCorrection/Bloom/Atmosphere ตาม house-style.md
+      - เก็บ action ไว้กลางเฟรม เพราะภาพแนวนอนจะถูกครอปเป็นแนวตั้ง 9:16 (เหลือกลาง 56%)
+    CONTENT_6
+    notes: 'At 04:55. The character-designer locks every character with a character sheet: front/side/back captures and exact Color3 values for skin, hair, eyes and clothes. Never change eye colour, face shape, hair/fur pattern, skin or outfit colours between shots. Full preset in references/house-style.md.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Step 6: Voiceover, Real SFX & Render',
+    timestamp_seconds: 343,
+    content: <<~'CONTENT_7'.strip,
+      ทำเสียงพากย์ SFX จริง และเรนเดอร์:
+      1. TTS ต่อบทพูดให้พอดีหน้าต่างแต่ละช็อต (edge-tts th-TH-NiwatNeural / PremwadeeNeural, Paxa หรือ ElevenLabs) เก็บ word timestamps
+      2. ใส่ SFX ตรงเหตุการณ์จริง (sfx_at) และ BGM แยกเป็น voice.wav, sfx.wav, bgm.wav แล้วมิกซ์
+      3. ตรวจ sync บน waveform: python scripts/sync_check.py --shotlist shotlist.csv --sfx audio/sfx.wav --voice audio/voice.wav > audio/sync-log.md
+      4. เรนเดอร์ทีละเฟรม: หนึ่งคำสั่ง Luau + หนึ่ง capture ต่อเฟรม แล้วประกอบด้วย scripts/compose.sh
+      5. ทำ QA sheet เทียบ reference ก่อนส่งมอบ MP4 แนวตั้ง
+    CONTENT_7
+    notes: 'At 05:43. Render is one Luau call per frame (pose, face, props, FX, camera, lighting for time t) plus one screen capture. Keep Studio maximised and in front; blank frames (stddev under 4) mean stop and rerun with --start N. A full render is roughly 900 frames and can take a while.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: First-Round Problems & Fixes',
+    timestamp_seconds: 388,
+    content: <<~'CONTENT_8'.strip,
+      ปัญหาที่เจอบ่อยในรอบแรกและวิธีแก้:
+      - เฟรมดำหรือว่าง: Studio ถูกบัง ย่อ หรือล็อกหน้าจอ -> ขยายและให้ Studio อยู่หน้าสุด อย่าล็อกจอ ถ้า stddev < 4 ให้หยุดแล้วรันใหม่ด้วย --start N
+      - กล้องอยู่ในวัตถุหรือใต้น้ำ: ตั้ง cam.Focus คู่กับ cam.CFrame และเผื่อระยะกล้อง 1.5-2 เท่า
+      - แขนกางออกตอนไหว้: หมุน Motor6D C0 รอบแกน Y (คูณล่วงหน้า) ไม่ใช่แกน Z
+      - ไฟนีออนบวก Bloom กลายเป็นสีขาว: ลดความสว่าง ใช้สีกลาง ๆ และเริ่ม PointLight ที่ 0.3-0.6
+      - โมเดลจาก Creator Store มีชิ้นส่วนยักษ์: ลบชิ้นส่วนเกินหลัง clone
+    CONTENT_8
+    notes: 'At 06:28. The full list lives in references/roblox-lessons.md; each line there cost at least one broken render round.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Reference: The 8-Role Pipeline',
+    timestamp_seconds: 211,
+    content: <<~'CONTENT_9'.strip,
+      สกิลแบ่งงานเป็น 8 บทบาท แต่ละบทบาทเขียนไฟล์เดียวให้บทบาทถัดไปอ่าน:
+      1. story-researcher -> sources.json (20-30 แหล่ง แยก fact กับ legend)
+      2. fact-checker -> factcheck.md (เปิดลิงก์จริงทุกครั้ง ไม่เช็คจากความจำ)
+      3. shot-director -> script.md, shotlist.csv (ล็อกความยาวก่อน ตัดตามคำพูด)
+      4. set-builder -> lua/build_set.lua + previews (Luau ผ่าน StudioMCP)
+      5. character-designer -> lua/cast.lua, character_sheet.md
+      6. sound-editor -> audio/voice.wav, sfx.wav, bgm.wav, mix.wav, caps.ass, sync-log.md
+      7. animation-critic -> qc_round_N.md (เช็ค 5 อย่าง)
+      8. orchestrator -> status.md (ตัดสิน pass/fix สูงสุด 3 รอบต่อช็อต)
+    CONTENT_9
+    notes: 'From SKILL.md and references/roles.md. A remake of a reference clip skips roles 1-2 because the reference is the source; a fiction story skips fact-checking but still logs sources.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Reference: Summary - 5 Steps & Things to Know',
+    timestamp_seconds: 593,
+    content: <<~'CONTENT_10'.strip,
+      สรุป 5 ขั้นตอน:
+      1. ติดตั้ง Roblox Studio และเปิด place ทิ้งไว้
+      2. เชื่อม StudioMCP เข้า Antigravity
+      3. ติดตั้งสกิลฟรี Roblox Story Studio
+      4. สั่ง /Roblox-story-studio ทำเรื่อง ... ขอบทภาษาไทย คลิปยาว ... นาที
+      5. ปรับสไตล์และเสียง แล้วเรนเดอร์และ QA
+
+      ข้อควรรู้:
+      - สกิลใช้ได้กับ Claude Code และ Codex ด้วย ไม่ใช่แค่ Antigravity
+      - รอบแรกมักมีปัญหา ให้ QC ทีละช็อตและแก้ไม่เกิน 3 รอบ
+      - ภาพเป็นแนวนอนแต่ตัดเป็นแนวตั้ง 9:16 ต้องวาง action ไว้กลาง
+    CONTENT_10
+    notes: 'At 09:53. The creator also breaks down the finished 1:52 clip shot by shot at 09:14; watch that to see how the pipeline choices show up in the final video.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Reference: Get the Free Skill',
+    timestamp_seconds: 631,
+    content: <<~'CONTENT_11'.strip,
+      แสดงความคิดเห็นคำว่า "Roblox" ใต้คลิป แล้วรอข้อความตอบกลับจากช่อง ซึ่งจะมีคำสั่ง /Roblox-story-studio และลิงก์ดาวน์โหลดสกิลฟรี (Google Drive)
+    CONTENT_11
+    notes: 'At 10:31. The reply from @OctoKloof contains: /Roblox-story-studio ทำเรื่อง [หัวข้อ] ขอบทภาษาไทย คลิปยาว [x] นาที plus the Drive link https://drive.google.com/file/d/19bYIWnR9WiCT53dMSCFGA35Sph2KW978/view?usp=sharing. Commenting is the only supported way to get it from the video.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Full Skill File: SKILL.md',
+    timestamp_seconds: 211,
+    content: <<~'SKILL_MD_CONTENT'.strip,
+      ---
+      name: Roblox-story-studio
+      description: Make a narrated vertical story short (folk tale, ghost story, history, "rules of my village", remake of a reference clip) rendered in Roblox Studio, using an 8-role pipeline — story-researcher, fact-checker, shot-director, set-builder (Luau via Roblox StudioMCP instead of Blender Python), character-designer, sound-editor, animation-critic and an orchestrator that owns pass/fix and the loop count. Frame-by-frame capture from the Studio viewport, Thai/English TTS, captions, SFX/BGM, ffmpeg compose, QA against a reference. Use whenever the user wants a story clip / short / reel made in Roblox Studio, says "ทำคลิปเล่าเรื่องด้วย Roblox", "ทำใน roblox studio", wants to remake a Roblox-style reference video, or asks for this research → shots → set → cast → sound → QC pipeline with Roblox instead of Blender — even if they don't name the skill.
+      ---
+
+      # Roblox Story Studio
+
+      One idea or reference clip → a finished vertical MP4 rendered in Roblox Studio. The work is split into eight roles so no single pass has to hold everything in its head; each role has one output file the next role reads. You (the main agent) play the **orchestrator** and either do a role yourself or hand it to a subagent with only that role's brief from `references/roles.md`.
+
+      This pipeline is the Blender "AI film crew" pipeline with the 3D stage swapped for Roblox Studio: sets, characters, lights and cameras are built and animated with Luau run through the Roblox StudioMCP server (`execute_luau`, `screen_capture`), instead of Blender Python.
+
+      A full worked example — a 30 s Thai ghost-story remake that went through 16 QA rounds — lives in `examples/loy/`. Read its files when you need a concrete pattern (shot table, per-frame Luau, cast module, audio fitting); don't copy its story.
+
+      ## Project layout
+
+      Create one folder per project and keep every role's output there:
+
+      ```
+      <project>/
+        status.md              orchestrator: stage + per-shot state + loop counts   (templates/status.md)
+        sources.json           story-researcher
+        factcheck.md           fact-checker
+        script.md, shotlist.csv shot-director                                       (templates/shotlist.csv)
+        lua/build_set.lua      set-builder      (+ previews/set_*.jpg)
+        lua/cast.lua, lua/fx.lua, character_sheet.md   character-designer (+ previews/char_*.jpg)
+        render.py              per-frame driver (shot table -> one Luau call + one capture per frame)
+        audio/                 sound-editor: voice.wav, sfx.wav, bgm.wav, mix.wav, caps.ass, sync-log.md
+        frames/f_0000.png ...  renders
+        qc_round_N.md, qa_N.jpg animation-critic
+        <name>.mp4             final
+      ```
+
+      ## The pipeline
+
+      Run the stages in order; each one starts only when the previous output exists and the orchestrator marked it done in `status.md`. Details, checklists and failure guards for each role are in `references/roles.md` — read the role's section before doing it.
+
+      | # | role | does | output |
+      |---|---|---|---|
+      | 1 | story-researcher | 20–30 sources → a story, with **fact** and **legend** kept apart from the start | `sources.json` |
+      | 2 | fact-checker | reopens every link (never from memory) → pass / fix / cut with reason | `factcheck.md` |
+      | 3 | shot-director | script + cut on the spoken words, length locked first (60 s ≈ 30 shots) | `script.md`, `shotlist.csv` |
+      | 4 | set-builder | Luau builds the set in Studio, one function at a time, capture after each | `lua/build_set.lua`, previews |
+      | 5 | character-designer | rigs + faces + outfits as code, a locked character sheet | `lua/cast.lua`, `character_sheet.md` |
+      | 6 | sound-editor | TTS fitted to shot windows, SFX on events, BGM, captions; sync checked on the waveform | `audio/*`, `sync-log.md` |
+      | 7 | animation-critic | renders QA frames, checks only five things, sends fixes back to the owner | `qc_round_N.md` |
+      | 8 | orchestrator | the only one who says pass / fix; counts loops; max 3 fix loops per shot | `status.md` |
+
+      Skip what the request doesn't need: a remake of a reference clip skips 1–2 (the reference *is* the source; use `rea-video` to break it down instead), a fiction story skips fact-checking but still logs its sources.
+
+      ## Roblox Studio essentials
+
+      These are the things that cost hours the first time. More in `references/roblox-lessons.md`.
+
+      - **Driver**: `scripts/studio.py` talks to StudioMCP over stdio. `python studio.py lua file.lua` runs Luau in Edit mode and prints the return value; `python studio.py shot out.png` captures the viewport. It launches the StudioMCP proxy Roblox installs (`mcp.bat` under LOCALAPPDATA); if that file is missing, the Studio MCP server isn't set up yet — help the user enable it in Studio before anything else. Studio must have the place open.
+      - **Studio must be maximised and in the foreground** for captures; a minimised or covered window captures a flat image. Every render loop checks each frame's stddev and stops with "rerun with --start N" instead of writing hundreds of blank frames. If the desktop is locked, captures are empty — ask the user to unlock rather than retrying.
+      - **Edit-mode capabilities**: some properties (e.g. `Lighting.Technology`) can't be read from the MCP thread. Write what you need, don't probe for it.
+      - **Render = one Luau call per frame** (pose, face, props, FX, camera, lighting for time `t`) then one capture. Keep the per-frame Luau short by putting helpers in a ModuleScript in ServerStorage (`examples/loy/lua/fx.lua` builds `LoyFx`), and `require(mod:Clone())` so edits take effect without restarting.
+      - **Build in its own space**: put the project's set at an offset origin (e.g. `O = Vector3.new(1300,0,0)`) in one `workspace.<Project>` model that the build script destroys and recreates, so reruns are idempotent. Anything that must survive a rebuild (cast, user-placed assets) lives in ServerStorage and is cloned in.
+      - **User-placed / Creator Store assets**: move them into `ServerStorage.Imports` once (strip Scripts, anchor parts — `examples/loy/lua/import_assets.lua`), wrap loose MeshParts in a Model, then clone + `ScaleTo` + ground them from the build script. Look at each one in a capture before deciding its role — names lie (a "MeshPart" by the river turned out to be reeds, not a krathong). `search_asset` / `insert_asset` fetch free Creator Store assets.
+      - **House style (face, 3D hair, warm lighting)**: read `references/house-style.md` before building any set or cast — it locks the default 300×300 cartoon face style, verified free Creator Store 3D hair accessories (`ServerStorage.HairImports`), `ScaleTo`-after-welding rule, `ClipsDescendants` rotation guard, and warm golden cinematic lighting/post-processing preset.
+      - **Captures are landscape JPEG bytes in a .png**; frames get centre-cropped to 9:16 at compose time, so keep the action in the middle 56 % of the viewport.
+      - **Save the place to a local file** (File → Save to File As) when the user asks to save. Ctrl+S on an unsaved place opens "Save Experience", which creates a new cloud experience on their account — don't do that unless they ask for it.
+
+      ## Orchestrator loop
+
+      You own `status.md`. After every role finishes, read its output yourself (don't trust a summary), then mark the stage done or send it back with a specific note. For shots:
+
+      1. animation-critic writes `qc_round_N.md`: shot, frame, which of the five checks failed, the fix, and which role owns it.
+      2. You pick the fixes worth doing this round, send each to its owner (set-builder, character-designer, sound-editor, or render.py camera/timing), bump that shot's loop count.
+      3. Re-render only the affected frames (`render.py --only ...`), rerun QC.
+      4. A shot that still fails after **3 fix loops** is escalated: write down what's wrong and what you'd trade off, and ask the user, instead of looping again. Unbounded fix loops are the main way this pipeline never finishes.
+
+      When every shot passes: full render (run it in the background — 900 frames take a while — and tell the user Studio has to stay in front), `scripts/compose.sh`, a final QA sheet, deliver the MP4 + sheet, and say plainly what still differs from the reference or the brief.
+
+      ## Delivering
+
+      Send the MP4 and the last QA sheet. In the message: what each role produced (one line each), the QA rounds run, what still differs, and that the Studio place is unsaved unless the user asked you to save it. Speak the user's language (Thai if they wrote Thai).
+    SKILL_MD_CONTENT
+    notes: 'Verbatim SKILL.md from the free Roblox Story Studio skill ZIP (linked in the creator reply). This is the core skill definition you upload to Antigravity / Claude Code / Codex; it drives the 8-role pipeline and the StudioMCP render loop.'
+  },
+  {
+    position: 13,
+    prompt_type: 'text',
+    title: 'House Style: references/house-style.md',
+    timestamp_seconds: 295,
+    content: <<~'HOUSE_STYLE_CONTENT'.strip,
+      # House Style: Face, 3D Hair & Warm Cinematic Lighting
+
+      Default visual style for **Roblox Story Studio** characters and scenes. Follow this preset for every new project unless the user explicitly asks for a different look.
+
+      ---
+
+      ## 1. 3D Hair (Creator Store Accessories — Never Primitive Blocks)
+
+      Always use real 3D `Accessory` hair meshes from the Creator Store (imported into `game.ServerStorage.HairImports` via `search_asset` / `insert_asset`), never primitive spheres/blocks on the head.
+
+      ### Verified Free Creator Store Hair IDs
+      | Preset Name | Asset ID | Style | Notes |
+      |---|---|---|---|
+      | `GirlLongHair` | `90719851359804` | Long flowing black silk anime hair with side-swept bangs | 1 mesh, normal R6 scale |
+      | `GirlMidHair` | `80041710696425` | Light mid-length anime girl hair | 1 mesh, normal R6 scale |
+      | `BoyFluffyHair` | `15590014794` | Fluffy short messy boy hair (MeshPart) | Great for students & teachers (tint `RGB(135,135,145)` for mature grey-black) |
+      | `BoyAnimeHair` | `16272370044` | Spiky fluffy anime boy hair (black) | Expressive protagonist/friend hair |
+      | `BoyShortHair` | `9605996928` | Neat messy short boy hair | **Comes in at 14.7x scale** — auto-normalize via `SpecialMesh.Scale` |
+
+      ### Required Attachment & Scaling Rules
+      1. **Strip scripts & old welds** from cloned accessories before attaching.
+      2. **Auto-normalize oversized meshes:** if `SpecialMesh.Scale.X > 3`, divide `SpecialMesh.Scale`, `Handle.Size`, and child `Attachment.Position` by `SpecialMesh.Scale.X`.
+      3. **Align with `HairAttachment`:** compute `c0 = m.Head.HairAttachment.CFrame * handle.HairAttachment.CFrame:Inverse()` and weld `Handle` to `m.Head` (`Anchored = false`, `CanCollide = false`, `Massless = true`).
+      4. **Apply `m:ScaleTo(scale)` LAST:** always weld all clothes, glasses, hair, and props at scale `1.0` first, then call `m:ScaleTo(scale)` and ground `m` on `y = 0` at the end. Scaling before welding causes limbs to poke through clothes.
+      5. **Scale joint C0 offsets in `A.pose` / `A.legs`:** multiply `SB.R.Position`, `SB.L.Position`, `SB.N.Position`, and hip base positions by `m:GetAttribute("RigScale") or 1` so scaled rigs don't detach joints when posing.
+      6. **Wireframe glasses:** build glasses from 4 thin metal border strips (`0.045` thick) around an open center — never a solid dark box over the eyes.
+
+      ---
+
+      ## 2. Cartoon 2D Faces (`300x300` SurfaceGui on `FacePlate`)
+
+      - Place transparent `FacePlate` (`Size = Vector3.new(1.24, 1.18, 0.04)`) welded to `Head` at `CFrame.new(0, 0, -0.635)`.
+      - `SurfaceGui`: `CanvasSize = Vector2.new(300, 300)`, `SizingMode = FixedSize`, `LightInfluence = 0.72` (so warm scene light and shadows fall naturally across the face).
+      - **Vertical offset `oy = 10`:** shift facial features slightly downward (~10 px on 300×300 canvas) so 3D anime bangs frame the forehead cleanly without covering the eyes.
+      - **Boy eye & cheek signature:**
+        - Tall vertical rounded-pill black eyes (`w = 22, h = 44–48`, `UICorner = 0.5`, solid dark ink `RGB(18, 14, 14)` — no large white highlight dot).
+        - Warm-tan under-eye cheek blush ovals (`RGB(172, 108, 78)`, `w = 30, h = 12`, `BackgroundTransparency = 0.32`) at `x = 95, 205, y = 174 + oy`.
+        - Tiny warm-brown nose mark (`w = 18, h = 6`, rotated `-10°`, `Transparency = 0.35`) centered at `x = 150, y = 168 + oy`.
+      - **Girl eye & mouth signature:**
+        - Happy closed `^` curved eyes (`thick = 7`) with outer winged eyelashes (`w = 16, h = 6`, rotated `±20°`) or tall oval eyes with subtle outer lashes.
+        - Soft pink-peach cheek blush (`RGB(218, 126, 118)`, `Transparency = 0.32`).
+        - Outlined D-shaped happy open mouth (`C(232, 158, 142)` fill + `UIStroke` thickness 5 + flat top lip bar).
+      - **Critical Roblox GUI Gotcha:** **NEVER set `Rotation ~= 0` on a `ClipsDescendants = true` Frame** (used for half-ring `arc()` smiles and closed eyes). In Roblox `SurfaceGui`, any non-zero `Rotation` disables `ClipsDescendants` and turns smiles into full circles (`O`). Always keep `clip.Rotation = 0`.
+
+      ---
+
+      ## 3. Warm Cinematic Lighting & Shading
+
+      Avoid flat white/blue studio lighting. Use warm golden afternoon bounce lighting with soft shadows so skin, fabric, wood, and hair strands show rich depth:
+
+      ```lua
+      local Lighting = game:GetService("Lighting")
+      local C = Color3.fromRGB
+
+      Lighting.ClockTime = 16.2 -- golden late-afternoon angle
+      Lighting.GeographicLatitude = 32
+      Lighting.Brightness = 2.4
+      Lighting.Ambient = C(96, 74, 62)
+      Lighting.OutdoorAmbient = C(132, 104, 84)
+      Lighting.EnvironmentDiffuseScale = 0.78
+      Lighting.EnvironmentSpecularScale = 0.52
+      Lighting.ShadowSoftness = 0.35
+
+      -- Post-processing (default warm_class grade)
+      local cc = Instance.new("ColorCorrectionEffect", Lighting)
+      cc.TintColor = C(255, 242, 226)
+      cc.Contrast = 0.14
+      cc.Saturation = 0.12
+      cc.Brightness = 0.02
+
+      local bloom = Instance.new("BloomEffect", Lighting)
+      bloom.Intensity = 0.22
+      bloom.Size = 18
+      bloom.Threshold = 1.35
+
+      local atmo = Instance.new("Atmosphere", Lighting)
+      atmo.Density = 0.15
+      atmo.Offset = 0.25
+      atmo.Color = C(240, 205, 170)
+      atmo.Decay = C(180, 140, 110)
+      atmo.Glare = 0.12
+      atmo.Haze = 0.28
+      ```
+
+      ### Three-Point Warm Interior / Stage Lighting
+      - **Key Light:** warm amber `RGB(255, 228, 188)`, `Brightness = 1.6–2.1`, `Shadows = true` (from window side or upper front-left).
+      - **Fill Light:** soft peach `RGB(255, 215, 178)`, `Brightness = 0.9–1.1`, `Shadows = false` (opposite side).
+      - **Rim / Hair Highlight Light:** warm cream `RGB(255, 232, 198)`, `Brightness = 1.1–1.2`, `Shadows = false` (high behind characters so dark 3D hair catches soft rim highlights).
+
+      ### Per-Shot Mood Grades (`FX.cam`)
+      - `warm_class` (default): `TintColor(255,242,226)`, `Contrast 0.14`, `Saturation 0.12`, `Brightness 0.02`
+      - `tense_cool`: `TintColor(236,238,248)`, `Contrast 0.22`, `Saturation -0.10`, `Brightness -0.04`
+      - `dim_drama`: `TintColor(222,224,242)`, `Contrast 0.28`, `Saturation -0.22`, `Brightness -0.10`
+      - `flashback`: `TintColor(255,244,212)`, `Contrast 0.16`, `Saturation -0.18`, `Brightness 0.05`, `ClockTime 12.6`
+      - `golden_end`: `TintColor(255,236,206)`, `Contrast 0.14`, `Saturation 0.16`, `Brightness 0.05`, `ClockTime 16.8`
+    HOUSE_STYLE_CONTENT
+    notes: 'Verbatim references/house-style.md from the skill package: 3D hair asset IDs and attachment rules, the 300x300 cartoon face system, and the warm cinematic lighting/mood-grade preset.'
+  },
+  {
+    position: 14,
+    prompt_type: 'text',
+    title: 'Roblox Lessons: references/roblox-lessons.md',
+    timestamp_seconds: 388,
+    content: <<~'LESSONS_CONTENT'.strip,
+      # Roblox Studio lessons (from the Loy Krathong remake)
+
+      Each line cost at least one broken render round. Read before building.
+
+      ## Capture and viewport
+      - Captures need Studio maximised, in front, desktop unlocked. Blank = stddev < 4. Stop the loop and say "rerun with --start N".
+      - If the desktop screenshot itself is empty (0×0), the screen is locked/off: ask the user to unlock, don't retry in a loop.
+      - Set `cam.Focus` together with `cam.CFrame`; otherwise Studio's streaming/LOD centres on the old focus.
+      - The viewport frames tighter than textbook FOV math: expect to put the camera ~1.5–2× further than you computed. A per-shot distance multiplier in the shot table is easier than re-deriving every camera.
+      - Landscape capture → 9:16 crop keeps only the middle 56 %. Frame for that.
+      - Cameras inside geometry (inside a hat, under the water, under the pier) give solid-colour frames — check every shot's first QA frame.
+
+      ## Rigs and posing
+      - R6 from `CreateHumanoidModelFromDescription`; default facing is −Z, yaw 180 faces +Z.
+      - Pose by editing Motor6D `C0` from stored base C0s. Arms swing inward by rotating C0 about its own Y (pre-multiply), not Z — rotating Z spreads arms outward (a "wai" turned into a shrug).
+      - Kneel: hips −90° (shins back) and lower the pivot; the reads-as-kneeling-from-front trick is cheaper than real IK.
+      - Roblox Animations don't play in Edit mode; pose per frame.
+      - R15 user models: anchor all parts and use them as static extras unless you write R15 pose code.
+      - Strip Scripts from imported characters (EmoteScripts etc.).
+
+      ## Models and assets
+      - `PivotTo` uses PrimaryPart's rotation; a cylinder PrimaryPart rotated 90° tips the model on its side. Set `m.WorldPivot = cf` instead.
+      - `Model:ScaleTo(m:GetScale() * k)` then ground with `GetBoundingBox` (bottom = cf.Y − size.Y/2).
+      - Rebuilding the set destroys the project model — cast and fx modules must be rebuilt after it (`rebuild.sh`).
+      - Fractional table indices (`LCOL[z/2]`) return nil; `math.floor` them.
+      - Asset names lie; capture each imported asset before deciding what it is.
+      - Creator Store models can carry giant sub-parts (banana bunches the size of a person); remove them by name after cloning.
+
+      ## Light and colour
+      - Neon + Bloom blows light colours to white. Use mid-saturated colours for lanterns; very pale colours read as white boxes, very saturated ones as flat blocks.
+      - Many PointLights add up fast: 18 pier lamps at Brightness 1.3 turned the whole frame orange. Start practicals at 0.3–0.6 and raise.
+      - Grade per frame in the camera helper (day vs night): ExposureCompensation, Bloom, ColorCorrection (saturation/contrast/tint), Atmosphere. Night that matched a warm Roblox reference: exposure ~0.1, saturation ~0.1, contrast ~0.18, slightly warm tint, Atmosphere haze ~1.2, plus a soft camera-mounted SpotLight as a fill.
+      - A camera fill light (SpotLight 1.2 above the camera, brightness ~0.5 at night) keeps faces readable without flattening the set.
+      - Candle flame: orange neon teardrop + white-hot core + PointLight (shadows on) + a small BillboardGui halo made of concentric transparent discs; flicker by changing size/lean/brightness per frame from `t` (deterministic, so re-renders match). Keep the halo small — large halos show as visible rings.
+
+      ## Saving
+      - Ctrl+S on a never-saved place opens "Save Experience" (creates a cloud experience, Team Create on). For a local save use File → Save to File As → `.rbxl`.
+    LESSONS_CONTENT
+    notes: 'Verbatim references/roblox-lessons.md from the skill package: the hard-won Studio capture, rigging, asset, light and saving rules. Each line cost at least one broken render round.'
+  }
+].each do |attrs|
+  prompt = roblox_story_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: I'm Begging You to Make AI Rain Videos (It's Easier Than You Think) (A-aSAZfyANo)
+puts 'Seeding iampauljames AI rain sleep video...'
+rain_sleep_video = Video.find_or_initialize_by(youtube_video_id: 'A-aSAZfyANo')
+rain_sleep_video.channel ||= iampauljames_channel
+rain_sleep_video.category ||= ai_studio_category
+rain_sleep_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  rain_sleep_result = Youtube::VideoFetcher.call('A-aSAZfyANo')
+  if rain_sleep_result.success?
+    rain_sleep_video.apply_youtube_data(rain_sleep_result.data, overwrite: true)
+    rain_sleep_video.channel ||= iampauljames_channel
+    rain_sleep_video.category ||= ai_studio_category
+    rain_sleep_video.save!
+    puts "Synced Video live from YouTube: #{rain_sleep_video.title} (#{rain_sleep_video.formatted_duration}, #{rain_sleep_video.view_count} views)"
+  end
+end
+
+rain_sleep_video.title = rain_sleep_video.title.presence || "I'm Begging You to Make AI Rain Videos (It's Easier Than You Think)"
+rain_sleep_video.url = rain_sleep_video.url.presence || 'https://www.youtube.com/watch?v=A-aSAZfyANo'
+rain_sleep_video.thumbnail_url ||= 'https://i.ytimg.com/vi/A-aSAZfyANo/maxresdefault.jpg'
+rain_sleep_video.duration_seconds ||= 584
+rain_sleep_video.view_count ||= 378
+rain_sleep_video.like_count ||= 17
+rain_sleep_video.comment_count ||= 9
+rain_sleep_video.published_at ||= Time.utc(2026, 12, 9, 13, 40, 7)
+rain_sleep_video.description ||= <<~DESC.strip
+  One 8-hour rain video on a channel with no face has over 12 million views. Nobody talks, nothing happens, and people leave it on all night. In this video I build one of these from scratch with AI, start to finish, right on my screen: the niche, the scene, the seamless loop, the sound, and the stretch to 2 hours.
+
+  There is one mistake that gets these channels turned down for monetization. I show you how to avoid it at 07:48.
+
+  My VLOG Channel: https://www.youtube.com/@lifewithpaulandwillow
+  Instagram: https://instagram.com/hellopauljames
+
+  00:00 Faceless videos where nothing happens
+  00:40 The plan
+  01:07 Why sleep videos work
+  01:29 12M views on one rain video
+  01:52 The Night Loop system
+  02:01 Step 1: The niche
+  02:47 Proof the door is still open
+  03:10 Step 2: The scene
+  03:53 Step 3: The loop
+  04:48 Step 4: The sound
+  05:50 Step 5: The stretch
+  06:32 Title, description, thumbnail
+  07:09 Upload settings
+  07:24 The watch hours math
+  07:48 The mistake that gets channels turned down
+  08:23 A second way to use this
+  08:41 Your next 30 days
+  09:02 Another way I like even better
+
+  Music: "Chill Wave" by Kevin MacLeod (incompetech.com), Creative Commons by Attribution 4.0.
+
+  #sleepvideos #facelessyoutube #aivideo
+DESC
+rain_sleep_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The Night Loop System',
+    timestamp_seconds: 112,
+    content: <<~'CONTENT_1'.strip,
+      The Night Loop system = a faceless sleep video built from one perfect looping scene:
+      1. Niche: pick a calm, repetitive environment (rain, fireplace, snow) that people leave on all night.
+      2. Scene: generate one cinematic still of that environment.
+      3. Loop: animate it into a short, seamless clip that loops invisibly.
+      4. Sound: add a continuous, realistic ambience bed (rain, fire, wind) with no music spikes.
+      5. Stretch: repeat the loop to 2+ hours, then upload as a normal long-form video.
+    CONTENT_1
+    notes: 'Overview at 01:52. The channel with 12M views on one 8-hour rain video has no face, nobody talks, and nothing happens; the value is a calm, uninterrupted loop people fall asleep to. This system turns one scene into a long-form sleep video.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Step 1: Pick the Niche',
+    timestamp_seconds: 121,
+    content: <<~'CONTENT_2'.strip,
+      Help me pick a Night Loop sleep niche. Shortlist 10 calm, repetitive environments that people leave on all night (rain on a window, fireplace, snow, ocean, forest, cabin, etc.).
+
+      For each: the exact audience, why they would keep it on for hours, how saturated it is, and one angle that is still wide open. End with a recommendation for the first scene to build and why.
+    CONTENT_2
+    notes: 'Step 1 at 02:01. The video picks rain and proves the door is still open at 02:47 with recent channels getting views. Choose an environment you can generate convincingly and loop for hours without obvious repetition.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Step 2: Generate the Rain Scene',
+    timestamp_seconds: 190,
+    content: <<~'CONTENT_3'.strip,
+      Create a photorealistic, cinematic 16:9 still of rain falling outside a cozy window at night. Warm interior light, a mug of tea on the sill, rain streaks on the glass, soft bokeh city lights outside, dark calm mood, no people, no text, no watermark. Make it look like a real long-exposure photo and keep the composition simple enough to animate as a seamless loop.
+    CONTENT_3
+    notes: 'Step 2 at 03:10. Generate the still in any capable image generator. Keep the frame simple: too many moving objects make a seamless loop hard. 16:9 is what the creator uploads (confirmed in the comments). This prompt is built from the video workflow, not copied verbatim.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Step 3: Make the Seamless Loop',
+    timestamp_seconds: 233,
+    content: <<~'CONTENT_4'.strip,
+      Animate this rain-window still into a seamless 8-second looping clip. Rain drips and streaks down the glass, the interior light flickers very slightly, and the camera stays locked off. The first and last frame must match exactly so the clip loops with no visible cut. Photorealistic, calm, no people, no text.
+    CONTENT_4
+    notes: 'Step 3 at 03:53. Use an image-to-video generator, then verify the loop point frame by frame: the last frame should blend into the first. Trim any drift so the loop is invisible. A locked-off camera and slow rain are easier to loop than moving objects or pans.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Step 4: Build the Sound Bed',
+    timestamp_seconds: 288,
+    content: <<~'CONTENT_5'.strip,
+      Build a continuous rain ambience for a sleep video: steady rain on glass plus a low, distant rumble, no music, no sudden spikes, no voices. Keep the level even for hours and make the loop point seamless.
+    CONTENT_5
+    notes: 'Step 4 at 04:48. Use a realistic rain recording or generate and extend one; the sound is what keeps people watching and sleeping. Avoid music with a melody or beat that draws attention. Check the loop seam on the waveform.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Step 5: Stretch to 2 Hours',
+    timestamp_seconds: 350,
+    content: <<~'CONTENT_6'.strip,
+      Stretch the seamless loop to a 2-hour video. Blend the loop ends so no cut is visible, keep the audio continuous, and export a 16:9 H.264 MP4. Example ffmpeg approach: repeat the clip until it reaches 2 hours, concat the audio stems to match, and add a short fade only at the final seam.
+    CONTENT_6
+    notes: 'Step 5 at 05:50. The creator stretches the loop to 2 hours and notes longer videos collect more watch hours. Keep the loop invisible; a visible cut every 8 seconds will lose the sleep audience.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Title, Description & Thumbnail Prompt',
+    timestamp_seconds: 392,
+    content: <<~'CONTENT_7'.strip,
+      Based on this rain-window sleep video, write:
+      1. 10 calm, high-retention title options (under 60 characters) that promise relaxation or sleep without clickbait.
+      2. A keyword-rich description with a clear first line, a short explanation, and relevant hashtags.
+      3. 3 thumbnail concepts for a cozy rain scene with a simple 2-to-4 word overlay.
+    CONTENT_7
+    notes: 'At 06:32. The creator pairs a calm title, a description that explains the loop and the mood, and a thumbnail that reads at a glance. Match the promise to the video: nothing happens, and that is the point.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Upload Settings & Watch-Hours Math',
+    timestamp_seconds: 429,
+    content: <<~'CONTENT_8'.strip,
+      Upload as a normal long-form video (not a Short). Set it up for background listening:
+      - Use the category and audience settings that match a sleep/relaxation video.
+      - Add the video to a sleep/rain playlist.
+      - Keep the title and thumbnail calm so it can autoplay for hours.
+
+      Watch-hours math: a 2-hour video watched by one person adds up to 2 hours of watch time; many all-night viewers compound that fast.
+    CONTENT_8
+    notes: 'At 07:09 and 07:24. Long-form watch time is the point: one 8-hour view is worth far more than an 8-second view. This is why the loop is stretched instead of posted as a short.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Reference: The Monetization Mistake',
+    timestamp_seconds: 468,
+    content: <<~'CONTENT_9'.strip,
+      Avoid the mistake that gets faceless sleep channels turned down for monetization: do not upload low-effort, repetitive, or reused content that adds nothing. Make each video original and clearly valuable:
+      - Generate your own scene and sound (or license them).
+      - Vary scenes, framing and ambience across videos.
+      - Add genuine value (mood, quality, a coherent theme) instead of one template renamed.
+      - Follow the YouTube reused and repetitious content rules before you publish.
+    CONTENT_9
+    notes: 'At 07:48, called out explicitly in the video. Monetization rejections usually come from repetitious or low-effort content, not from the sleep niche itself. Treat every upload as original work.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: 'Reference: A Second Way to Use This',
+    timestamp_seconds: 503,
+    content: <<~'CONTENT_10'.strip,
+      Use the same Night Loop system for other calm, repeatable scenes: fireplace, snowstorm, ocean, forest, train window, cabin. Reuse the exact pipeline (scene -> seamless loop -> ambience -> stretch to 2 hours) and swap only the niche and the scene prompt.
+    CONTENT_10
+    notes: 'At 08:23. The video notes most people miss this: the system is not rain-specific. The same pipeline works for any calm environment people leave on in the background.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: 'Reference: Your Next 30 Days',
+    timestamp_seconds: 521,
+    content: <<~'CONTENT_11'.strip,
+      A 30-day plan with the Night Loop system:
+      - Week 1: pick 3 niches and generate 3 scenes.
+      - Week 2: turn each scene into a seamless loop and build the sound beds.
+      - Week 3: upload 3 long-form videos with titles, descriptions and thumbnails.
+      - Week 4: review retention and double down on the niche that holds viewers.
+    CONTENT_11
+    notes: 'At 08:41. Framed as a repeatable 30-day content system: build a small library, see which niche holds viewers, then repeat it.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Reference: The Other Approach Paul Likes Even Better',
+    timestamp_seconds: 542,
+    content: <<~'CONTENT_12'.strip,
+      The creator prefers a second approach even more than the rain build. Watch that closing segment for the specific tool and workflow, then apply it to the niche and scene you already chose while keeping the same standard: original, seamless, and genuinely relaxing.
+    CONTENT_12
+    notes: 'At 09:02. The video points to another method the creator likes more; this prompt is a pointer, not a verbatim prompt. Keep the Night Loop principles either way: one calm scene, invisible loop, continuous ambience, long-form.'
+  }
+].each do |attrs|
+  prompt = rain_sleep_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Build a 3D Animated Website with Antigravity (QiQCqnit76g)
+puts 'Seeding Web Tech Knowledge 3D animated website video...'
+webtech_3d_video = Video.find_or_initialize_by(youtube_video_id: 'QiQCqnit76g')
+webtech_3d_video.channel ||= webtechknowledge_channel
+webtech_3d_video.category ||= antigravity_category
+webtech_3d_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  webtech_3d_result = Youtube::VideoFetcher.call('QiQCqnit76g')
+  if webtech_3d_result.success?
+    webtech_3d_video.apply_youtube_data(webtech_3d_result.data, overwrite: true)
+    webtech_3d_video.channel ||= webtechknowledge_channel
+    webtech_3d_video.category ||= antigravity_category
+    webtech_3d_video.save!
+    puts "Synced Video live from YouTube: #{webtech_3d_video.title} (#{webtech_3d_video.formatted_duration}, #{webtech_3d_video.view_count} views)"
+  end
+end
+
+webtech_3d_video.title = webtech_3d_video.title.presence || 'Build a 3D Animated Website with Antigravity.'
+webtech_3d_video.url = webtech_3d_video.url.presence || 'https://www.youtube.com/watch?v=QiQCqnit76g'
+webtech_3d_video.thumbnail_url ||= 'https://i.ytimg.com/vi/QiQCqnit76g/maxresdefault.jpg'
+webtech_3d_video.duration_seconds ||= 460
+webtech_3d_video.view_count ||= 606
+webtech_3d_video.like_count ||= 16
+webtech_3d_video.comment_count ||= 1
+webtech_3d_video.published_at ||= Time.utc(2026, 12, 9, 6, 0, 33)
+webtech_3d_video.description ||= <<~DESC.strip
+  Build a Stunning 3D Animated Website with Antigravity.
+
+  In this video, I show you how to build a modern, interactive 3D animated website using Antigravity AI.
+
+  We explore how to create a beautiful website with smooth animations, modern UI design, stunning visual effects, and an engaging user experience, all with the help of AI.
+
+  What you'll see in this video:
+  - Building a modern website with Antigravity
+  - Creating stunning 3D animations
+  - Designing a beautiful UI
+  - Adding smooth scrolling and interactive effects
+  - Turning an idea into a real website
+
+  #Antigravity #3DWebsite #AIWebsiteBuilder #WebDevelopment #WebsiteDesign #3DAnimation #AITools #Coding
+DESC
+webtech_3d_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Tools & Antigravity Setup',
+    content: <<~'CONTENT_1'.strip,
+      Setup before the first prompt:
+      - Open Google Antigravity and create or select an empty project folder.
+      - Pick a capable model (Gemini 4 Neon or the best free option available).
+      - Set permissions to Auto so the agent can install packages and run the dev server.
+      - Keep the browser preview open to watch the site update live.
+    CONTENT_1
+    notes: 'The tutorial builds the whole site with Antigravity AI. No skill file is required; the master prompt does the work. Keep the project in its own folder so the 3D scene, components and styles stay organized.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Master Prompt: Build the 3D Animated Website',
+    timestamp_seconds: 41,
+    content: <<~'CONTENT_2'.strip,
+      Build a modern 3D animated website from this idea: [YOUR IDEA].
+
+      Use a bold, premium visual style with a dark background, large modern typography, and a real 3D hero object rendered in the browser (Three.js or React Three Fiber). Add smooth scroll-linked animations, subtle mouse parallax, and interactive hover effects.
+
+      Make it fully responsive, fast, and accessible. Set up the project, install the dependencies, run the dev server, and show me a live preview when it is ready.
+    CONTENT_2
+    notes: 'The core build prompt for the video. Replace [YOUR IDEA] with your product or concept. Antigravity scaffolds the app, adds the 3D library and builds the sections; the prompts that follow refine each part.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Define the Idea, Sitemap & Storyboard',
+    content: <<~'CONTENT_3'.strip,
+      Before writing code, interview me about the website: the product, the audience, the one feeling it should give, three reference sites I like, the pages and sections, and the content I already have.
+
+      Then propose a sitemap, a section-by-section storyboard, and the 3D and animation concept for each section. Wait for my approval before building.
+    CONTENT_3
+    notes: 'This is how an idea becomes a real website: lock the structure and the visual concept first, then build. It avoids a generic template and keeps the 3D scene tied to the story.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Hero Section: The 3D Centerpiece',
+    content: <<~'CONTENT_4'.strip,
+      Create the hero section: a full-viewport scene with a real 3D object at the center, soft studio lighting, subtle floating rotation, and a warm gradient background. Place the headline and a one-line subhead over it in large modern type, plus one primary call to action.
+
+      The 3D scene must resize with the viewport, cap the pixel ratio, and pause when it scrolls off-screen.
+    CONTENT_4
+    notes: 'The hero is the "stunning 3D animation" in the thumbnail. Keep one hero object and simple lighting so it loads fast and stays smooth on laptops and phones.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Smooth Scrolling & Scroll-Linked Animations',
+    content: <<~'CONTENT_5'.strip,
+      Add smooth scrolling and scroll-linked animations: sections fade and rise into view, the 3D object reacts to scroll progress (rotate and scale), and section transitions feel continuous.
+
+      Keep the motion subtle, respect prefers-reduced-motion, and make sure scrolling stays smooth on mobile.
+    CONTENT_5
+    notes: 'Matches the video description: smooth scrolling and interactive effects. Use a scroll library or native IntersectionObserver, but avoid hijacking the scroll wheel.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Interactive Effects & UI Polish',
+    content: <<~'CONTENT_6'.strip,
+      Add interactive effects: mouse-move parallax on the hero, magnetic or spotlight hover on buttons and cards, animated gradient borders, and a sticky header that changes on scroll.
+
+      Keep the UI consistent with spacing, type scale and color tokens, and make every hover and keyboard focus state obvious.
+    CONTENT_6
+    notes: 'This is the "beautiful UI" pass. Constrain the effects so they support the content instead of fighting it, and test focus states so the site stays usable without a mouse.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Responsive Layout & Performance Pass',
+    content: <<~'CONTENT_7'.strip,
+      Review the site on mobile, tablet and desktop. Fix layout breaks, make the 3D scene lighter on mobile (lower pixel ratio, fewer objects, disable heavy post-processing), lazy-load below-the-fold media, and keep animations at 60fps.
+
+      Add reduced-motion fallbacks, then check colour contrast and keyboard focus.
+    CONTENT_7
+    notes: 'A 3D site lives or dies on performance. This pass keeps the wow factor while making sure the page loads and scrolls on a phone, and keeps it accessible.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Deploy & Share',
+    content: <<~'CONTENT_8'.strip,
+      Prepare the site for production: run the build, fix any errors, and add a page title, meta description and social preview image. Give me the exact commands to deploy (for example to Vercel or Netlify), then summarize the file structure and how to edit the 3D scene, colors and copy.
+    CONTENT_8
+    notes: 'The last step in turning the idea into a real website. Having Antigravity explain the structure and edit points makes the project easy to maintain after the video.'
+  }
+].each do |attrs|
+  prompt = webtech_3d_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: OpenCode Go vs Zen (Now Console): Which OpenCode Plan Costs Less? (ubUioR0I6q4)
+puts 'Seeding The AI Toolbox OpenCode plans video...'
+opencode_plans_video = Video.find_or_initialize_by(youtube_video_id: 'ubUioR0I6q4')
+opencode_plans_video.channel ||= aitoolbox_channel
+opencode_plans_video.category ||= opencode_new_features_category
+opencode_plans_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  opencode_plans_result = Youtube::VideoFetcher.call('ubUioR0I6q4')
+  if opencode_plans_result.success?
+    opencode_plans_video.apply_youtube_data(opencode_plans_result.data, overwrite: true)
+    opencode_plans_video.channel ||= aitoolbox_channel
+    opencode_plans_video.category ||= opencode_new_features_category
+    opencode_plans_video.save!
+    puts "Synced Video live from YouTube: #{opencode_plans_video.title} (#{opencode_plans_video.formatted_duration}, #{opencode_plans_video.view_count} views)"
+  end
+end
+
+opencode_plans_video.title = opencode_plans_video.title.presence || 'OpenCode Go vs Zen (Now Console): Which OpenCode Plan Costs Less?'
+opencode_plans_video.url = opencode_plans_video.url.presence || 'https://www.youtube.com/watch?v=ubUioR0I6q4'
+opencode_plans_video.thumbnail_url ||= 'https://i.ytimg.com/vi/ubUioR0I6q4/maxresdefault.jpg'
+opencode_plans_video.duration_seconds ||= 179
+opencode_plans_video.view_count ||= 11
+opencode_plans_video.like_count ||= 0
+opencode_plans_video.comment_count ||= 0
+opencode_plans_video.published_at ||= Time.utc(2026, 12, 9, 14, 9, 41)
+opencode_plans_video.description ||= <<~DESC.strip
+  If you code with OpenCode most days, the $10-a-month Go plan likely costs less: by our arithmetic it covers at least $15 of use on any model it lists. Now and then, or for Claude Sonnet or Opus, pay as you go on OpenCode Console (formerly Zen). Checked December 8, 2026.
+
+  Watch the full series: https://www.youtube.com/playlist?list=PLBaykmJNZAjM
+  Next: Cline in VS Code: Set It Up and Choose What It Does Without Asking https://youtu.be/Q72Ud2SehF4
+
+  In this video:
+  - Go, pay as you go, and Zen's new name
+  - What Go's limits really mean
+  - Pay-as-you-go prices and the fee
+  - Privacy and the common mistake
+
+  Full Claude build prompt: https://github.com/j-q-khan/ai-toolbox-prompts/blob/main/open-source-coding-agents/part-01/BUILD-PROMPT.md
+  Full code: https://github.com/j-q-khan/ai-toolbox-prompts/blob/main/open-source-coding-agents/part-01/CODE.md
+  Sources: https://github.com/j-q-khan/ai-toolbox-prompts/blob/main/open-source-coding-agents/part-01/SOURCES.md
+  Plans sheet: https://github.com/j-q-khan/ai-toolbox-prompts/tree/main/open-source-coding-agents/part-01
+
+  OpenCode Go docs: https://opencode.ai/docs/console/go/
+  OpenCode Go page: https://opencode.ai/console/go
+  OpenCode Console models docs: https://opencode.ai/docs/console/models/
+  OpenCode pricing page: https://opencode.ai/console/models
+
+  Chapters
+  0:00 Intro
+  0:19 Go, pay as you go, and Zen's new name
+  0:52 What Go's limits really mean
+  1:27 Pay-as-you-go prices and the fee
+  2:16 Privacy and the common mistake
+
+  #OpenCode #OpenCodeGo #AICoding
+DESC
+opencode_plans_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The Bottom Line (Go vs Console)',
+    timestamp_seconds: 19,
+    content: <<~'CONTENT_1'.strip,
+      If you code with OpenCode most days, the $10-a-month Go plan likely costs less: by our arithmetic it covers at least $15 of use on any model it lists.
+
+      Now and then, or for Claude Sonnet or Opus, pay as you go on OpenCode Console (formerly Zen).
+
+      Checked December 8, 2026. Both services are optional. Prices and limits change, so check the official pages before you pay.
+    CONTENT_1
+    notes: 'The video thesis: Go is the daily-driver subscription, Console pay-as-you-go is for occasional use and for Sonnet or Opus. Go counts usage at Go token prices, which may differ from pay-as-you-go prices, so treat any comparison as an estimate.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Go Plans & Limits',
+    timestamp_seconds: 52,
+    content: <<~'CONTENT_2'.strip,
+      OpenCode Go plans (checked 2026-12-08):
+      - Go: $10/month.
+      - Go Plus: $40/month.
+      - Go Teams: $20/member/month, 2-member minimum ($40/month minimum).
+
+      Go and Go Plus cover the member who subscribes and the workspace API keys. Pay for Go, including renewals and upgrades, from the workspace credit by choosing Credit as the payment method. Cancel: the plan stays active until the end of the paid period. Refund: you may qualify if you ask within 14 days of the charge and have used almost none of that period allowance.
+
+      Limits:
+      - The 5-hour limit is 20% of the monthly allowance. The window starts when you first use the allowance and lasts five hours.
+      - The weekly limit is 50% of the monthly allowance and resets Monday at 00:00 UTC.
+      - The monthly allowance resets when a new paid period starts.
+      - Each model monthly limit shows how much usage the plan covers if you use only that model over the month.
+      - Example: $1.50 of usage on a model with a $15 limit uses 10% of the monthly allowance.
+      - Past a limit: use a free model, or turn on Extra Usage to use Console credits until allowance is available again. Go Teams starts with Extra Usage on.
+      - Usage limits may change as OpenCode learns from early usage and feedback.
+
+      Some Go models (30 models total; monthly limit Go / Go Plus):
+      - Kimi K3: $15 / $60.
+      - Gemini 4 Argon: $15 / $60.
+      - DeepSeek V4 Pro: $15 / $60.
+      - GLM-5.3: $200 / $400.
+      - Claude Haiku 5.5: $15 / $60.
+      - GPT-6 Luna: $15 / $60.
+      - DeepSeek V4.1 Flash 1017: $100 / $200.
+
+      Claude Sonnet and Claude Opus are not on the Go list. Our arithmetic: the lowest Go monthly limit on the list is $15, so the $10 Go plan covers at least $15 of use on any one listed model. Go counts usage at Go token prices, which the docs say are the same for Go, Go Plus and Go Teams. Apps must send a session ID to use Go. Validated on the page: Claude Code, Codex, Hermes and Pi.
+    CONTENT_2
+    notes: 'Copied from the OpenCode Go docs and Go page on 2026-12-08. The per-model monthly limit is the key number: it is what the $10 or $40 buys on a single model. The 5-hour and weekly limits are percentages of that same monthly allowance.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Pay-As-You-Go Prices & Processing Fee',
+    timestamp_seconds: 87,
+    content: <<~'CONTENT_3'.strip,
+      OpenCode Console, pay as you go (formerly Zen). Prices per 1 million tokens, input / output, checked 2026-12-08:
+      - Claude Opus 5.5: $4.00 / $20.00.
+      - Claude Sonnet 5.5: $2.00 / $10.00.
+      - Claude Haiku 5.5: $0.10 / $0.50.
+      - Gemini 4 Argon: $2.00 / $10.00.
+      - DeepSeek V4 Pro: $1.74 / $3.48.
+      - GLM-5.3 (shown 60% off, list $1.40 / $4.40): $0.56 / $1.76.
+      - DeepSeek V4.1 Flash (shown 60% off, list $0.30 / $1.20): $0.12 / $0.48.
+
+      A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payment costs; there is nothing beyond that.
+
+      Note: the docs price table showed Gemini 4 Argon at $4.00 / $20.00 on the same day; the prices above are the pricing page numbers. Zen is the old name: https://opencode.ai/zen now redirects to https://opencode.ai/console/models. The docs call the pay-as-you-go service OpenCode Console; the pricing page calls its catalogue OpenCode Models.
+    CONTENT_3
+    notes: 'The fee is per credit purchase, not per request, so buying one lump of credit is cheaper than many small top-ups. Sonnet and Opus are only available this way because they are not on the Go model list.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Privacy & The Common Mistake',
+    timestamp_seconds: 136,
+    content: <<~'CONTENT_4'.strip,
+      Go: by default, paid endpoints that train on request data are blocked, and allowed regions are Europe and the United States. Owners and admins can change this in Settings > Privacy.
+
+      Console: all models are hosted in the US and EU. Providers follow a zero-retention policy and do not use your data for model training, with exceptions. Some free models keep or use what you send:
+      - Big Pickle: during its free period, collected data may be used to improve the model.
+      - Tidepool Alpha Free: during its free period, collected data is retained and used to improve the model. Seaglass Alpha Free and Iceman Free use the same words.
+      - Flint 40B Free: during its free period, collected data may be used to improve the model. Data is retained for 30 days.
+      - SubQ Savant 1.4 Free: not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.
+      - Nemotron 3.5 Lightning Free and Super VL Free (NVIDIA free endpoints): trial use only, do not submit personal or confidential data.
+
+      Free models are free for a limited time. To hide them in OpenCode, set OPENCODE_DISABLE_FREE_MODELS=1.
+
+      The common mistake: assuming every model is zero-retention. Check each free model terms before sending anything private or confidential.
+    CONTENT_4
+    notes: 'The privacy defaults are strong on Go, but the free models are the exception. The mistake the video calls out is treating a free model like a paid zero-retention one. When in doubt, disable free models with the environment variable.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Connect Go or Console in OpenCode',
+    content: <<~'CONTENT_5'.strip,
+      Both Go and Console connect the same way:
+      1. Run /connect in OpenCode.
+      2. Select OpenCode.
+      3. Sign in.
+      4. Run /models and pick a model.
+
+      Both are optional. The OpenCode docs say it is completely optional and you do not need it to use OpenCode. OpenCode also works with your own provider keys.
+    CONTENT_5
+    notes: 'Setup is identical for the subscription and the pay-as-you-go service, so you can try Console first and move to Go later without changing how OpenCode connects.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Full Build Prompt: OpenCode Plan Calculator',
+    timestamp_seconds: 36,
+    content: <<~'CONTENT_6'.strip,
+      Build me an OpenCode plan calculator as a single file named opencode-plans.html, with plain HTML, CSS and JavaScript in that one file, no libraries, no build step and no network requests. I'll open it by double-clicking it.
+
+      What it does:
+      1. A plans table I can edit on the page, saved in the browser's localStorage so it survives a reload, with a "Reset to the checked numbers" button. Start with these rows, all checked on 2026-12-08 at https://opencode.ai/docs/console/go/ : Go, 10 dollars a month; Go Plus, 40 dollars a month; Go Teams, 20 dollars per member a month with a 2-member minimum.
+      2. A models table I can edit the same way. Each row has: model name, Go monthly limit in dollars, Go Plus monthly limit in dollars, pay-as-you-go input price and output price in dollars per 1 million tokens (blank means not listed), the date checked and the source URL as a link. Start with these rows, checked on 2026-12-08 (limits from https://opencode.ai/console/go , prices from https://opencode.ai/console/models ):
+         - Kimi K3: Go 15, Go Plus 60; pay as you go 3.00 in, 15.00 out.
+         - DeepSeek V4 Pro: Go 15, Go Plus 60; pay as you go 1.74 in, 3.48 out.
+         - GLM-5.3: Go 200, Go Plus 400; pay as you go 0.56 in, 1.76 out.
+         - Claude Haiku 5.5: Go 15, Go Plus 60; pay as you go 0.10 in, 0.50 out.
+         - Claude Sonnet 5.5: not on Go (leave the Go limits blank); pay as you go 2.00 in, 10.00 out.
+         - Claude Opus 5.5: not on Go; pay as you go 4.00 in, 20.00 out.
+      3. Inputs: hours I code a week (default 10), the model I use most (a dropdown from the models table), and how many million input tokens and output tokens I use per hour of coding (defaults 1 and 0.1, with a note: "Your own usage history shows this. These defaults are guesses, not OpenCode's numbers.").
+      4. Output, for that model:
+         - Pay as you go: a month of 4.33 weeks, so monthly dollars = hours a week times 4.33 times (input millions times input price plus output millions times output price). Add the processing fee of 4.6 percent plus 0.31 dollars, once, as if I bought exactly that much credit in one purchase. If the price is blank, say "Not listed on the pricing page".
+         - Go and Go Plus: if the model has no Go limit, say "Not on Go's model list". Otherwise show the monthly limit and the share of it my monthly use would take, treating my pay-as-you-go dollars as the usage measure, and flag it when the share is over 100 percent ("You would run past the monthly limit; Extra Usage spends your credits after that"). Also show the 5-hour rule (20 percent of the monthly allowance) and the weekly rule (50 percent, resets Monday 00:00 UTC) as plain text.
+         - A one-line suggestion: the cheapest option that covers my month, and the words "Estimate only: Go counts usage at Go's own token prices, which may differ from pay-as-you-go prices."
+      5. A footer: "Prices and limits change. These are the numbers pasted in, not live prices. Check https://opencode.ai/docs/console/go/ and https://opencode.ai/console/models before you pay. Both services are optional: OpenCode also works with your own provider keys."
+
+      Keep it readable on a phone, with large text. Don't invent prices or limits for blank cells, and don't add models I didn't list. When it's built, tell me how to open it, then show me the result for 10 hours a week on DeepSeek V4 Pro with the default token numbers, so I can check the sums by hand.
+    CONTENT_6
+    notes: 'Verbatim from the free BUILD-PROMPT.md (MIT) in the ai-toolbox-prompts repo, open-source-coding-agents/part-01. Paste it into Claude Code in an empty folder. The page makes no network calls and needs no account or key; it saves your edited numbers in localStorage.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: OpenCode Plans Sheet (checked 2026-12-08)',
+    content: <<~'CONTENT_7'.strip,
+      # OpenCode Go vs OpenCode Console (formerly Zen): plans sheet (checked 2026-12-08)
+
+      Every price and limit below was copied from OpenCode's own pages on 2026-12-08. Prices and limits change: open each link and check before you pay. Lines marked "our arithmetic" are our own sums, not OpenCode's words. Nothing was signed up for, installed or run for this sheet. Save it as opencode-plans-sheet.md in any text editor.
+
+      ## The names
+      - "OpenCode Zen" is the old name. https://opencode.ai/zen now redirects to https://opencode.ai/console/models
+      - The docs call the pay-as-you-go service "OpenCode Console". The pricing page calls its catalogue "OpenCode Models".
+      - Both Go and Console are optional. The docs: "It's completely optional and you don't need it to use OpenCode."
+      - Both connect the same way: run /connect in OpenCode, select OpenCode, sign in, then run /models.
+
+      ## OpenCode Go plans (https://opencode.ai/docs/console/go/)
+      | Plan | Price when checked, 2026-12-08 |
+      |---|---|
+      | Go | $10/month |
+      | Go Plus | $40/month |
+      | Go Teams | $20/member/month, 2-member minimum ($40/month minimum) |
+
+      - Go and Go Plus cover the member who subscribes and the workspace's API keys.
+      - Cancel: "Your plan stays active until the end of the period you paid for." Refund: "You may qualify if you ask within 14 days of the charge and have used almost none of that period's allowance." (https://opencode.ai/console/go)
+
+      ## Go limits (https://opencode.ai/docs/console/go/)
+      - "The 5-hour limit is 20% of your monthly allowance. The window starts when you first use your allowance and lasts five hours."
+      - "The weekly limit is 50% of your monthly allowance. It resets on Monday at 00:00 UTC."
+      - "Your monthly allowance resets when a new paid period starts."
+      - "Each model's monthly limit shows how much usage your plan covers if you use only that model over the month."
+      - "For example, $1.50 of usage on a model with a $15 limit uses 10% of your monthly allowance."
+      - Past a limit: "you can use a free model or turn on Extra Usage to use your Console credits until you have allowance available again." Go Teams starts with Extra Usage on.
+      - "Usage limits may change as we learn from early usage and feedback."
+
+      ## Some Go models (https://opencode.ai/console/go, "30 models")
+      | Model | Est. requests per 5 hours, Go / Go Plus (the page's figures) | Monthly limit, Go / Go Plus |
+      |---|---|---|
+      | Kimi K3 | 98 / 392 | $15 / $60 |
+      | Gemini 4 Argon | 142 / 566 | $15 / $60 |
+      | DeepSeek V4 Pro | 1,040 / 4,180 | $15 / $60 |
+      | GLM-5.3 | 2,640 / 5,280 | $200 / $400 |
+      | Claude Haiku 5.5 | 3,850 / 15,400 | $15 / $60 |
+      | GPT-6 Luna | 4,230 / 16,900 | $15 / $60 |
+      | DeepSeek V4.1 Flash 1017 | 43,300 / 86,700 | $100 / $200 |
+
+      - Claude Sonnet and Claude Opus are not on Go's list.
+      - Our arithmetic: the lowest Go monthly limit on the list is $15, so Go's $10 covers at least $15 of use on any one listed model. Go counts usage at Go's token prices, which the docs say "are the same for Go, Go Plus, and Go Teams".
+      - Apps must send a session ID to use Go. Validated on the page: Claude Code, Codex, Hermes and Pi.
+
+      ## OpenCode Console, pay as you go (https://opencode.ai/console/models)
+      Prices per 1 million tokens, input / output, when checked 2026-12-08:
+      | Model | Input | Output |
+      |---|---|---|
+      | Claude Opus 5.5 | $4.00 | $20.00 |
+      | Claude Sonnet 5.5 | $2.00 | $10.00 |
+      | Claude Haiku 5.5 | $0.10 | $0.50 |
+      | Gemini 4 Argon | $2.00 | $10.00 |
+      | DeepSeek V4 Pro | $1.74 | $3.48 |
+      | GLM-5.3 (shown "60% off", list $1.40 / $4.40) | $0.56 | $1.76 |
+      | DeepSeek V4.1 Flash (shown "60% off", list $0.30 / $1.20) | $0.12 | $0.48 |
+
+      - "A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payment costs; we don't charge anything beyond that." (https://opencode.ai/docs/console/models/)
+      - The docs' price table showed Gemini 4 Argon at $4.00 / $20.00 on the same day; the prices above are the pricing page's.
+
+      ## Privacy
+      - Go: "By default, paid endpoints that train on request data are blocked, and allowed regions are Europe & United States." Owners and admins can change this in Settings > Privacy. (https://opencode.ai/docs/console/go/)
+      - Console: "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions" (https://opencode.ai/docs/console/models/). Some of those exceptions, in the docs' words:
+        - "Big Pickle: During its free period, collected data may be used to improve the model."
+        - "Tidepool Alpha Free: During its free period, collected data is retained and used to improve the model." (Seaglass Alpha Free and Iceman Free: the same words.)
+        - "Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days."
+        - "SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse."
+        - Nemotron 3.5 Lightning Free and Super VL Free (NVIDIA free endpoints): "Trial use only — do not submit personal or confidential data."
+      - Free models are free "for a limited time". To hide them in OpenCode, set the environment variable OPENCODE_DISABLE_FREE_MODELS=1.
+
+      ## Pay for Go from credit
+      - "Owners and admins can pay for Go, including renewals and upgrades, from the workspace's credit. Choose Credit" as the payment method. (https://opencode.ai/docs/console/go/)
+
+      ## Your own month (fill in)
+      | | Your numbers |
+      |---|---|
+      | Model you use most | |
+      | Its Go monthly limit (Go page) | |
+      | Hours you code a week | |
+      | Your pay-as-you-go spend last month, from your usage history | |
+      | Plus the fee: spend x 1.046 + $0.31 (one purchase) | |
+      | Under $10 a month? Pay as you go may cost less. Over, on a Go model? Go may cost less. | |
+      | Date you checked these numbers | |
+    CONTENT_7
+    notes: 'Verbatim from the free opencode-plans-sheet.md (MIT) in the ai-toolbox-prompts repo. It records every price and limit with its checked date and link, the privacy defaults, the free-model data terms, and a worksheet for your own month. Refill it before trusting a result.'
+  }
+].each do |attrs|
+  prompt = opencode_plans_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: How to Use Nano Banana 3 (RUnmuAvYsqM)
+puts 'Seeding Kevin Stratvert Nano Banana 3 video...'
+nano_banana_category = Category.where('LOWER(name) = ?', 'nano banana 3').first
+nano_banana_video = Video.find_or_initialize_by(youtube_video_id: 'RUnmuAvYsqM')
+nano_banana_video.channel ||= kevinstratvert_channel
+nano_banana_video.category ||= nano_banana_category
+nano_banana_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  nano_banana_result = Youtube::VideoFetcher.call('RUnmuAvYsqM')
+  if nano_banana_result.success?
+    nano_banana_video.apply_youtube_data(nano_banana_result.data, overwrite: true)
+    nano_banana_video.channel ||= kevinstratvert_channel
+    nano_banana_video.category ||= nano_banana_category
+    nano_banana_video.save!
+    puts "Synced Video live from YouTube: #{nano_banana_video.title} (#{nano_banana_video.formatted_duration}, #{nano_banana_video.view_count} views)"
+  end
+end
+
+nano_banana_video.title = nano_banana_video.title.presence || 'How to Use Nano Banana 3'
+nano_banana_video.url = nano_banana_video.url.presence || 'https://www.youtube.com/watch?v=RUnmuAvYsqM'
+nano_banana_video.thumbnail_url ||= 'https://i.ytimg.com/vi/RUnmuAvYsqM/maxresdefault.jpg'
+nano_banana_video.duration_seconds ||= 300
+nano_banana_video.view_count ||= 10_719
+nano_banana_video.like_count ||= 224
+nano_banana_video.comment_count ||= 8
+nano_banana_video.published_at ||= Time.utc(2026, 12, 10, 0, 46, 34)
+nano_banana_video.description ||= <<~DESC.strip
+  Learn how to use Nano Banana 3 in Google Gemini to create and edit images step by step. We turn a prompt into a cookie poster, select and recolor individual objects, change text, remove an object, and create a transparent image for PowerPoint. You also learn how to save a reusable brand style with reference images, assets, and colors for your next design.
+
+  Host: Kevin Stratvert
+
+  RESOURCES
+  - Google Gemini: https://gemini.google.com/
+
+  TIMESTAMPS
+  0:00 - Introduction
+  0:17 - Open Nano Banana 3 in Gemini
+  0:33 - Create an image from a prompt
+  0:59 - Select and recolor an object
+  1:58 - Edit text in your image
+  2:25 - Delete an object and download
+  2:44 - Remove the background
+  3:16 - Use the transparent image in PowerPoint
+  3:29 - Create a reusable brand style
+  4:12 - Generate images with your saved style
+
+  RELATED VIDEOS
+  - Nano Banana AI tutorial: https://www.youtube.com/watch?v=lfE-csUyPF4
+  - Google Gemini tutorial: https://www.youtube.com/watch?v=PDMcpthR88U
+
+  NEWSLETTER
+  - https://newsletter.kevinstratvert.com
+
+  #stratvert #nanobanana3
+DESC
+nano_banana_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Open Nano Banana 3 in Gemini',
+    timestamp_seconds: 17,
+    content: <<~'CONTENT_1'.strip,
+      1. Go to https://gemini.google.com/ and sign in.
+      2. Open the sidebar on the left.
+      3. Click Images.
+      4. Optionally browse the templates and styles for a starting point, or start from a blank prompt.
+
+      Nano Banana 3 is Google's newest image model and it lives inside Gemini. The Images area is where you create and edit.
+    CONTENT_1
+    notes: 'Setup step from the video. Everything else happens inside the Gemini Images area, so this is the only tool you need for the whole workflow.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Create the Cookie Poster',
+    timestamp_seconds: 33,
+    content: <<~'CONTENT_2'.strip,
+      Create a poster for my small business, the Kevin Cookie Company, launching a new cookie.
+
+      Include:
+      - A large, appetizing salted caramel cookie as the hero.
+      - A takeout box behind the cookie.
+      - The exact headline text "Salted Caramel".
+      - The exact subheader text "Kevin Cookie Company".
+      - Warm, sunny bakery lighting and a premium product-poster look.
+
+      Make it ready to download and share.
+    CONTENT_2
+    notes: 'In the video Kevin describes what the poster is for, what he wants on it, and the exact words it should use. The transcript does not capture the literal prompt, so this is a faithful reconstruction. Swap in your own business, product and headline.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Select & Recolor an Object',
+    timestamp_seconds: 59,
+    content: <<~'CONTENT_3'.strip,
+      Click Edit, then Select. Gemini analyses the image and lists every object: the takeout box, the headline, the caramel cookie and the brand header, with a dot on each element in the image.
+
+      Click the takeout box, choose Recolor, and enter your brand hex code. Click Apply.
+
+      Then use Undo and Redo to compare the original and the recolored version.
+    CONTENT_3
+    notes: 'Recolor changes only the selected object; everything else stays exactly as it was. The exact hex code is not spoken in the video, so use your own brand colour. In the example the box becomes the official Kevin Cookie Company blue.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Change the Headline Text',
+    timestamp_seconds: 117,
+    content: <<~'CONTENT_4'.strip,
+      With the Select tool open on the left, click the headline, then type:
+
+      Change the headline text to "Caramel Crush".
+
+      Send it, then check that the rest of the poster is unchanged.
+    CONTENT_4
+    notes: 'The example renames Salted Caramel to Caramel Crush. You can change any text object the same way. Keep the rest of the poster as it is so the edit stays clean.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Delete an Object & Download',
+    timestamp_seconds: 141,
+    content: <<~'CONTENT_5'.strip,
+      Click the subheader "Kevin Cookie Company", then use Delete object to remove it.
+
+      When the poster looks right, open the three-dot menu in the top right and choose Download.
+    CONTENT_5
+    notes: 'Deleting the subheader keeps the poster focused on the product. Download saves the finished image locally so you can share or print it.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Remove the Background',
+    timestamp_seconds: 164,
+    content: <<~'CONTENT_6'.strip,
+      Select the cookie object, then ask:
+
+      Pull the cookie out of the poster and remove the background so it is fully transparent.
+
+      Send it, then download the result from the three-dot menu.
+    CONTENT_6
+    notes: 'The video isolates the cookie for a PowerPoint slide. Undo and Redo show the original poster versus the isolated cookie. The exported PNG keeps a transparent background, so it drops cleanly onto a slide.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Use the Transparent Image in PowerPoint',
+    timestamp_seconds: 196,
+    content: <<~'CONTENT_7'.strip,
+      Open PowerPoint, drag and drop the transparent cookie image onto a slide, then move and resize it.
+
+      The background goes right to the edge of the cookie, so it sits cleanly on any slide.
+    CONTENT_7
+    notes: 'This is the payoff for removing the background. A transparent PNG also works in Google Slides, Canva and most design tools, so the same asset is reusable beyond PowerPoint.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Create a Reusable Brand Style',
+    timestamp_seconds: 215,
+    content: <<~'CONTENT_8'.strip,
+      In Gemini, open Library, then choose Create a reusable style.
+
+      1. Name the style (the video uses KCC).
+      2. Add a reference image: the poster created earlier.
+      3. Add assets: the isolated cookie image.
+      4. Open Colors and add the brand hex code used on the box.
+      5. Optionally add guidelines and fonts.
+      6. Click Save, then Use style.
+    CONTENT_8
+    notes: 'The style stores reference images, assets and colours so future images match the brand. The transcript does not state the hex code, so enter your own. This is the part the comments called the hidden gem of the video.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Prompt: Generate Images with Your Saved Style',
+    timestamp_seconds: 251,
+    content: <<~'CONTENT_9'.strip,
+      Use the @KCC style to create a new poster for the Kevin Cookie Company: [describe the new cookie or product].
+
+      Keep the navy takeout box, the warm sunlight and the same cookie styling so it matches the original poster.
+    CONTENT_9
+    notes: 'Type @ in the prompt box to pick a saved style if it is not already referenced. In the video the new image kept the navy box, a similar cookie and the warm background without re-describing any of it.'
+  }
+].each do |attrs|
+  prompt = nano_banana_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Laravel PHP vs Rust vs Go: Same App, Three Versions (2Gq5Br-FNxs)
+puts 'Seeding Traversy Media Laravel Rust Go video...'
+
+traversy_channel = Channel.where('LOWER(handle) = ?', '@traversymedia').first ||
+                   Channel.find_by(youtube_channel_id: 'UC29ju8bIPH5as8OGnQzwJyA')
+
+if traversy_channel.nil?
+  traversy_channel = Channel.new(
+    handle: '@TraversyMedia',
+    name: 'Traversy Media',
+    youtube_channel_id: 'UC29ju8bIPH5as8OGnQzwJyA',
+    url: 'https://www.youtube.com/@TraversyMedia',
+    description: 'Web development tutorials and framework comparisons from Brad Traversy, covering PHP, Laravel, JavaScript, Rust, Go and modern tooling.'
+  )
+  if sync_youtube
+    traversy_result = Youtube::ChannelFetcher.call('UC29ju8bIPH5as8OGnQzwJyA')
+    traversy_channel.apply_youtube_data(traversy_result.data, overwrite: true) if traversy_result.success?
+  end
+  traversy_channel.save!
+  puts "Seeded Channel: #{traversy_channel.handle} (#{traversy_channel.name})"
+end
+
+laravel_category = Category.where('LOWER(name) = ?', 'laravel').first
+laravel_rust_go_video = Video.find_or_initialize_by(youtube_video_id: '2Gq5Br-FNxs')
+laravel_rust_go_video.channel ||= traversy_channel
+laravel_rust_go_video.category ||= laravel_category
+laravel_rust_go_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  laravel_rust_go_result = Youtube::VideoFetcher.call('2Gq5Br-FNxs')
+  if laravel_rust_go_result.success?
+    laravel_rust_go_video.apply_youtube_data(laravel_rust_go_result.data, overwrite: true)
+    laravel_rust_go_video.channel ||= traversy_channel
+    laravel_rust_go_video.category ||= laravel_category
+    laravel_rust_go_video.save!
+    puts "Synced Video live from YouTube: #{laravel_rust_go_video.title} (#{laravel_rust_go_video.formatted_duration}, #{laravel_rust_go_video.view_count} views)"
+  end
+end
+
+laravel_rust_go_video.title = laravel_rust_go_video.title.presence || 'Laravel PHP vs Rust vs Go: Same App, Three Versions'
+laravel_rust_go_video.url = laravel_rust_go_video.url.presence || 'https://www.youtube.com/watch?v=2Gq5Br-FNxs'
+laravel_rust_go_video.thumbnail_url ||= 'https://i.ytimg.com/vi/2Gq5Br-FNxs/maxresdefault.jpg'
+laravel_rust_go_video.duration_seconds ||= 1002
+laravel_rust_go_video.view_count ||= 36_760
+laravel_rust_go_video.like_count ||= 840
+laravel_rust_go_video.comment_count ||= 89
+laravel_rust_go_video.published_at ||= Time.utc(2026, 12, 9, 17, 34, 55)
+laravel_rust_go_video.description ||= <<~DESC.strip
+  Laravel now comes in Rust and Go as well as PHP. I built the same Chirper app in all three to see if that smooth Laravel syntax survives. We look at why Taylor Otwell made them, how they were built, the code differences, and my own speed test on Postgres, which I got wrong the first time. Then which one I would actually use right now.
+
+  Sponsor: Apify Server Actors
+  Code from this video (all three apps and the speed test):
+  https://github.com/bradtraversy/laravel-php-rust-go
+
+  The speed test method and results are in the benchmarks folder.
+  Versions used: Laravel 13 on PHP 8.5, Laravel Rust 0.1.3 beta, Laravel Go 0.2.0 beta.
+
+  Timestamps:
+  0:00 Intro
+  1:24 Sponsor: Apify Server Actors
+  2:31 Laravel in PHP, Rust and Go
+  3:03 Why Rust and Go?
+  4:04 My take on PHP and AI
+  5:15 How Taylor built them
+  5:58 Why frameworks matter more with AI
+  7:12 The Chirper app
+  7:48 Code: routes
+  8:25 Code: models and the compiler
+  9:07 Code: validation
+  9:36 Code: error handling
+  10:23 What changes and what does not
+  10:40 How each one runs your code
+  11:35 My speed test
+  12:44 The test I got wrong
+  13:42 CPU and memory
+  14:09 Build times and dependencies
+  14:49 Which one should you use?
+  16:06 Same Laravel in all three
+DESC
+laravel_rust_go_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: What Laravel in Rust and Go Actually Is',
+    timestamp_seconds: 151,
+    content: <<~'CONTENT_1'.strip,
+      Laravel is the PHP framework created by Taylor Otwell in 2011. It gives you the pieces for a full web app: routing, logins, a database layer and more.
+
+      There are now three versions:
+      - Laravel PHP, the original.
+      - Laravel Rust, in beta.
+      - Laravel Go, in beta.
+
+      The Rust and Go versions do not run PHP under the hood. They are full frameworks written in each language, but they use the same ideas and a lot of the same names as Laravel PHP.
+
+      Versions used in the video: Laravel 13 on PHP 8.5, Laravel Rust 0.1.3 beta, Laravel Go 0.2.0 beta.
+      Code: https://github.com/bradtraversy/laravel-php-rust-go
+    CONTENT_1
+    notes: 'The key framing: same ideas and names, different languages, no PHP runtime. Code for all three apps and the benchmark lives in one public repo.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Why Taylor Built Rust and Go',
+    timestamp_seconds: 183,
+    content: <<~'CONTENT_2'.strip,
+      Taylor said Rust and Go are the two places where he felt Laravel could add something unique.
+
+      - Go is known for simplicity and its standard library, and many Go developers would rather build on that than reach for a big framework. Go has never really had a definitive batteries-included framework like Laravel. Laravel Go is built right on top of the Go standard library instead of another framework.
+      - The bigger reason is AI. In his words, in the age of AI, why not write in a very fast, type-safe, compiled language? In a letter to the community he asked how many new ambitious projects in 2027 and beyond would choose PHP.
+
+      There is no Laravel for TypeScript because Taylor said TypeScript already has well-established frameworks and communities, while Go never really had that. Laravel PHP is not going anywhere; he is building it right alongside Laravel Rust.
+    CONTENT_2
+    notes: 'Brad agrees with the AI angle: PHP got popular because it was easy and free-form, but that freedom also produced messy code. Agents now write much of the code, and a compiler stops bad code before it ships.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: How Taylor Built Them with AI',
+    timestamp_seconds: 315,
+    content: <<~'CONTENT_3'.strip,
+      This was not a slop port. AI agents had a role, but Taylor went through every API and every name himself.
+
+      Since hand-reviewing every line is no longer sustainable, he had agents spin up more than 100 full apps with the framework just to test it: see what errors came up, then throw the apps away. Building real apps was the test.
+
+      Every new Laravel Rust and Go app also ships with instructions and skills for AI agents. When Brad used Claude to build the three Chirper versions, the agent knew how to build the frameworks, and the instructions tell it to check the real docs instead of guessing from PHP Laravel.
+
+      Why frameworks matter more with AI: they give agents an architecture and a path, they make the code easier for humans to read and change, and they save tokens versus rebuilding everything from scratch.
+    CONTENT_3
+    notes: 'The model has seen far more PHP Laravel than Laravel Rust, so the built-in agent instructions and docs matter. The 100-app test is a reusable idea: generate real apps, collect the failures, discard the apps.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Build the Same Chirper App in All Three',
+    timestamp_seconds: 432,
+    content: <<~'CONTENT_4'.strip,
+      Build the Laravel Chirper app (the small Twitter-style demo from the Laravel tutorials) three times in one repository:
+
+      1. Laravel 13 on PHP 8.5.
+      2. Laravel Rust 0.1.3 beta.
+      3. Laravel Go 0.2.0 beta.
+
+      Each version should have the same React front end and the same features: sign up, log in, post a chirp (255 characters max), and edit or delete your own chirps. Put each app in its own folder.
+
+      Follow each framework's own agent instructions and real docs rather than guessing from PHP Laravel. When you are done, run the same 15 tests with the same names against all three.
+    CONTENT_4
+    notes: 'Reconstructed build prompt based on the video repo and workflow, not a verbatim transcript. The point is parity: same front end, same features, same tests, so the back ends can be compared fairly.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Compare the Code Side by Side',
+    timestamp_seconds: 468,
+    content: <<~'CONTENT_5'.strip,
+      Compare the three Chirper implementations file by file, starting with routes, models, validation and error handling.
+
+      For each area, call out:
+      - What stays the same (route groups, paths, names, tests).
+      - What changes (controllers become plain functions, models list their columns, errors get returned instead of thrown).
+      - Where the compiler catches mistakes that PHP would let through.
+
+      Then summarize how much of the Laravel feel survives in Rust and Go.
+    CONTENT_5
+    notes: 'The video findings: routes are almost the same file, models are empty in PHP but list every column in Rust and Go, validation rules are the same idea, and error handling is the biggest difference. All three keep the same 15 tests.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: How Each One Runs Your Code',
+    timestamp_seconds: 640,
+    content: <<~'CONTENT_6'.strip,
+      PHP, usual setup: every page load boots Laravel all over again, runs the code, sends the page back, then throws it all away. Think of a cook who sets up the whole kitchen for every order and cleans it before the next one.
+
+      Laravel Octane keeps the kitchen set up between orders and helps a lot.
+
+      Rust and Go: the whole app is built ahead of time into one program and it stays running. With PHP you save and refresh; with Rust and Go you wait for a build, then get the speed in return.
+
+      Build times in the video: about 10 seconds from scratch in Go, 20 in Rust. After that, a one-line change rebuilds in around a second. Dependencies: about 400 packages for Rust, 80 for Go and 80 for PHP.
+    CONTENT_6
+    notes: 'This explains the benchmark: the gap is mostly the boot-per-request model versus a compiled program that stays running. Build wait is the price you pay for that runtime speed.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Reproduce the Speed Test',
+    timestamp_seconds: 695,
+    content: <<~'CONTENT_7'.strip,
+      Benchmark the three Chirper apps on Postgres with the same data and the same CPU and memory per app.
+
+      1. Give each app its own box with identical resources.
+      2. Hit each one with 50 concurrent users loading pages nonstop.
+      3. Test PHP twice: once with the normal setup and once with Octane.
+      4. Important: give every simulated user their own account. If they all share one login, they queue in the same spot in the database and the results are wrong.
+
+      Record page loads per second for the feed page and for a logged-in page, plus CPU and memory.
+    CONTENT_7
+    notes: 'The video numbers: feed page Rust about 6,700 page loads a second, Go close behind, PHP about 260, PHP with Octane about 540. Rust was about 12 times faster than PHP with Octane. After fixing the shared-login bug, logged-in pages dropped Rust and Go to about 3,000 a second, still about six times faster than PHP with Octane. Rust and Go used about 4% of a CPU core; PHP with Octane about five times that, regular PHP about ten times.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Choose a Stack for Your Project',
+    timestamp_seconds: 889,
+    content: <<~'CONTENT_8'.strip,
+      I am building [describe your project]. Based on the Laravel PHP vs Rust vs Go comparison, recommend one stack for me.
+
+      Ask me about:
+      - Expected traffic, and whether something like 40 million page loads a day is realistic.
+      - Whether I need the lowest possible CPU and memory (Rust) or the easiest compiled option (Go).
+      - Whether I depend on Composer packages, Blade, Livewire or the existing PHP ecosystem.
+      - Whether I can review Rust or Go code, or need a stack I can actually sign off on.
+
+      Then give a recommendation with the trade-offs.
+    CONTENT_8
+    notes: 'The video opinion: stick with Laravel and PHP for serious projects right now, because the Rust and Go versions are new and you still need to review the code. Rust makes sense for maximum speed or when cutting CPU and memory saves real money. Go is the easiest of the two and a strong full-stack option for existing Go developers. PHP with Octane still handled about 460 logged-in page loads a second in the tests.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Reference: Same Laravel in All Three',
+    timestamp_seconds: 966,
+    content: <<~'CONTENT_9'.strip,
+      The takeaway: it is the same Laravel in all three. You give up a little smoothness in Go with all the error checks, and Rust has more symbols to get used to, but the ideas do not change and the structure does not change.
+
+      If you already know Laravel, you are a lot closer to Laravel Rust or Laravel Go than you probably think.
+
+      All three apps and the speed test: https://github.com/bradtraversy/laravel-php-rust-go
+      The speed test method and results are in the benchmarks folder.
+    CONTENT_9
+    notes: 'Closing takeaway. The frameworks share route groups, naming, validation ideas and tests; the differences are mostly how errors are handled and how much the compiler enforces.'
+  }
+].each do |attrs|
+  prompt = laravel_rust_go_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
