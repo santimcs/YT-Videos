@@ -19702,3 +19702,162 @@ laravel_rust_go_video.save!
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+# Channel: Zynova AI (@zynovaai-o5e)
+zynova_channel = Channel.where('LOWER(handle) = ?', '@zynovaai-o5e').first ||
+                 Channel.find_by(youtube_channel_id: 'UCpQNnkCTwhnhmtaDgxSQziw')
+
+if zynova_channel.nil?
+  zynova_channel = Channel.new(
+    handle: '@zynovaai-o5e',
+    name: 'Zynova AI',
+    youtube_channel_id: 'UCpQNnkCTwhnhmtaDgxSQziw',
+    url: 'https://www.youtube.com/@zynovaai-o5e',
+    description: 'AI tools, step-by-step tutorials, smart automation workflows, and practical ways to use AI to create faceless YouTube content.'
+  )
+  if sync_youtube
+    zynova_channel_result = Youtube::ChannelFetcher.call('UCpQNnkCTwhnhmtaDgxSQziw')
+    zynova_channel.apply_youtube_data(zynova_channel_result.data, overwrite: true) if zynova_channel_result.success?
+  end
+  zynova_channel.save!
+  puts "Seeded Channel: #{zynova_channel.handle} (#{zynova_channel.name})"
+end
+
+# Video: How to Make "What If You Were Born" Videos With Gemini 4 Neon (Free Skill) (rgLcabIlxl8)
+puts 'Seeding Zynova AI What If You Were Born video...'
+zynova_what_if_video = Video.find_or_initialize_by(youtube_video_id: 'rgLcabIlxl8')
+zynova_what_if_video.channel ||= zynova_channel
+zynova_what_if_video.category ||= ai_studio_category
+zynova_what_if_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  zynova_what_if_result = Youtube::VideoFetcher.call('rgLcabIlxl8')
+  if zynova_what_if_result.success?
+    zynova_what_if_video.apply_youtube_data(zynova_what_if_result.data, overwrite: true)
+    zynova_what_if_video.channel ||= zynova_channel
+    zynova_what_if_video.category ||= ai_studio_category
+    zynova_what_if_video.save!
+    puts "Synced Video live from YouTube: #{zynova_what_if_video.title} (#{zynova_what_if_video.formatted_duration}, #{zynova_what_if_video.view_count} views)"
+  end
+end
+
+zynova_what_if_video.title = zynova_what_if_video.title.presence || 'How to Make "What If You Were Born" Videos With Gemini 4 Neon (Free Skill)'
+zynova_what_if_video.url = zynova_what_if_video.url.presence || 'https://www.youtube.com/watch?v=rgLcabIlxl8'
+zynova_what_if_video.thumbnail_url ||= 'https://i.ytimg.com/vi/rgLcabIlxl8/maxresdefault.jpg'
+zynova_what_if_video.duration_seconds ||= 287
+zynova_what_if_video.view_count ||= 679
+zynova_what_if_video.like_count ||= 9
+zynova_what_if_video.comment_count ||= 6
+zynova_what_if_video.published_at ||= Time.utc(2026, 12, 2, 16, 31, 38)
+zynova_what_if_video.description ||= <<~DESC.strip
+  Learn how I made viral "What If You Were Born" videos using Gemini 4 Neon and a completely free custom skill — no animation experience or expensive software required.
+
+  Channels like Born in Lore are pulling millions of views with 2D animated game-character life stories. In this step-by-step tutorial, I walk you through the exact workflow to script, voice, and generate full "What If You Were Born As..." animated videos automatically with Gemini 4 Neon.
+
+  🔥 RESOURCES MENTIONED IN THIS VIDEO:
+  👉 Free Gemini Skill File: [Insert Link]
+  👉 Voiceover Tool Used: [Insert Link]
+  👉 Editing Software: [Insert Link]
+
+  📌 WHAT YOU'LL LEARN:
+  • How the "What If You Were Born" niche works & why it gets high retention
+  • How to set up and run the Free Skill inside Gemini 4 Neon
+  • Generating viral game-character lore scripts & voiceover text
+  • Syncing audio and rendering the full animated video automatically
+  • Tips to package your title and thumbnail for high CTR
+
+  ⏱️ TIMESTAMPS:
+  00:00 - The "What If You Were Born" Niche Breakdown
+  01:10 - Setting Up the Free Skill in Gemini 4 Neon
+  02:35 - Picking a Viral Character Idea & Script
+  04:15 - Generating the Voiceover
+  05:20 - Rendering the Full Animated Video
+  07:00 - Final Result & Upload Tips
+
+  💬 Drop a comment below: Which game character are you making a video about first?
+
+  #Gemini4Neon #FacelessYouTube #AIAnimation #YouTubeAutomation #BornInLore
+DESC
+zynova_what_if_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: The "What If You Were Born" Niche Formula',
+    timestamp_seconds: 50,
+    content: <<~'CONTENT_1'.strip,
+      Every video begins the same way: age zero, a baby, then the whole life of a famous game character in about 10 minutes. Same thumbnail layout, same title style. The hook is that you don't just watch the story, you live that life.
+
+      Born in Lore proved the formula: 12 videos, 63,000 subscribers, monetized in under two months, and about 4 million views in its last seven days. Early videos did 1.3 to 5.9 million views (Kratos, Master Chief, CJ, Ghost) after a 55,000-view first video.
+    CONTENT_1
+    notes: 'The reference channel is Born in Lore. This video shows how to build a channel in the same style with Gemini 4 Neon and ElevenLabs, from idea to finished video.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Set Up Gemini Task Mode with Gemini 4 Neon',
+    timestamp_seconds: 99,
+    content: <<~'CONTENT_2'.strip,
+      Open Gemini in your browser. Below the chat box select Task (not Chat), open the model selector and choose the Neon model (deeper analysis), and set the thinking level to High.
+
+      Then open Settings > Task settings and allow network access for the remote computer so Gemini can run code on its own. If network access is off, the skill file will not work.
+    CONTENT_2
+    notes: 'Same setup as the other Gemini 4 Neon skill workflows. The skill file is a text file with step-by-step instructions that Gemini follows to produce these "What If You Were Born As" videos.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Activate the Skill File',
+    timestamp_seconds: 129,
+    content: 'use this skill file',
+    notes: 'Download the free skill file from the video description, upload it with the plus icon in the same Gemini task, then send this. Gemini reads the file and in about a minute returns several story titles organized into categories.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Pick a Character Story Title (Jin Sakai Demo)',
+    timestamp_seconds: 141,
+    content: 'What if you were born as Jin Sakai?',
+    notes: 'Copy a title from Gemini\'s list (or type your own) and send it. The demo ends with a Jin Sakai (Ghost of Tsushima) life story, but any game character works. Gemini collects the story details and shows everything in an organized format.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Choose the Video Duration',
+    timestamp_seconds: 148,
+    content: '1 minute',
+    notes: 'Gemini asks for the length and any duration works; the demo chooses one minute. Gemini then writes the full story package, including the complete voiceover script.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Get the Clean Voiceover Script',
+    timestamp_seconds: 159,
+    content: 'Give me the voice over script.',
+    notes: 'The full package already contains the script, but this prompt returns a clean narration-only script that is ready to copy into ElevenLabs.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 176,
+    content: <<~'CONTENT_7'.strip,
+      Open ElevenLabs, sign in, and choose Text to Speech. Paste the narration script into the text box, pick a voice that fits the style of the video, and turn on Auto Tags for a more expressive delivery. Click Generate, wait about a minute, then download the finished voiceover.
+    CONTENT_7
+    notes: 'The video uses ElevenLabs; any expressive text-to-speech voice works. Auto Tags adds the pacing and emotion that make the life-story narration land.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Upload the Voiceover & Render the Video',
+    timestamp_seconds: 190,
+    content: 'This is the voice over. Render the video.',
+    notes: 'Return to the same Gemini task (not a new chat), upload the downloaded voiceover file with the plus icon, then send this. Gemini analyzes the audio and builds the animated video from it; the render takes a couple of minutes and the finished video downloads from the chat.'
+  }
+].each do |attrs|
+  prompt = zynova_what_if_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
