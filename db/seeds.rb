@@ -19861,3 +19861,829 @@ zynova_what_if_video.save!
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+# Video: Create Viral 3D Roblox Shorts With FREE Skill File & Gemini 4 Neon ( Full Tutorial ) (3i6gfZyFIoc)
+puts 'Seeding Beckett Ai 3D Roblox shorts video...'
+
+beckett_ai_channel = Channel.where('LOWER(handle) = ?', '@beckettai').first ||
+                     Channel.find_by(youtube_channel_id: 'UClpkUMAm6FDf3aLpLpL5cug')
+
+if beckett_ai_channel.nil?
+  beckett_ai_channel = Channel.new(
+    handle: '@BeckettAi',
+    name: 'Beckett Ai',
+    youtube_channel_id: 'UClpkUMAm6FDf3aLpLpL5cug',
+    url: 'https://www.youtube.com/@BeckettAi',
+    description: 'I break down the latest viral AI niches and tools into simple, step-by-step tutorials that anyone can follow.'
+  )
+  beckett_ai_channel.save!
+  puts "Seeded Channel: #{beckett_ai_channel.handle} (#{beckett_ai_channel.name})"
+end
+
+beckett_roblox_video = Video.find_or_initialize_by(youtube_video_id: '3i6gfZyFIoc')
+beckett_roblox_video.channel ||= beckett_ai_channel
+beckett_roblox_video.category ||= ai_studio_category
+beckett_roblox_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  beckett_roblox_result = Youtube::VideoFetcher.call('3i6gfZyFIoc')
+  if beckett_roblox_result.success?
+    beckett_roblox_video.apply_youtube_data(beckett_roblox_result.data, overwrite: true)
+    beckett_roblox_video.channel ||= beckett_ai_channel
+    beckett_roblox_video.category ||= ai_studio_category
+    beckett_roblox_video.save!
+    puts "Synced Video live from YouTube: #{beckett_roblox_video.title} (#{beckett_roblox_video.formatted_duration}, #{beckett_roblox_video.view_count} views)"
+  end
+end
+
+beckett_roblox_video.title = beckett_roblox_video.title.presence || 'Create Viral 3D Roblox Shorts With FREE Skill File & Gemini 4 Neon ( Full Tutorial )'
+beckett_roblox_video.url = beckett_roblox_video.url.presence || 'https://www.youtube.com/watch?v=3i6gfZyFIoc'
+beckett_roblox_video.thumbnail_url ||= 'https://i.ytimg.com/vi/3i6gfZyFIoc/maxresdefault.jpg'
+beckett_roblox_video.duration_seconds ||= 243
+beckett_roblox_video.view_count ||= 1444
+beckett_roblox_video.like_count ||= 61
+beckett_roblox_video.comment_count ||= 8
+beckett_roblox_video.published_at ||= Time.utc(2026, 12, 10, 15, 43, 46)
+beckett_roblox_video.description ||= <<~DESC.strip
+  #roblox #3danimation #facelessyoutube
+  Funny 3D Roblox shorts are taking off on YouTube right now, with top channels pulling in tens of millions of views per video. In this video, you\'re going to learn the exact step-by-step process to create your own using just one skill file and Gemini 4 Neon. Gemini handles the script, storyboard, 3D motion, and lip sync for you, so you can go from a single idea to a finished video without animating anything by hand.
+
+  What you\'ll learn:
+
+  How to set up Gemini\'s Task mode with the Gemini 4 Neon model
+  How to install a skill file and get engaging story ideas
+  How to get a short script for your video
+  How to create a fast-paced voiceover with ElevenLabs and remove silent gaps
+  How to generate and approve a full shot-by-shot storyboard
+  How to render and download your final 3D Roblox short
+
+  3d Roblox Shorts Skill File:
+  https://drive.google.com/drive/folders/1xg4_3-2ObwE2834BWQlAmliLjNkCkFuf?usp=sharing
+
+  Tools used:
+
+  Google Gemini (Gemini 4 Neon, Task mode)
+  3D Roblox short skill file
+  ElevenLabs
+  Audio silence remover
+
+  #aicontentcreation #youtubeshorts #robloxshorts #funnyroblox #aivideo #trending #viralvideo #aianimation #gemini4neon
+DESC
+beckett_roblox_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Prompt: Upload the 3D Roblox Shorts Skill File',
+    timestamp_seconds: 59,
+    content: 'Upload this skill file',
+    notes: 'Download the free 3D Roblox shorts skill file from the video description (Drive folder 1xg4_3-2ObwE2834BWQlAmliLjNkCkFuf). Open Google Gemini, switch to Task mode, select the Neon model under deeper analysis, click the plus icon and attach the downloaded ZIP (named Beckett Ai-robloxshorts on screen), then type this and press enter (spoken at ~0:54). Gemini inspects and extracts the uploaded skill zip, then confirms the Beckett Ai robloxshorts skill is loaded and active.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Get Story Ideas from the Skill',
+    timestamp_seconds: 67,
+    content: 'Provide me story ideas',
+    notes: 'Gemini returns 5 engaging story ideas, each with a hook, co-star and twist, and the rigs/set it reuses. It closes with: Pick a number, mix two together, or drop your premise (plus default look, audio extras, and framing tweaks). Pick the idea you find most engaging.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Select Story Idea #5 (Demo)',
+    timestamp_seconds: 79,
+    content: 'I Entered the Magical Pet Race With a Trash Critter',
+    notes: 'The demo copies idea #5 title and pastes it into the chat (spoken at ~1:17). Hook: In this town, the annual pet race is for dragons and griffins, and I showed up with a rat named Kevin. Co-star and twist: Everyman plus Kevin, a deadpan street critter who refuses to move until he smells a dropped pretzel at the finish line, beating every flying beast via a fountain shortcut and accidentally stealing the mayor trophy and job. Reuses human, critter, dragon and griffin rigs in the town square set. Gemini drafts the short script around Kevin the trash critter (includes Kevin co-star lines and suggested voices: energetic fast-paced young male narrator; deep, deadpan, gravelly Kevin).'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs & Remove Silences',
+    timestamp_seconds: 94,
+    content: <<~'CONTENT_4'.strip,
+      In this town, the annual pet race is for dragons and griffins, and I showed up with a trash critter named Kevin. At the race arch, a fire dragon laughed so hard it melted my shoes. When the horn blew, every beast blasted into the sky, while Kevin sat on a park bench eating a receipt. I begged him to run, and he stared at me and said, no chance, buddy. I do not do cardio. I was ready to quit when the judge dropped a giant salted pretzel behind the finish line. Kevin froze. His eyes turned gold. He whispered, step aside, amateur, and launched like a furry missile straight through the town fountain. He soaked the dragons, dodged the griffins, and slid across the line first. Now Kevin holds the trophy. The town just voted him mayor, and he told me, bring me three pretzels by noon or you are exiled.
+    CONTENT_4
+    notes: 'Copy the complete script from Gemini and paste it into ElevenLabs (demo voice: Josh - Teacher for Kids, Eleven v4 model), then Generate and download the MP3. These shorts are very fast-paced, so run the voiceover through any audio silence remover tool, download the cleaned audio, and use that file in the next step instead of the raw ElevenLabs export.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Step: Upload the Voiceover MP3 to Gemini',
+    timestamp_seconds: 118,
+    content: '(attach the silence-removed ElevenLabs MP3 only - no text prompt)',
+    notes: 'Go back to the same Gemini Task, attach the processed MP3 with the plus icon and press enter - there is no text prompt bubble on screen, the MP3 alone is the message. Gemini transcribes the voiceover for the Beckett Ai workflow, copies the kit files and checks environment dependencies, then builds the full shot-by-shot storyboard in Canvas: every shot with its time range, voice-over line, action and planned 3D camera move. Review each shot first; you can ask to change any shot before approving.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Prompt: Approve the Storyboard',
+    timestamp_seconds: 142,
+    content: 'Approved',
+    notes: 'Shown typed in the follow-up box at ~2:22 (Gemini asked to reply to approve the storyboard or list any shot numbers to tweak, and to say if synthesized sound effects are wanted). After approval Gemini adds all camera motion, character animation and lip-sync, builds and verifies all 23 animated shots, and asks where to render the final 1080x1920 MP4.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Render in the Cloud Workspace',
+    timestamp_seconds: 159,
+    content: 'Render in the cloud workspace (no setup needed; no GPU / 2 CPU cores, ~30-50 min for 48.5s)',
+    notes: 'Gemini offers two render options: 1) Render in the cloud workspace (no setup needed; no GPU / 2 CPU cores, ~30-50 min for 48.5s), or 2) Package for my Windows PC (uses Radeon GPU for faster rendering; requires Node.js and ffmpeg once). The demo selects option 1 in the cloud workspace (spoken at ~2:39; narration says 20-30 minutes). Gemini starts the full 1080x1920 30fps MP4 render, then drops the finished 9:16 3D toon short in the chat - click the download icon to save the final MP4 (played back at ~3:02).'
+  }
+].each do |attrs|
+  prompt = beckett_roblox_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: I Made Viral Stickbait Style Videos ( FREE Skill File + Gemini 4 Neon ) (_MQ2sgakICY)
+puts 'Seeding Marshall ai stickbait video...'
+
+marshallai_channel = Channel.where('LOWER(handle) = ?', '@marshallai').first ||
+                     Channel.find_by(youtube_channel_id: 'UCRAMOlL5lGXi_PRFvMzOa8g')
+
+if marshallai_channel.nil?
+  marshallai_channel = Channel.new(
+    handle: '@Marshallai',
+    name: 'Marshall ai',
+    youtube_channel_id: 'UCRAMOlL5lGXi_PRFvMzOa8g',
+    url: 'https://www.youtube.com/@Marshallai'
+  )
+  marshallai_channel.save!
+  puts "Seeded Channel: #{marshallai_channel.handle} (#{marshallai_channel.name})"
+end
+
+stickbait_video = Video.find_or_initialize_by(youtube_video_id: '_MQ2sgakICY')
+stickbait_video.channel ||= marshallai_channel
+stickbait_video.category ||= ai_studio_category
+stickbait_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  stickbait_result = Youtube::VideoFetcher.call('_MQ2sgakICY')
+  if stickbait_result.success?
+    stickbait_video.apply_youtube_data(stickbait_result.data, overwrite: true)
+    stickbait_video.channel ||= marshallai_channel
+    stickbait_video.category ||= ai_studio_category
+    stickbait_video.save!
+    puts "Synced Video live from YouTube: #{stickbait_video.title} (#{stickbait_video.formatted_duration}, #{stickbait_video.view_count} views)"
+  end
+end
+
+stickbait_video.title = stickbait_video.title.presence || 'I Made Viral Stickbait Style Videos ( FREE Skill File + Gemini 4 Neon )'
+stickbait_video.url = stickbait_video.url.presence || 'https://www.youtube.com/watch?v=_MQ2sgakICY'
+stickbait_video.thumbnail_url ||= 'https://i.ytimg.com/vi/_MQ2sgakICY/maxresdefault.jpg'
+stickbait_video.duration_seconds ||= 340
+stickbait_video.view_count ||= 35
+stickbait_video.like_count ||= 1
+stickbait_video.comment_count ||= 0
+stickbait_video.published_at ||= Time.utc(2026, 12, 10, 16, 40, 47)
+stickbait_video.description ||= <<~DESC.strip
+  #horror #gemini4neon #horrorstory
+  #stickmananimation #ai #horrorstories Stickman style horror story videos are taking off on YouTube right now, with brand new channels already pulling in hundreds of thousands, and even millions, of views per video. In this video, you\'re going to learn the exact step-by-step process to create your own using just one skill file and Gemini 4 Neon. No animation skills and no Claude Code needed, and the whole video comes together in just a couple of minutes. What you\'ll learn: How to set up Gemini\'s Task mode with the Gemini 4 Neon model How to install a skill file and get fresh, clickbait-style horror topic ideas How to pick a topic and video duration How to get a voiceover script with pauses already marked How to create a voiceover with ElevenLabs How to render and download your final horror video How to create unlimited videos by repeating the same process
+
+  Skill File: https://docs.google.com/document/d/1yddlhj4Zt6LUTnGUkVXv9W817_NQcEAK/edit?usp=drive_link&ouid=102085598054549759666&rtpof=true&sd=true
+
+  Tools used:
+  Google Gemini (Gemini 4 Neon, Task mode)
+  ElevenLabs
+
+  #aianimation #stickman #aitrends #aicontentcreation #stickfigure #horrorstory #googlegemini #horror #gemini4neon
+DESC
+stickbait_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Activate the Stickbait Horror Skill File',
+    timestamp_seconds: 96,
+    content: 'use this skill file',
+    notes: 'Step 1 (starts at 0:54, the link timestamp): download the free skill file from the video description (Google Doc 1yddlhj4Zt6LUTnGUkVXv9W817_NQcEAK), open Google Gemini, switch to Task mode, select Deeper analysis / 4 Neon in the model menu, click the plus icon and upload the skill file (shown on screen as stickbait-style-Marshall ai), then type this and press enter (spoken at ~1:33). Gemini reviews the stickbait style skill document for custom AI instructions (Google Search), then drafts and validates a fresh topic batch against its exclusion list.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Pick a Horror Topic (#5)',
+    timestamp_seconds: 140,
+    content: <<~'CONTENT_2'.strip,
+      The Train Station Closed for 42 Years After the Stationmaster Died (India, 1967–2017)
+      Hook: Indian Railways shut down West Bengal's Begunkodor station for over four decades after its stationmaster died shortly after reporting a woman in a white sari along the tracks—and even after reopening in 2009, commuters refused to board after 5 p.m.
+      Verified Anchor: Documented in Indian Railways records and reported by The Hindu (Dec 2017) and The Indian Express.
+    CONTENT_2
+    notes: 'Step 2: Gemini generates the Beckett AI - Fresh Topic Batch of 10 horror ideas with clickbait titles, each with a hook and verified anchor (no manual brainstorming). The demo highlights and copies the entire topic #5 entry (spoken at ~2:14) and pastes it into the chat. Gemini locks it in as Begunkodor Railway Station, Purulia, West Bengal, then asks for the target duration.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Choose the Video Duration',
+    timestamp_seconds: 148,
+    content: '45 seconds',
+    notes: 'Gemini offers preset durations (all render horizontal 16:9 widescreen, 1920x1080, 30 FPS): 45 seconds (~110 words, micro-horror hook), 2 minutes (~300 words), 5 minutes (~750 words), 10 minutes (~1,500 words), 15 minutes (~2,250 words), or a custom duration calibrated at 150 words per minute. The demo copies 45 seconds into the chat (spoken at ~2:27). Gemini researches the true case and writes the complete voiceover script.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in Google AI Studio (or ElevenLabs)',
+    timestamp_seconds: 204,
+    content: <<~'CONTENT_4'.strip,
+      In 1967, Indian Railways shut down an entire station for 42 years over one sighting on the tracks. At Begunkodor station in West Bengal, the station master reported a woman in a white sari walking the rails at night. Soon after, he died. Passengers abandoned the platform, and railway records labeled it haunted.
+      [PAUSE]
+      When it reopened in 2009, trains stopped again, yet commuters still refused to board after 5:00 p.m.
+      [PAUSE]
+      In 2017, nine rationalists camped overnight. At 2:00 a.m., strange noises came from behind the station. Their torches caught locals fleeing the bushes.
+      [PAUSE]
+      They busted a hoax, yet never explained 1967. If your train stops at Begunkodor after dark, keep your eyes off the tracks.
+    CONTENT_4
+    notes: 'Step 3: scroll up and copy the entire voiceover script from Gemini (beat headings are marked not spoken; [PAUSE] markers are already placed exactly where needed for natural pacing). Generate the voiceover in any AI voice tool - the demo uses Google AI Studio Playground (Gemini 3.8 Flash TTS, Speaker 1 - Riko, rich velvety confident clear deep pitch) with ElevenLabs as the alternative, then downloads the audio file (a Generated Audio WAV in the demo). Gemini then prompts: Record or generate your voiceover audio (.mp3, .wav, or .m4a) using the script above and upload it here.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Render the Video from the Voiceover',
+    timestamp_seconds: 228,
+    content: 'here is the voice over , render the video now.',
+    notes: 'Step 4: back in the same Gemini task, click the plus icon, upload the downloaded voiceover audio, then send this (spoken at ~3:46 as here is the voiceover. Render the video now). Gemini locates the spoken Pause word in the audio transcript, inspects voiceover duration and silence timestamps, generates moody painted backgrounds, animates the 2D stick-figure scenes and title cards, mixes eerie ambient audio and SFX, and renders in a couple of minutes. The finished horizontal 16:9 video (1920x1080, 30 FPS, 71.38s, H.264 + AAC in the demo) appears in the chat - click download to save the MP4. Repeat the whole process for unlimited videos.'
+  }
+].each do |attrs|
+  prompt = stickbait_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: How I Create My Animations | Paper Billions Tutorial (_84MvX4txTI)
+puts 'Seeding Zynova AI Paper Billions tutorial video...'
+
+zynova_channel = Channel.where('LOWER(handle) = ?', '@zynovaai-o5e').first ||
+                 Channel.find_by(youtube_channel_id: 'UCpQNnkCTwhnhmtaDgxSQziw')
+
+if zynova_channel.nil?
+  zynova_channel = Channel.new(
+    handle: '@zynovaai-o5e',
+    name: 'Zynova AI',
+    youtube_channel_id: 'UCpQNnkCTwhnhmtaDgxSQziw',
+    url: 'https://www.youtube.com/@zynovaai-o5e',
+    description: 'AI tools, step-by-step tutorials, smart automation workflows, and practical ways to use AI to create faceless YouTube content.'
+  )
+  zynova_channel.save!
+  puts "Seeded Channel: #{zynova_channel.handle} (#{zynova_channel.name})"
+end
+
+paperbillions_video = Video.find_or_initialize_by(youtube_video_id: '_84MvX4txTI')
+paperbillions_video.channel ||= zynova_channel
+paperbillions_video.category ||= ai_studio_category
+paperbillions_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  paperbillions_result = Youtube::VideoFetcher.call('_84MvX4txTI')
+  if paperbillions_result.success?
+    paperbillions_video.apply_youtube_data(paperbillions_result.data, overwrite: true)
+    paperbillions_video.channel ||= zynova_channel
+    paperbillions_video.category ||= ai_studio_category
+    paperbillions_video.save!
+    puts "Synced Video live from YouTube: #{paperbillions_video.title} (#{paperbillions_video.formatted_duration}, #{paperbillions_video.view_count} views)"
+  end
+end
+
+paperbillions_video.title = paperbillions_video.title.presence || 'How I Create My Animations | Paper Billions Tutorial'
+paperbillions_video.url = paperbillions_video.url.presence || 'https://www.youtube.com/watch?v=_84MvX4txTI'
+paperbillions_video.thumbnail_url ||= 'https://i.ytimg.com/vi/_84MvX4txTI/maxresdefault.jpg'
+paperbillions_video.duration_seconds ||= 335
+paperbillions_video.view_count ||= 196
+paperbillions_video.like_count ||= 0
+paperbillions_video.comment_count ||= 1
+paperbillions_video.published_at ||= Time.utc(2026, 12, 8, 17, 19, 2)
+paperbillions_video.description ||= <<~DESC.strip
+  Learn the paper billions look for your animated stories. See how to replace outdated multi-tool workflows with a faster AI approach.
+
+  This tutorial demonstrates how to create a professional paper billions look for your content. I break down why the traditional method of juggling four separate tools is inefficient and how modern AI processes allow for a more streamlined production cycle. This guide is for creators looking to improve their output speed while maintaining high visual quality.
+
+  We explore the role of AI in the economy, including the importance of AI chips and ASML EUV technology in powering these systems. You will learn to build a production workflow that focuses on efficiency. Remember that while these tools are powerful, the future of content creation is not controlled by code alone, but by your creative direction.
+
+  Subscribe for weekly AI automation tutorials, and comment what animation style you want to explore next.
+
+  #PaperBillions #AIAnimation #FacelessYouTube #GeminiAI #ElevenLabs
+DESC
+paperbillions_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: Set Up Gemini Task Mode & Network Access',
+    timestamp_seconds: 118,
+    content: <<~'CONTENT_1'.strip,
+      Download the paper-billions-videos.skill file (link in the video description; the skill covers Ideas, Script, Sync, Animation, and Render). In Gemini, open the model menu and select Deeper analysis / 4 Neon. Then open Settings > Task settings and turn on Network access for remote computer - this is the one setting you cannot skip (miss it and nothing works, ~1:03). Finally switch from Chat to Task mode and upload the skill file with the plus icon.
+    CONTENT_1
+    notes: 'The reference channel is Paper Billions (11 videos, ~32,600 subscribers, one video at 3.3M views, monetized at ~$14,800/month, ~3 uploads/week) - flat hand-drawn money stories with round-headed characters, thick black outlines and dark moody scenes. The traditional workflow this replaces juggles ChatGPT for ideas/script, Veo for visuals, a separate voiceover recorder, and a thumbnail tool; the skill workflow uses just Gemini Neon and ElevenLabs.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Run the Paper Billions Skill File',
+    timestamp_seconds: 138,
+    content: 'run this skill file',
+    notes: 'With the skill file (shown attached as paper_bill...skill) uploaded in the same Gemini task, type this and press enter (spoken at ~2:14). Within seconds Gemini generates Step 1: 10 Viral Paper Billions Video Ideas on financial topics, each with a one-paragraph premise.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Pick Video Idea #9 (Demo)',
+    timestamp_seconds: 156,
+    content: <<~'CONTENT_3'.strip,
+      How China's EV Giants Built a $10,000 Car Western Automakers Can't Match
+      Control over battery supply chains, vertical integration, and massive scale have turned ultra-affordable Chinese electric vehicles into an existential financial threat to legacy Detroit and European automakers.
+    CONTENT_3
+    notes: 'Read through all 10 ideas and choose the most engaging / viral one. The narration says simply type the number nine (~2:30), but the chat bubble on screen actually pastes the full idea #9 title and premise shown here - send the full entry. Gemini then starts analyzing Chinese electric vehicle market dominance and asks 3 setup questions (responded to 3 questions on screen).'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Answer Duration, Format and Language (3 Questions)',
+    timestamp_seconds: 168,
+    content: <<~'CONTENT_4'.strip,
+      Duration: 2 minutes
+      Format: Landscape
+      Language: English
+    CONTENT_4
+    notes: 'Gemini asks in a 1/3, 2/3, 3/3 question dialog: What target duration do you want for this video? (1 Long-form 15-24 min, 2 Short-form 60-90 sec, or add something else). The demo types the custom answer 2 minutes instead of a preset and clicks Next (spoken at ~2:45), then selects Landscape for the format (long-form, ~2:52) and English as the language (~2:54). Gemini scopes the script around two minute pacing for YouTube Horizontal (16:9, English, ~310 words) and drafts Step 3: Fact-Checked Script and Clean Voiceover with both a chaptered master script (visuals/SFX per beat) and a clean plaintext voiceover (Part B).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 210,
+    content: <<~'CONTENT_5'.strip,
+      Picture a brand-new electric car - four doors, fast charging, ten-inch touchscreen - selling for nine thousand seven hundred dollars. That is the starting price of the BYD Seagull in China. In the United States, the average electric car costs more than fifty thousand dollars more than that. And that price gap is not an accident - it is a financial trap for Western automakers, and eventually, for your wallet.
+
+      So how did BYD build a car for under ten thousand dollars while Detroit struggles to break even? First - BYD owns almost the entire factory floor. According to UBS research, BYD builds roughly seventy-five percent of its car parts in-house - from its own lithium-iron-phosphate Blade batteries to electric motors, semiconductors, and even the cargo ships that haul BYD vehicles overseas. Most Western automakers rely on dozens of outside suppliers, and every supplier takes a cut.
+
+      Second - China controls the raw ingredients before a single wheel is bolted on. International Energy Agency data shows China holds roughly eighty percent of global lithium-ion battery manufacturing capacity - and ninety-seven percent of battery anode materials.
+
+      Look at how a Detroit boardroom sounds right now. The auto executive says - "Cut ten thousand dollars off our next electric car." The engineer replies - "Easy. Just buy the battery from China." The executive stares back - "We cannot do that." The engineer shrugs - "Then add ten thousand back."
+
+      Washington answered by slapping a one hundred percent tariff on Chinese electric vehicles, while Europe added its own import duties. Officials say those tariffs buy Western automakers time to catch up.
+
+      Yet the numbers tell a colder story. Ford's electric division burned roughly five billion dollars in a single year - while BYD delivered four point six million vehicles in twenty twenty-five alone.
+
+      Tariffs can keep a ten-thousand-dollar car out of your driveway. They just cannot make a fifty-thousand-dollar car feel affordable.
+    CONTENT_5
+    notes: 'Copy the clean Part B voiceover script (not the chaptered Part A production view) and open ElevenLabs - logging in with any Gmail account gives 10,000 free credits (spoken at ~3:11). Paste the script, turn on Auto-tag for natural expression ([thoughtful], [long pause], [sighs] tags are visible in the demo editor), preview voices and pick one that suits the channel (demo: Spuds Oxley - Grandpa, Eleven v4, MP3 44.1 kHz), click Generate speech - within ~30 seconds you get two versions; listen to both and download the preferred one (~3:35). Gemini checkpoint: Generate or record your voiceover from Part B and upload the audio (.mp3 or .wav) here to move to Step 4 (Audio Sync and 30fps Paper-Animation Render).'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Step: Upload the Voiceover Audio to Gemini',
+    timestamp_seconds: 228,
+    content: '(attach the ElevenLabs MP3 only - no text prompt)',
+    notes: 'Return to the same Gemini task, upload the downloaded audio file (demo file: ElevenLabs_2026-12-08T14_41_15_Spuds Oxley - Grandpa...) with the plus icon and press enter - spoken at ~3:37 as upload the audio file you just downloaded, then press enter; there is no text prompt bubble on screen, the MP3 alone is the message. Gemini listens to the voiceover, extracts word-level timestamps (including from timestamps.json) for animation sync, and checks audio metadata, CPU count, Python libraries, and fonts in the backend - so you do not have to do any of it yourself. Animation and rendering start automatically and the video was ready in about 2 minutes in the demo (~4:04). Note: the finished video played at the end (~4:08) narrates a different ASML / EUV monopoly story rather than the BYD script generated in the demo run, so it appears to be a separate finished example.'
+  }
+].each do |attrs|
+  prompt = paperbillions_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Channel: EMPIRE MAGNET (@EMPIREMAGNET)
+puts 'Seeding EMPIRE MAGNET Zelva style video...'
+
+empiremagnet_channel = Channel.where('LOWER(handle) = ?', '@empiremagnet').first ||
+                       Channel.find_by(youtube_channel_id: 'UC1ihn-TE7aVI61mQWlwiDzg')
+
+if empiremagnet_channel.nil?
+  empiremagnet_channel = Channel.new(
+    handle: '@EMPIREMAGNET',
+    name: 'EMPIRE MAGNET',
+    youtube_channel_id: 'UC1ihn-TE7aVI61mQWlwiDzg',
+    url: 'https://www.youtube.com/@EMPIREMAGNET',
+    description: 'I make Videos That Help other Youtubers..!'
+  )
+  if sync_youtube
+    empiremagnet_channel_result = Youtube::ChannelFetcher.call('UC1ihn-TE7aVI61mQWlwiDzg')
+    empiremagnet_channel.apply_youtube_data(empiremagnet_channel_result.data, overwrite: true) if empiremagnet_channel_result.success?
+    empiremagnet_channel.handle = '@EMPIREMAGNET'
+  end
+  empiremagnet_channel.save!
+  puts "Seeded Channel: #{empiremagnet_channel.handle} (#{empiremagnet_channel.name})"
+end
+
+zelva_video = Video.find_or_initialize_by(youtube_video_id: 'Xrf-r5Dxanw')
+zelva_video.channel ||= empiremagnet_channel
+zelva_video.category ||= ai_studio_category
+zelva_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  zelva_result = Youtube::VideoFetcher.call('Xrf-r5Dxanw')
+  if zelva_result.success?
+    zelva_video.apply_youtube_data(zelva_result.data, overwrite: true)
+    zelva_video.channel ||= empiremagnet_channel
+    zelva_video.category ||= ai_studio_category
+    zelva_video.save!
+    puts "Synced Video live from YouTube: #{zelva_video.title} (#{zelva_video.formatted_duration}, #{zelva_video.view_count} views)"
+  end
+end
+
+zelva_video.title = zelva_video.title.presence || 'How I Made a Viral Zelva Style Video Using ONLY Gemini 4 Neon (Free Skill) Step-by-Step Workflow'
+zelva_video.url = zelva_video.url.presence || 'https://www.youtube.com/watch?v=Xrf-r5Dxanw'
+zelva_video.thumbnail_url ||= 'https://i.ytimg.com/vi/Xrf-r5Dxanw/maxresdefault.jpg'
+zelva_video.duration_seconds ||= 448
+zelva_video.view_count ||= 3241
+zelva_video.like_count ||= 109
+zelva_video.comment_count ||= 159
+zelva_video.published_at ||= Time.utc(2026, 12, 3, 20, 25, 42)
+zelva_video.description ||= <<~DESC.strip
+  #Gemini4Neon #ZelvaStyle #aianimation
+
+  Want to create viral 2D flat pen-and-ink storytelling Shorts like Zelva Studio—without spending hours animating or editing by hand?
+
+  In this Video, I show you step by step how I used Google Gemini 4 Neon in Task Mode together with a single Master Skill file (Zelva_style_Video.zip) and ElevenLabs to generate a full historical YouTube Short from scratch (Timothy Dexter — He Sold Coal To a Coal Town and Got Rich).
+
+  Watch the full video without skipping a step so your visual style, pacing, voiceover, and captions come out cleanly on the first workflow run.
+
+  Get these AI tools:
+  ElevenLabs, the voice tool I use: https://try.elevenlabs.io/q98te5ifthlr
+  Murf AI, another voice tool I use :  https://get.murf.ai/text-to-speech-f0rdaibqn6im
+  Auto Subtitle Generator: https://www.submagic.co/auto-subtitle-generator?via=rahul-c96f57
+
+  Want the Master Skill Pack?
+  Like this video
+  Subscribe to the channel
+  Comment if it helped you in any way..!
+
+  Download the Master Skill File, from this link : https://drive.google.com/file/d/1AuzX-QFb528oMv67i_GCXkPtj3cccyvx/view?usp=sharing
+
+  If you enjoyed this video, please give it a thumbs up and subscribe for more AI tools tutorials to make your life easier!
+
+  #Gemini4Neon #AIVideoGenerator #FacelessYouTube #YouTubeShorts #ZelvaStyle #AITools #ElevenLabs #ViralShorts #EmpireMagnet
+
+  #Gemini4Neon #ZelvaStyle #AIAnimation #AIVideoTutorial #GoogleGemini #FacelessYouTube #2DAnimationAI
+DESC
+zelva_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Prompt: Attach the Zelva Master Skill',
+    timestamp_seconds: 134,
+    content: 'Skill Attached',
+    notes: 'Download the Master Skill zip (Zelva_style_Video.zip, Drive link in the description: drive.google.com/file/d/1AuzX-QFb528oMv67i_GCXkPtj3cccyvx - the end of the video also says like, subscribe and comment share the skill and the bot sends the direct link). The zip contains a Zelva video folder, references, and SKILL.md (reference videos, screenshots and script references). Open Gemini, switch from Chat to Task, open the model picker and select Deeper analysis / 4 Neon, upload the downloaded zip, then type this and hit enter (spoken at ~2:10). Gemini extracts the zip and inspects SKILL.md, references and visual rules, then confirms: Master Skill loaded successfully! Reviewed all Zelva-style storytelling rules, 2D flat pen-and-ink visual references, pacing structure, and subtitle guidelines. Where would you like to start? You can share your own story idea or ask for viral video topics.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Get Viral Video Topics',
+    timestamp_seconds: 152,
+    content: 'Give me video topics',
+    notes: 'If you do not already have a topic (otherwise just give Gemini your topic directly), send this. Gemini researches Zelva Studio outliers and ranks 8 high-retention stories: Here are 8 viral historical Short topics modeled on Zelva Studio top performers. Reply with a number to write the script: 1 He Sold Coal To a Coal Town and Got Rich, 2 He Sold the Eiffel Tower Twice To Scrap Dealers, 3 She Fell 10,000 Feet And Walked Out Alive, 4 He Built A Machine That Turned On Its Maker, 5 The Town That Paid Someone To Burn It Down, 6 He Pretended To Be A Surgeon And Saved 19 Lives, 7 The Man Who Survived Two Atomic Bombs, 8 He Tricked An Entire Army With Inflatable Tanks.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Pick Topic #1 (Demo)',
+    timestamp_seconds: 176,
+    content: '1',
+    notes: 'Reply with the number of the topic you like (spoken at ~2:51; the demo picks the coal town one). Topic #1: He Sold Coal To a Coal Town and Got Rich - Mocked by rich Boston merchants who tricked him into shipping bed warmers to the tropics and coal to the biggest coal city in England, illiterate leatherworker Timothy Dexter accidentally turned every sabotage voyage into a fortune. Gemini locks Topic #1 (Timothy Dexter) and asks to confirm setup defaults before writing the full script: 1 Video Length 40-45 seconds (YouTube Shorts sweet spot), 2 Visual Style Zelva 2D flat pen-and-ink comic animation, 3 Caption Style Bold yellow 2-3 word synced captions, 4 Pacing and Hook Immediate 2-second hook with twist ending.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Continue With Defaults',
+    timestamp_seconds: 192,
+    content: 'continue with defaults',
+    notes: 'Change any default if you want, or send this to run everything on the default settings (spoken at ~3:09). Gemini writes the script - change anything in it by telling Gemini and it will fix it. The demo drafts a 43-second high-retention narrative script for Topic #1 and hands over the finished voiceover script to copy into ElevenLabs.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 224,
+    content: <<~'CONTENT_5'.strip,
+      Four rich Boston merchants laugh across a tavern table at an illiterate leather worker named Timothy Dexter.
+
+      To bankrupt him, they feed him the worst business advice in history: ship forty thousand brass bed warmers to the tropics.
+
+      Nobody buys bed warmers in blazing Caribbean heat. They expect him to lose everything.
+
+      Instead, his captain sells them as giant molasses ladles to local sugar mills, and Dexter doubles his money.
+
+      Furious, his rivals try one last cruel joke: ship coal to Newcastle, England's biggest coal-mining town.
+
+      Dexter takes it literally and sails straight across the Atlantic.
+
+      By pure miracle, he arrives during a brutal miners' strike. Newcastle is freezing, and his coal sells for a fortune.
+
+      Every sabotage turned to gold, and the man they mocked became one of America's richest legends.
+    CONTENT_5
+    notes: 'Copy the finished voiceover script from Gemini (Copy code), open ElevenLabs Text to Speech and paste it in (demo project title: Topic 1 - Timothy Dexter Voiceover), pick a voice you like (demo: Harry - Deep, Professional, and Soothing, Eleven v4, Speed 1.05x, Stability 48%, Similarity 78%, Style Exaggeration 22%, Speaker Boost off) and hit Generate speech. Download the MP3 (demo file ElevenLabs_Timothy_Dexter_Coal_Town.mp3, 0:47, MP3 44100Hz 192kbps).'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Remove Silence from the Voiceover',
+    timestamp_seconds: 250,
+    content: <<~'CONTENT_6'.strip,
+      Google "audio silence remover", open any result (demo: MyEdit Audio Silence Remover), upload the ElevenLabs MP3, click Remove All Silence, and download the cleaned MP3.
+    CONTENT_6
+    notes: 'AI-generated voices have dead air, so remove the silence before giving the voice to Gemini (spoken at ~3:53; cut manually only if you prefer). The demo uses MyEdit (myedit.online/en/audio-editor/silence-remover): removed 4.6s of silence (47.3s to 42.7s) from ElevenLabs_Timothy_Dexter_Coal_Town.mp3, then downloaded the cleaned file.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Build the Video from the Voiceover',
+    timestamp_seconds: 266,
+    content: 'Voiceover attached. Build the video.',
+    notes: 'Head back to the same Gemini task, upload the cleaned voiceover MP3 (demo file: ElevenLabs_Timothy_Dexter_Coal_Town_clean.mp3) and send this. Gemini analyzes voiceover timing and splits 10 Timothy Dexter story beats, generates animated 9:16 scenes for every beat, composes a background soundtrack and syncs yellow captions, then assembles the final 1080x1920 vertical Short (it even generated music on its own). The first finished Short is good on its own, but its visuals are painterly rather than the exact Zelva Studio look - use the next prompt to match the style exactly.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Prompt: Match the Exact Zelva Animation Style',
+    timestamp_seconds: 324,
+    content: 'I want exact animation like this video',
+    notes: 'Upload one Zelva Studio video as a reference (demo file: zelva_style_reference.mp4) in the same Gemini task and send this (spoken at ~5:17 as upload one of the Zelva videos as a reference and tell Gemini you want animation that matches it exactly, then run the prompt). Gemini extracts the flat 2D ligne-claire pen-and-ink style, matches bold black pen-and-ink outlines and flat muted cel palette, regenerates all 10 Timothy Dexter scenes in exact Zelva style, and renders the final 1080x1920 vertical Short with synced audio. Download it from the chat (demo file: He_Sold_Coal_To_A_Coal_Town_Zelva.mp4) and upload it straight to YouTube.'
+  }
+].each do |attrs|
+  prompt = zelva_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: OpenCode Skills: Teach OpenCode Your Project, Plus the Desktop App (W1Js27PncyU)
+puts 'Seeding The AI Toolbox OpenCode Skills video...'
+
+aitoolbox_channel = Channel.where('LOWER(handle) = ?', '@theaitoolboxchannel').first ||
+                    Channel.find_by(youtube_channel_id: 'UCmxifChwsfWA4E9FhQgQ78Q')
+
+if aitoolbox_channel.nil?
+  aitoolbox_channel = Channel.new(
+    handle: '@theaitoolboxchannel',
+    name: 'The AI Toolbox',
+    youtube_channel_id: 'UCmxifChwsfWA4E9FhQgQ78Q',
+    url: 'https://www.youtube.com/@theaitoolboxchannel',
+    description: 'The AI Toolbox: AI tools and techniques, explained plainly. What it is, what problem it solves, and what the catch is (license, hosting cost, maturity). No hype, no sponsorships.'
+  )
+  aitoolbox_channel.save!
+  puts "Seeded Channel: #{aitoolbox_channel.handle} (#{aitoolbox_channel.name})"
+end
+
+opencode_skills_category = Category.where('LOWER(name) = ?', 'opencode').first
+
+opencode_skills_video = Video.find_or_initialize_by(youtube_video_id: 'W1Js27PncyU')
+opencode_skills_video.channel ||= aitoolbox_channel
+opencode_skills_video.category ||= opencode_skills_category
+opencode_skills_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  opencode_skills_result = Youtube::VideoFetcher.call('W1Js27PncyU')
+  if opencode_skills_result.success?
+    opencode_skills_video.apply_youtube_data(opencode_skills_result.data, overwrite: true)
+    opencode_skills_video.channel ||= aitoolbox_channel
+    opencode_skills_video.category ||= opencode_skills_category
+    opencode_skills_video.save!
+    puts "Synced Video live from YouTube: #{opencode_skills_video.title} (#{opencode_skills_video.formatted_duration}, #{opencode_skills_video.view_count} views)"
+  end
+end
+
+opencode_skills_video.title = opencode_skills_video.title.presence || 'OpenCode Skills: Teach OpenCode Your Project, Plus the Desktop App'
+opencode_skills_video.url = opencode_skills_video.url.presence || 'https://www.youtube.com/watch?v=W1Js27PncyU'
+opencode_skills_video.thumbnail_url ||= 'https://i.ytimg.com/vi/W1Js27PncyU/maxresdefault.jpg'
+opencode_skills_video.duration_seconds ||= 172
+opencode_skills_video.view_count ||= 4
+opencode_skills_video.like_count ||= 0
+opencode_skills_video.comment_count ||= 0
+opencode_skills_video.published_at ||= Time.utc(2026, 12, 11, 0, 0, 1)
+opencode_skills_video.description ||= <<~DESC.strip
+  An OpenCode skill is a folder in .opencode/skills with one SKILL.md file that teaches OpenCode a job and loads only when it comes up; OpenCode finds your Claude Code skills too. Plus OpenCode Desktop. Checked December 8, 2026.
+
+  Watch the full series: https://www.youtube.com/playlist?list=PLBaykmJNZAjM
+  Previous: Cline in VS Code: Set It Up and Choose What It Does Without Asking https://youtu.be/Q72Ud2SehF4
+
+  ▶ The whole Open-Source Coding Agents series, in order: https://www.youtube.com/playlist?list=PLBaykmJNZAjM
+
+  In this video:
+  - What a skill is, and why it helps
+  - Make your first OpenCode skill
+  - Reuse your Claude Code skills
+  - The OpenCode desktop app
+
+  Full Claude build prompt: https://github.com/j-q-khan/ai-toolbox-prompts/blob/main/open-source-coding-agents/part-03/BUILD-PROMPT.md
+
+  Full code (written from the tools' docs, not run; read every line first and use a throwaway key with a spending limit): https://github.com/j-q-khan/ai-toolbox-prompts/blob/main/open-source-coding-agents/part-03/CODE.md
+
+  Chapters
+  0:00 Intro
+  0:22 What a skill is, and why it helps
+  0:51 Make your first OpenCode skill
+  1:30 Reuse your Claude Code skills
+  2:11 The OpenCode desktop app
+
+  #OpenCode #OpenCodeSkills #AICoding
+DESC
+opencode_skills_video.save!
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Reference: What a Skill Is, and Why It Helps',
+    timestamp_seconds: 22,
+    content: <<~'CONTENT_1'.strip,
+      An OpenCode skill is a folder with one file, SKILL.md, that teaches OpenCode a job and loads only when it comes up. A skill is instructions you write once for a job you would otherwise explain every time, like how your team writes release notes.
+
+      OpenCode shows the model only each skill ID, name and description until a job matches - the description does the heavy lifting, so say what the skill does and when to use it, in the words you would type.
+
+      Checked 2026-12-08 from OpenCode skills docs (version 2.4.6): "The list includes only the ID, name, and description, not the full Markdown body." OpenCode is the open-source coding agent from Anomaly (MIT); it edits code and runs commands.
+    CONTENT_1
+    notes: 'Chapter 01 (0:22). With OpenCode installed, make a folder called .opencode with skills inside it in your code folder (Step 1 shown at intro ~0:20, docs: "Put a SKILL.md file in .opencode/skills/[skill-id]"). Nothing was installed or run for this video; screens are drawn from the docs (two are OpenCode own screenshots, MIT).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Reference: Make Your First OpenCode Skill',
+    timestamp_seconds: 51,
+    content: <<~'CONTENT_2'.strip,
+      Inside .opencode/skills, make a folder named for the job (for example release-notes; IDs are lowercase kebab-case, the file path determines the skill ID), and in it a file called SKILL.md.
+
+      At the top, between lines of three dashes (frontmatter), add name: (a short display label) and description: (what it does and when to use it, using the words you would type), then the steps below in plain sentences.
+
+      The common mistake is a vague description like "helps with code": with the name, that is all the model sees, so it may never get picked.
+
+      To test it, type @release-notes (the at sign and the folder name) in your prompt and OpenCode loads it. For a skill in every folder, use ~/.config/opencode/skills in your home folder instead.
+    CONTENT_2
+    notes: 'Chapter 02 (0:51, the link timestamp). Docs basis checked 2026-12-08: "Add a clear description when the model should discover the skill"; "To load a skill yourself, mention it in your prompt as @skill-id." A flat file works too: skills/release-notes.md at the root of a skills folder has the same ID.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Reuse Your Claude Code Skills',
+    timestamp_seconds: 90,
+    content: <<~'CONTENT_3'.strip,
+      OpenCode also looks in Claude Code skill folders - global ~/.claude/skills and ~/.agents/skills, project .claude/skills and .agents/skills - so your Claude Code skills show up without copying.
+
+      If two skills share a folder name (ID), only one loads, and OpenCode own folders win: later sources supply the skill, in the order .claude/skills, then .agents/skills, then ~/.config/opencode/skills, then .opencode/skills (project folders searched from the current directory to the filesystem root).
+
+      Rename one unless you mean to replace it. And someone else skill is instructions your agent follows, so check who made it first and open every file before you add it.
+    CONTENT_3
+    notes: 'Chapter 03 (1:30). Claude Code is the Anthropic coding agent. The video checked one popular skill pack (linked in the description: Is Superpowers Safe to Install?). Search stops six folders below a source root; hidden folders and node_modules are skipped.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Reference: The OpenCode Desktop App & Manual-Only Skills',
+    timestamp_seconds: 131,
+    content: <<~'CONTENT_4'.strip,
+      OpenCode Desktop is the same agent in a window for Mac (Apple Silicon, Intel), Windows (x64, ARM64) and Linux (x64, ARM64), from opencode.ai (or brew install --cask opencode-desktop on Mac). The product page lists sessions, tabs, diffs (a side pane shows the changes it made), a built-in browser and extensions, and starting multiple agents in parallel.
+
+      The OpenCode GitHub README still heads it "Desktop App (BETA)"; the website gives no beta label.
+
+      From the docs: add disable-model-invocation: true to a skill top fields (one line added to the release-notes SKILL.md frontmatter) and it waits until you call it yourself with @ - it can still be loaded explicitly by ID. metadata opencode/autoinvoke: false has the same effect and wins if both are set.
+    CONTENT_4
+    notes: 'Chapter 04 (2:11). Two screens are OpenCode own screenshots (MIT, anomalyco/opencode); every other screen is drawn and labelled as drawn, no logos. The template, cheat sheet and the prompt that writes your first skill are in the GitHub folder (link in the description, ~2:38).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Full Build Prompt: Write Your First OpenCode Skill',
+    content: <<~'CONTENT_5'.strip,
+      I use OpenCode, the open-source coding agent (version 2.4.6 or later). Help me write my first OpenCode skill: one SKILL.md file that teaches OpenCode one job I repeat.
+
+      First, ask me these questions, one message, numbered, and wait for my answers:
+      1. What job do I keep explaining to my coding agent (for example writing release notes, adding a test, reviewing a change)?
+      2. What should the agent do, step by step, when it does that job?
+      3. When should the skill be used: what would I type, or what would be going on, when I want it?
+      4. Is there anything it must never do during this job (for example change files before I say OK, touch a certain folder)?
+      5. Should the model be allowed to pick this skill by itself, or only when I call it with @ and the skill's name?
+
+      Then write the skill.
+
+      1. Pick a skill ID from my job: lowercase letters, digits and dashes only, 1 to 64 characters, for example release-notes. Tell me the ID first.
+      2. Tell me where to save the file:
+         - for this code folder only: .opencode/skills/ID/SKILL.md inside my code's folder (make the folders if they aren't there)
+         - for every folder: ~/.config/opencode/skills/ID/SKILL.md in my home folder
+         Replace ID with the skill ID. The folder name is the ID; the name field is only a display label.
+      3. Write the whole SKILL.md in one code block:
+         - It starts with a line of three dashes, then name: (a short display name), then description: (one or two sentences that say what the skill does AND when to use it, using the words I'd type), then, only if I said the model must not pick it by itself, disable-model-invocation: true, then another line of three dashes.
+         - Below that, a heading and the steps from my answers, numbered, in plain sentences, plus my "never" rules.
+         - Nothing else: no scripts, no extra files, no settings changes.
+      4. Check the description: if it is vague (like "helps with code"), rewrite it, because OpenCode shows the model only the skill's ID, name and description until it loads the skill.
+
+      End with two lines: how to test it (type @ and the skill ID in my OpenCode prompt), and that if a skill with the same ID exists in another skills folder, only one loads, and OpenCode's own folders win over .claude/skills and .agents/skills.
+    CONTENT_5
+    notes: 'Verbatim from the free BUILD-PROMPT.md (MIT) in the ai-toolbox-prompts repo, open-source-coding-agents/part-03 (written 2026-12-08 from OpenCode skills docs for version 2.4.6, nothing run for the video). Copy everything between the two lines into Claude (the Claude app or Claude Code, any plan) and answer its 5 questions.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Template: Release Notes SKILL.md Example',
+    content: <<~'CONTENT_6'.strip,
+      ---
+      name: Release notes
+      description: Write release notes from the changes since the last release. Use when I ask for release notes or a summary of what changed.
+      ---
+
+      # Release notes
+
+      1. List the changes since the last release tag.
+      2. Group them under Added, Changed and Fixed.
+      3. Write one plain sentence per change, for someone who uses the app, not someone who builds it.
+      4. Show me the draft and wait for my OK before saving any file.
+    CONTENT_6
+    notes: 'Verbatim from CODE.md in ai-toolbox-prompts part-03: save as .opencode/skills/release-notes/SKILL.md inside your code folder (in a text editor; written from the docs, not run). Test it by typing @release-notes in your OpenCode prompt. To keep it manual-only, add the one line disable-model-invocation: true inside the frontmatter (shown on screen at ~2:35).'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Reference: OpenCode Skills Cheat Sheet (checked 2026-12-08)',
+    content: <<~'CONTENT_7'.strip,
+      # OpenCode skills and OpenCode Desktop: cheat sheet (checked 2026-12-08)
+
+      OpenCode is an open-source coding agent (MIT licence, by Anomaly) that runs in your terminal or its desktop app.
+      Everything below is from OpenCode's own docs, README and website for version 2.4.6 (released 2026-12-08).
+      Nothing here was installed or run for the video. Save this file as opencode-skills-cheatsheet.md in any text editor.
+      Folder names and fields can change between versions: check https://opencode.ai/docs/skills for your copy.
+
+      ## 1. What a skill is (https://opencode.ai/docs/skills)
+      - "Create a skill to give an agent reusable instructions for a specific task. Put a SKILL.md file in .opencode/skills/[skill-id] and describe when to use it in description."
+      - At each model step, OpenCode lists the permitted skills that have a description: "The list includes only the ID, name, and description, not the full Markdown body."
+      - The model loads a skill by calling the skill tool with its ID; OpenCode then adds the skill's Markdown body (without frontmatter) to the conversation.
+      - Load one yourself: type @skill-id in your prompt (for example @release-notes).
+      - Supporting files (scripts/, references/ beside SKILL.md) "are not loaded automatically". The agent opens them when the skill tells it to.
+
+      ## 2. Make one
+      - [ ] In your code's folder, make .opencode/skills/release-notes/ (the folder name is the skill's ID).
+      - [ ] Put a file named exactly SKILL.md in it.
+      - [ ] At the top, between two lines of three dashes (the frontmatter): name and description.
+      - [ ] Below, the steps in plain sentences.
+      - [ ] Test it: type @release-notes in your OpenCode prompt.
+      - A flat file works too: skills/release-notes.md at the root of a skills folder has the same ID.
+
+      ## 3. Frontmatter fields
+      | Field | What it does |
+      |---|---|
+      | name | Display name; defaults to the path-derived ID. "only a display label" |
+      | description | "Summary used to show the skill to the model". Without one, the skill is not advertised. |
+      | disable-model-invocation: true | Hides it from the model list; you can still load it with @skill-id |
+      | metadata: opencode/autoinvoke: false | Same effect; wins if both are set |
+
+      - IDs come from the file path, are exact and case-sensitive. The docs recommend lowercase kebab-case, 1 to 64 characters, matching the folder name ("V2 currently does not enforce this pattern").
+      - The common mistake: a vague description ("helps with code"). Say what the skill does and when to use it.
+
+      ## 4. Where OpenCode looks
+      | Scope | Folders |
+      |---|---|
+      | Global | ~/.config/opencode/skills |
+      | Global compatibility | ~/.claude/skills, ~/.agents/skills |
+      | Project | .opencode/skills |
+      | Project compatibility | .claude/skills, .agents/skills |
+
+      - Project folders are searched "from the current directory to the filesystem root", at every level.
+      - So your Claude Code skills in ~/.claude/skills or .claude/skills show up in OpenCode with no copying.
+      - Search stops six folders below a source root; hidden folders and node_modules are skipped.
+      - More sources: a "skills" array in opencode.json or opencode.jsonc (local paths or https:// catalogs).
+
+      ## 5. Same name in two places: which one loads
+      Later sources win on the same ID. Order, lowest to highest:
+      1. Built-in skills
+      2. .claude/skills (global first, then from the farthest parent folder toward the current one)
+      3. .agents/skills (same order)
+      4. ~/.config/opencode/skills
+      5. Project .opencode/skills (farthest parent first)
+      6. Explicit "skills" entries in your config
+      So OpenCode's own folders win over .claude/skills and .agents/skills. "Avoid duplicate IDs unless you intend to override an earlier skill."
+
+      ## 6. Make a skill ask first (permissions)
+      In opencode.jsonc (rules run in order; the last match wins):
+
+          {
+            "permissions": [
+              { "action": "skill", "resource": "*", "effect": "allow" },
+              { "action": "skill", "resource": "release-notes", "effect": "ask" }
+            ]
+          }
+
+      - allow: advertised and loaded without approval. ask: advertised, asks before loading. deny: hidden and refused.
+      - Put the same rules under agents.[agent-id].permissions to apply them to one agent only.
+
+      ## 7. Skills from other people
+      A skill is instructions your agent follows. Before adding someone else's, check who made it, open every file in its folder, and look for scripts it runs. Community skills are not OpenCode's own.
+
+      ## 8. OpenCode Desktop (checked 2026-12-08)
+      - What it adds, from the website (https://opencode.ai/product): "Sessions, tabs, diffs, built-in browser, and extensions on macOS, Windows and Linux." Home page: "Start multiple agents in parallel on the same project".
+      - Downloads listed on https://opencode.ai/product: macOS (Apple Silicon, Intel), Windows (x64, ARM64), Linux (.deb, .rpm, AppImage; x64 and ARM64).
+      - Mac with Homebrew (README): brew install --cask opencode-desktop
+      - Status: OpenCode's README (https://github.com/anomalyco/opencode) still heads it "Desktop App (BETA)"; the website and install docs give no beta label.
+      - It is built with Electron and ships the OpenCode command-line tool inside the app (packages/desktop/README.md).
+      - Install OpenCode itself, connect a model and set it to ask first: our OpenCode tutorial, https://youtu.be/LJAgoGePsPk
+    CONTENT_7
+    notes: 'Verbatim from CODE.md in ai-toolbox-prompts part-03 (MIT; checked 2026-12-08 from OpenCode docs, README and website for version 2.4.6, nothing installed or run). Save as opencode-skills-cheatsheet.md in any text editor. Sources: https://github.com/j-q-khan/ai-toolbox-prompts/blob/main/open-source-coding-agents/part-03/SOURCES.md'
+  }
+].each do |attrs|
+  prompt = opencode_skills_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
