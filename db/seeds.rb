@@ -20687,3 +20687,718 @@ opencode_skills_video.save!
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+# Video: The Best Google Antigravity Course In The World (ocDKAY0W8fw)
+puts 'Seeding Owain Lewis Antigravity course video...'
+
+owainlewis_channel = Channel.where('LOWER(handle) = ?', '@owainlewis').first ||
+                       Channel.find_by(youtube_channel_id: 'UC08YjBHjjPFu8T1KbHGomnQ')
+
+if owainlewis_channel.nil?
+  owainlewis_channel = Channel.new(
+    handle: '@owainlewis',
+    name: 'Owain Lewis - 100x Engineering',
+    youtube_channel_id: 'UC08YjBHjjPFu8T1KbHGomnQ',
+    url: 'https://www.youtube.com/@owainlewis',
+    description: 'Weekly practical videos from a principal AI engineer and engineering director running a one-person AI software business. Become a 100x engineer at aiengineer.co. Build autonomous AI systems that give you the output of a full team. Master Claude Code, Antigravity, Codex, and production AI workflows. Ship real software fast while keeping code quality high, and turn that leverage into a stronger career, freelance income, or your own products.'
+  )
+  if sync_youtube
+    owainlewis_channel_result = Youtube::ChannelFetcher.call('UC08YjBHjjPFu8T1KbHGomnQ')
+    owainlewis_channel.apply_youtube_data(owainlewis_channel_result.data, overwrite: true) if owainlewis_channel_result.success?
+  end
+  owainlewis_channel.save!
+  puts "Seeded Channel: #{owainlewis_channel.handle} (#{owainlewis_channel.name})"
+end
+
+antigravity_course_category = Category.where('LOWER(name) = ?', 'antigravity').first
+
+antigravity_course_video = Video.find_or_initialize_by(youtube_video_id: 'ocDKAY0W8fw')
+antigravity_course_video.channel ||= owainlewis_channel
+antigravity_course_video.category ||= antigravity_course_category
+antigravity_course_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  antigravity_course_result = Youtube::VideoFetcher.call('ocDKAY0W8fw')
+  if antigravity_course_result.success?
+    antigravity_course_video.apply_youtube_data(antigravity_course_result.data, overwrite: true)
+    antigravity_course_video.channel ||= owainlewis_channel
+    antigravity_course_video.category ||= antigravity_course_category
+    antigravity_course_video.save!
+    puts "Synced Video live from YouTube: #{antigravity_course_video.title} (#{antigravity_course_video.formatted_duration}, #{antigravity_course_video.view_count} views)"
+  end
+end
+
+antigravity_course_video.title = antigravity_course_video.title.presence || 'The Best Google Antigravity Course In The World'
+antigravity_course_video.url = antigravity_course_video.url.presence || 'https://www.youtube.com/watch?v=ocDKAY0W8fw'
+antigravity_course_video.thumbnail_url ||= 'https://i.ytimg.com/vi/ocDKAY0W8fw/maxresdefault.jpg'
+antigravity_course_video.duration_seconds ||= 2374
+antigravity_course_video.view_count ||= 1117
+antigravity_course_video.like_count ||= 29
+antigravity_course_video.comment_count ||= 0
+antigravity_course_video.published_at ||= Time.utc(2026, 12, 11, 15, 33, 16)
+antigravity_course_video.description ||= <<~DESC.strip
+  Get the resources free inside here: https://www.skool.com/ai-developer
+
+  Become a 100x developer: https://100xengineering.com
+
+  This is a complete course on Google AntiGravity. Since Gemini Neon, I've been using Google AntiGravity extensively. We cover every feature of Google AntiGravity from real skill bundle to local web app, live browser QA, Gemini two-way voice mode, multi-agent swarms, Python workflows, and headless CLI automation.
+
+  Chapters:
+  0:00 Intro & 5-Step Course Roadmap
+  0:35 Step 1: Setup, Models, Plugins, Migration & Real Skill Bundle
+  7:30 Step 2: Plan the App (Voice, Worktrees & /plan /grill-me)
+  14:30 Step 3: Build, /btw, Browser QA Showstopper & Video Watching
+  23:30 Step 4: Adversarial /swarm Plan Review & Python /run-workflow
+  33:30 Step 5: Remote Agents & Honest Verdict
+DESC
+antigravity_course_video.save!
+puts "Seeded Video: #{antigravity_course_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Voice Mode: Review the Codebase (/voice)',
+    timestamp_seconds: 251,
+    content: 'Hey, can you review the codebase and tell me about it?',
+    notes: 'Spoken demo at 4:11 after typing /voice in the Antigravity CLI (agy) to start a two-way voice conversation with the agent; the agent replies it will look through the files to understand the repository structure. Related CLI commands shown at 3:38-4:40: /settings, /btw for a side question while the agent is running (keeps main context clean), and /skills to list installed skills.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'VS Code Extension: Review One File with @ Reference',
+    timestamp_seconds: 406,
+    content: <<~TEXT.strip,
+      @app.tsx
+
+      Review the code in this file.
+    TEXT
+    notes: 'Demoed at 6:46 in the VS Code Antigravity extension: type @ to reference a specific file (or plugin), then ask for a review of just that file. Generic variant shown at 6:16 with no file reference: "Review the codebase and give me your feedback."'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Browser Control: Open Window and Enable Dark Theme',
+    timestamp_seconds: 1060,
+    content: 'Use the browser, open the window and enable the dark theme.',
+    notes: 'Demoed at 17:40 using the built-in browser panel: the agent connects to the in-app browser and controls it (Antigravity locks the browser while the agent works, unlike Codex browser use). He prefers the internal browser over external Chrome DevTools MCP control for automated UI testing and verification.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Browser QA: Review the App UX by Clicking Around',
+    timestamp_seconds: 1105,
+    content: 'Can you go ahead and review the app, click around inside the browser and tell me what you think about the user experience and what we can improve inside the app?',
+    notes: 'Demoed at 18:25 as automated QA: the agent navigates the running app in its browser and reports UX issues (in the demo: inconsistent progress bars, text areas that should grow, truncation, filters not persisted in the URL), which can then be actioned directly.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Voice Mode: Fix the First Two UX Issues',
+    timestamp_seconds: 1189,
+    content: 'Can you go ahead and fix the first issue and the second issue?',
+    notes: 'Spoken at 19:49 via desktop two-way voice mode (click the voice button; mic can be muted anytime and voice speed/voice choice changed in Settings). The agent updates index.html (progress metrics aligned to film status, auto-resizing research notes / publish description fields), then uses the browser to verify its own changes.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: '/plan + /grill-me: Plan the Archive Projects Feature',
+    timestamp_seconds: 1406,
+    content: <<~TEXT.strip,
+      /plan /grill-me
+
+      I want to implement a feature to allow me to archive projects because I don't want a load of older projects cluttering up the UI and distracting me. Can you help me plan this out?
+    TEXT
+    notes: 'Stacked slash commands demoed at 23:26: /plan writes a plan before implementation and /grill-me interviews you with multiple-choice questions (built-in Antigravity commands also include /btw side questions and /goal; /swarm and /run-workflow are covered below). Demo answers: store archiving as a flag in projects.json; keep archived projects in an Archived section in the UI; opening one works normally with an archived banner. The agent then writes a reviewable plan (frontend, backend, tests, verification).'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Generate Five Thumbnail Ideas (Nano Banana Pro + YT Thumbnail Skill)',
+    timestamp_seconds: 1586,
+    content: <<~TEXT.strip,
+      I'm working on a new YouTube project. You'll find it inside the application about how Stripe ships 9,000 pull requests a week. Can you generate five thumbnail ideas for this project for me?
+    TEXT
+    notes: 'Spoken at 26:26. Generation uses his YT Thumbnail skill (reference images plus thumbnail instructions) with the built-in Nano Banana Pro image model, followed by an automated QC/eval pass (deterministic code plus model checks: uppercase lint, explicit cutout sizing, 4K render and geometry QC) before final review.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Voice Mode: Status Check and Open Thumbnails in Browser',
+    timestamp_seconds: 1629,
+    content: <<~TEXT.strip,
+      Hey, what's the status of this change and how is it going?
+
+      Could you open a browser so I can check out the thumbnails and take a look?
+    TEXT
+    notes: 'Spoken at 27:09 in desktop voice mode while the thumbnail renders/QC were running; the agent reported the renders passed automated quality control and prepared preview links to inspect in the browser.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: '/swarm: Adversarial Multi-Agent Code Review',
+    timestamp_seconds: 1746,
+    content: <<~TEXT.strip,
+      Can you review the codebase from different levels? Can you look at security? Can you look at code quality? And can you look for simplifications? Use a swarm to do this and show me the board as you're working.
+    TEXT
+    notes: 'Spoken at 29:06 (type /swarm, then the prompt; the agents board shows coordinator, verifier, monitor, quality checker, security reviewer and simplifier, each with its own sub-prompt). Sub-prompts shown on the board at 30:17: security reviewer - "You own security review of this codebase. Read the AGENTS.md file and look for security issues."; code simplifier - look for ways to improve or simplify the codebase. He uses swarms mainly for adversarial code/plan reviews.'
+  },
+  {
+    position: 10,
+    prompt_type: 'text',
+    title: '/run-workflow: Ideate Workflow Use Cases',
+    timestamp_seconds: 1897,
+    content: <<~TEXT.strip,
+      Can you help me ideate some use cases for run workflow within this codebase? Maybe verifying the quality of projects or triaging open issues or even doing a code review.
+    TEXT
+    notes: 'Spoken at 31:37 before using /run-workflow (Python orchestration: deterministic phases invoking agents, Python itself runs for zero tokens so cheaper Flash workers can do the steps; saved workflows are ephemeral in a scratch folder by default unless kept in the project). Suggested use cases included a project quality audit, multi-lens code review, thumbnail batch audit/ranking and prefilm script checks.'
+  },
+  {
+    position: 11,
+    prompt_type: 'text',
+    title: '/run-workflow: Build and Run Multi-Lens Code Review',
+    timestamp_seconds: 1944,
+    content: '/run-workflow: Could you build a workflow that will do a multi-lens code review and then run it?',
+    notes: 'Spoken at 32:24. The agent creates a Python multilens_code_review script and fans out five sub-agents (frontend reviewer, backend/security code reviewer, core modules reviewer, test reviewer and conventions reviewer). Demo findings included a path traversal / arbitrary file access bug, race conditions, cross-site scripting and uncancelled autosave timers.'
+  },
+  {
+    position: 12,
+    prompt_type: 'text',
+    title: 'Save the Workflow for Reuse and Commit It',
+    timestamp_seconds: 2029,
+    content: 'Could you save this workflow into a workflows folder so that I can run it again in future and include the instructions for running this workflow in the README file of the project? Then commit and push those changes.',
+    notes: 'Spoken at 33:49 to persist the multi-lens review workflow inside the project (workflows/ folder plus README run instructions) instead of the default ephemeral scratch run, so the deterministic Python review can be re-run anytime for repeatable, token-efficient adversarial code reviews.'
+  },
+  {
+    position: 13,
+    prompt_type: 'text',
+    title: 'Automation: Daily Code Review Raising Linear Issues',
+    timestamp_seconds: 2161,
+    content: <<~TEXT.strip,
+      Can you do a code review of the YouTube OS project every single day? And if you find any bugs, can you raise them as Linear issues? Make sure that there's a Linear project for the YouTube OS project.
+    TEXT
+    notes: 'Spoken at 36:01 to create a scheduled automation from chat (he first demoed "triage all of the open issues in the YouTube OS project", then pivoted to the daily review). The automation re-checks the codebase daily for bugs, errors and documentation drift and raises Linear tickets; his existing automations include daily 8:00 AM stale-thread archiving and an AI news scraper that saves stories to a Google Doc.'
+  },
+  {
+    position: 14,
+    prompt_type: 'text',
+    title: 'Headless and Remote Agent CLI (agy -p / agy remote-agent)',
+    timestamp_seconds: 2206,
+    content: <<~TEXT.strip,
+      agy -p "summarize the changes"
+
+      agy remote-agent
+    TEXT
+    notes: 'Shown at 36:46-38:00: agy -p runs a one-shot headless task (prompt plus model, no interactive session; output can be piped to a file such as result.txt for automation). agy remote-agent runs the agent in a Google-managed cloud workspace - the demo prompt "review the code" followed by "what OS am I running on?" returned Ubuntu 24.04 LTS, i.e. Google infrastructure, not his local Mac. SSH hosts can also be connected as projects in the desktop app.'
+  }
+].each do |attrs|
+  prompt = antigravity_course_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: How to Make Roblox Animations in 5 Minutes Using Antigravity (Free Skill) (BlqJ8P0b8wU)
+puts 'Seeding GuideRush Roblox Antigravity video...'
+
+guiderush_channel = Channel.where('LOWER(handle) = ?', '@theguiderush').first ||
+                    Channel.find_by(youtube_channel_id: 'UCO2IE9bckXn3ghbPAchgF8Q')
+
+if guiderush_channel.nil?
+  guiderush_channel = Channel.new(
+    handle: '@TheGuideRush',
+    name: 'GuideRush',
+    youtube_channel_id: 'UCO2IE9bckXn3ghbPAchgF8Q',
+    url: 'https://www.youtube.com/@TheGuideRush',
+    description: 'AI tool tutorials and creative workflows, including Roblox animation videos made with Google Antigravity and free AI skills.'
+  )
+  if sync_youtube
+    guiderush_channel_result = Youtube::ChannelFetcher.call('UCO2IE9bckXn3ghbPAchgF8Q')
+    guiderush_channel.apply_youtube_data(guiderush_channel_result.data, overwrite: true) if guiderush_channel_result.success?
+  end
+  guiderush_channel.save!
+  puts "Seeded Channel: #{guiderush_channel.handle} (#{guiderush_channel.name})"
+end
+
+roblox_antigravity_category = Category.where('LOWER(name) = ?', 'antigravity').first
+
+roblox_antigravity_video = Video.find_or_initialize_by(youtube_video_id: 'BlqJ8P0b8wU')
+roblox_antigravity_video.channel ||= guiderush_channel
+roblox_antigravity_video.category ||= roblox_antigravity_category
+roblox_antigravity_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  roblox_antigravity_result = Youtube::VideoFetcher.call('BlqJ8P0b8wU')
+  if roblox_antigravity_result.success?
+    roblox_antigravity_video.apply_youtube_data(roblox_antigravity_result.data, overwrite: true)
+    roblox_antigravity_video.channel ||= guiderush_channel
+    roblox_antigravity_video.category ||= roblox_antigravity_category
+    roblox_antigravity_video.save!
+    puts "Synced Video live from YouTube: #{roblox_antigravity_video.title} (#{roblox_antigravity_video.formatted_duration}, #{roblox_antigravity_video.view_count} views)"
+  end
+end
+
+roblox_antigravity_video.title = roblox_antigravity_video.title.presence || 'How to Make Roblox Animations in 5 Minutes Using Antigravity (Free Skill)'
+roblox_antigravity_video.url = roblox_antigravity_video.url.presence || 'https://www.youtube.com/watch?v=BlqJ8P0b8wU'
+roblox_antigravity_video.thumbnail_url ||= 'https://i.ytimg.com/vi/BlqJ8P0b8wU/maxresdefault.jpg'
+roblox_antigravity_video.duration_seconds ||= 346
+roblox_antigravity_video.view_count ||= 57
+roblox_antigravity_video.like_count ||= 5
+roblox_antigravity_video.comment_count ||= 4
+roblox_antigravity_video.published_at ||= Time.utc(2026, 12, 11, 12, 30, 26)
+roblox_antigravity_video.description ||= <<~DESC.strip
+  Want to create amazing Roblox animation videos without spending hours animating everything manually? In this tutorial, I'll show you how to create complete Roblox animation videos using Google Antigravity and a FREE 3D Animation Skill!
+
+  Tools Used:
+
+  • Google Antigravity
+  • Gemini 4 Hydrogen
+  • ElevenLabs
+  • Roblox 3D Animation Skill
+
+  FREE ROBLOX 3D ANIMATION SKILL:
+
+  Comment "I want" below, and I'll share the download link with you.
+
+  If you found this tutorial helpful, make sure to LIKE the video and SUBSCRIBE for more AI tools, tutorials, and creative workflows.
+
+  #RobloxAnimation #GoogleAntigravity #AIAnimation #Roblox #AITutorial #Gemini #AI
+DESC
+roblox_antigravity_video.save!
+puts "Seeded Video: #{roblox_antigravity_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Step 1: Run the Roblox 3D Animation Skill',
+    timestamp_seconds: 69,
+    content: 'run this skill',
+    notes: 'Spoken at 1:09. First install Google Antigravity, create a new project/folder for the animations (0:39-0:53), then click the + icon and upload the Roblox 3D Animation Skill file into the project skills folder (0:55-1:02; free to viewers who comment "I want" for the download link). Demo model is Gemini 4 Hydrogen, shown at 1:14 as free without a paid subscription. Antigravity sets up everything needed (setup takes a couple of minutes).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Step 2: Select Story Idea #5 (Demo)',
+    timestamp_seconds: 102,
+    content: '5',
+    notes: 'Spoken at 1:42: after setup the skill generates multiple story ideas with titles and short descriptions (1:31-1:37). Demo pick at 1:40 is idea number five, "Don\'t spill salt on cobbles" - replace 5 with whichever numbered idea you choose. Antigravity then turns it into a complete video script; review the script and approve it once happy (1:48-1:56).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs',
+    timestamp_seconds: 121,
+    content: <<~TEXT.strip,
+      Copy the script Antigravity just created, open ElevenLabs, paste the script into the text box, choose a voice that fits your story, generate the audio and download the MP3.
+    TEXT
+    notes: 'Spoken at 2:01-2:13, after approving the generated script. Bring the downloaded voiceover file back into Antigravity next (see Prompt 4).'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Step 3: Upload Voiceover, Approve It and Attach Music',
+    timestamp_seconds: 136,
+    content: <<~TEXT.strip,
+      Upload the voiceover audio, approve the voiceover, and attach your own background music file (or let the skill generate background music).
+    TEXT
+    notes: 'Spoken at 2:16: upload the audio so the skill can use the actual narration to plan the animation. Antigravity then asks you to approve the voiceover and whether to use your own music or let it generate one (2:24-2:30); the demo approves the voiceover and attaches a custom music track (2:38-2:40). The skill then generates consistent character designs (2:51) and breaks the narration into scenes with a detailed storyboard (2:57-3:02).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Step 4: Revise Storyboard Parts Without Starting Over',
+    timestamp_seconds: 197,
+    content: <<~TEXT.strip,
+      Tell Antigravity what you want to change (a character, scene description or camera angle) and it will revise those parts for you.
+    TEXT
+    notes: 'Spoken at 3:17-3:23 after reviewing the storyboard. Check the characters, scene descriptions, camera angles and other visual details before rendering (3:06-3:14); if something looks wrong, describe the change instead of starting everything over.'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Step 5: Render the Roblox Animation',
+    timestamp_seconds: 205,
+    content: 'render',
+    notes: 'Spoken at 3:25: once everything looks good, type "render" to move to the final stage. The skill uses the approved storyboard and its rendering workflow to assemble all scenes into a complete MP4 Roblox animation (3:39-3:49; this stage can take a little time).'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Step 6: Re-render with Skill-Generated Background Music',
+    timestamp_seconds: 236,
+    content: 'Generate your own music track instead.',
+    notes: 'Spoken at 3:56-4:03 because the demo did not like the custom background music attached in Prompt 4: captions render the typed words as "use your own music track" followed by "let Antigravity generate its own music instead" - i.e. discard the supplied track and let the skill generate a replacement. A new MP4 version with different background music is ready about a minute later (4:05).'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Finished Demo Voiceover Script ("Don\'t Spill Salt on Cobbles")',
+    timestamp_seconds: 250,
+    content: <<~TEXT.strip,
+      In this world, spilled salt turns into solid stone. You see, bakers raise ovens in seconds, and guards grow walls from one pouch. And there's only one rule. Never drop salt on cobbles. Cold wind makes the rock harder than iron.
+
+      And me, I'm clumsy. I spill warm tea on every kitchen floor. Cole, our best builder, calls me Splash. Mom always says, "Warm water finds every crack."
+
+      Then came Mark Knight. A runaway cart dumped 10 sacks across our street. White walls shot 50 ft high. Up, up, up. The whole street was trapped while sparks rained from the hill. Cole swung his hammer. It bounced off. Guards threw heavy stones. Nothing cracked. Fires lit the roofs. I stared at the steaming kettle still shaking in my hands. Warm water finds every crack.
+
+      I dashed up and splashed one cup. Hiss. Barely a dent. So, I dumped the whole kettle into the seam. Splash! Crack! The wall split open and tumbled down. Everyone stood in the smoke, staring. Cole handed back my kettle. Now every house keeps warm water by the door. And nobody calls me Splash unless I carry tea.
+    TEXT
+    notes: 'The finished demo narration played back at 4:10-5:20 (auto-caption [music] tags removed), generated from idea #5 in Prompt 2 and voiceovered via Prompt 3. Use it only as a story-structure example: world rule hook, character flaw/nickname, inciting incident, escalating failed attempts, callback solution ("Warm water finds every crack"), resolution.'
+  }
+].each do |attrs|
+  prompt = roblox_antigravity_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: Build a Browser Game with AI in Just 5 Minutes Using Antigravity | 100% FREE (PO6Wo7Rua1w)
+puts 'Seeding Web Tech Knowledge browser game video...'
+
+webtech_channel = Channel.where('LOWER(handle) = ?', '@webtechknowledge').first ||
+                  Channel.find_by(youtube_channel_id: 'UCeNYDojo4nU2sbHz1sMsBXw')
+
+if webtech_channel.nil?
+  webtech_channel = Channel.new(
+    handle: '@WebTechKnowledge',
+    name: 'Web Tech Knowledge',
+    youtube_channel_id: 'UCeNYDojo4nU2sbHz1sMsBXw',
+    url: 'https://www.youtube.com/@WebTechKnowledge',
+    description: 'Welcome to Web Tech Knowledge! Practical, hands-on tutorials on AI tools, software development, web development, and modern technologies. Learn to build real-world projects using PHP, Laravel, WordPress, AI coding tools, APIs, and modern software development technologies.'
+  )
+  if sync_youtube
+    webtech_channel_result = Youtube::ChannelFetcher.call('UCeNYDojo4nU2sbHz1sMsBXw')
+    webtech_channel.apply_youtube_data(webtech_channel_result.data, overwrite: true) if webtech_channel_result.success?
+  end
+  webtech_channel.save!
+  puts "Seeded Channel: #{webtech_channel.handle} (#{webtech_channel.name})"
+end
+
+browser_game_category = Category.where('LOWER(name) = ?', 'antigravity').first
+
+browser_game_video = Video.find_or_initialize_by(youtube_video_id: 'PO6Wo7Rua1w')
+browser_game_video.channel ||= webtech_channel
+browser_game_video.category ||= browser_game_category
+browser_game_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  browser_game_result = Youtube::VideoFetcher.call('PO6Wo7Rua1w')
+  if browser_game_result.success?
+    browser_game_video.apply_youtube_data(browser_game_result.data, overwrite: true)
+    browser_game_video.channel ||= webtech_channel
+    browser_game_video.category ||= browser_game_category
+    browser_game_video.save!
+    puts "Synced Video live from YouTube: #{browser_game_video.title} (#{browser_game_video.formatted_duration}, #{browser_game_video.view_count} views)"
+  end
+end
+
+browser_game_video.title = browser_game_video.title.presence || 'Build a Browser Game with AI in Just 5 Minutes Using Antigravity | 100% FREE'
+browser_game_video.url = browser_game_video.url.presence || 'https://www.youtube.com/watch?v=PO6Wo7Rua1w'
+browser_game_video.thumbnail_url ||= 'https://i.ytimg.com/vi/PO6Wo7Rua1w/maxresdefault.jpg'
+browser_game_video.duration_seconds ||= 329
+browser_game_video.view_count ||= 173
+browser_game_video.like_count ||= 6
+browser_game_video.comment_count ||= 1
+browser_game_video.published_at ||= Time.utc(2026, 12, 11, 7, 15, 34)
+browser_game_video.description ||= <<~DESC.strip
+  Want to build your own browser game using AI without writing code manually?
+
+  In this tutorial, I'll show you how to create a browser-based game in just 5 minutes using Google Antigravity. We'll use AI to generate the game, build its features, and run it directly in the browser.
+
+  The best part? You can get started for FREE! No advanced coding knowledge is required. Just follow along step by step.
+
+  What You'll Learn:
+  - How to use Google Antigravity
+  - How to generate a browser game with AI
+  - How to create a playable game using simple prompts
+  - How to run and test your game in a browser
+  - How to improve your game with additional AI-generated features
+
+  If you're interested in AI tools, game development, and coding with AI, this tutorial is for you!
+
+  #GoogleAntigravity #AIGameDevelopment #BrowserGame #AICoding #GameDevelopment #FreeAITools #CodingWithAI
+DESC
+browser_game_video.save!
+puts "Seeded Video: #{browser_game_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Prompt: Build the Zombie Survival Browser Game',
+    timestamp_seconds: 101,
+    content: <<~TEXT.strip,
+      Build a browser-based zombie survival game as a single index.html file that runs in the browser. The player can move around and shoot zombies, zombies spawn in waves, and the player survives as long as possible as the waves get harder.
+    TEXT
+    notes: 'RECONSTRUCTED prompt: the exact prompt text is prepared earlier in Notepad on screen (shown at 1:01-1:09, pasted into the Antigravity chat and Enter pressed at 1:37-1:44) but is never read aloud, so the content above rebuilds it from the features he describes - a playable character that moves and shoots zombies across survival waves (intro at 0:13-0:27; first build tested at 2:09-2:25 using the generated index.html, opened and run via Deploy/Start). Setup shown at 1:17-1:30: open folder, create a "browser game" folder on the Desktop, select it and Trust the authors. Free to start per the video; no paid subscription or manual coding needed.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Prompt: Add Different Zombie Types (Fast + Tank)',
+    timestamp_seconds: 174,
+    content: <<~TEXT.strip,
+      Modify the existing game to add different types of zombies with different abilities and behavior so it is less repetitive: regular zombies, fast-moving zombies, and powerful tank zombies that take much more damage before they are defeated. Keep the existing player movement, shooting and wave system working.
+    TEXT
+    notes: 'RECONSTRUCTED prompt (same caveat as Prompt 1): he prepares a second prompt in Notepad because all zombies look almost the same (2:28-2:44), copies it back into the existing project chat and presses Enter at 2:47-2:56. Result shown at 3:24-3:45: fast zombies appear from wave 2 (much quicker, more challenging) and tank zombies from wave 3 (much stronger, takes more damage).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Reference: Extend the Game Further (Suggested, Not Demoed)',
+    timestamp_seconds: 273,
+    content: <<~TEXT.strip,
+      Extend the existing browser game further by adding: more weapons, boss fights, a health system, power-ups, different maps, sound effects and a leaderboard system. Keep everything playable from the same index.html project.
+    TEXT
+    notes: 'Outro suggestions at 4:30-4:41 for taking the finished game (player movement, shooting, different zombie types, multiple waves at 4:11-4:18) further - NOT demoed in the video. All project files stay in the "browser game" folder, so reopen the same project in Antigravity and give new instructions anytime (4:43-4:56); he also notes you can deploy it online so others can play through a browser (4:58-5:03).'
+  }
+].each do |attrs|
+  prompt = browser_game_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: I Made a Viral Map Documentary Without Editing Using Gemini 4 NEON ( FREE SKILL FILE ) (6rKnAYffvDE)
+puts 'Seeding AI Study Lab map documentary video...'
+
+aistudylab_channel = Channel.where('LOWER(handle) = ?', '@aistudylab-f8f').first ||
+                     Channel.find_by(youtube_channel_id: 'UCf1dS7fG0KJlXJiAaEq9cRA')
+
+if aistudylab_channel.nil?
+  aistudylab_channel = Channel.new(
+    handle: '@AIStudyLab-f8f',
+    name: 'AI Study Lab',
+    youtube_channel_id: 'UCf1dS7fG0KJlXJiAaEq9cRA',
+    url: 'https://www.youtube.com/@AIStudyLab-f8f',
+    description: 'AI STUDY LAB | Explore the Future of AI — practical tutorials, powerful tools, and creative techniques for ChatGPT, Google Gemini and advanced AI tools, AI video & image creation, AI automation & productivity hacks, and step-by-step tutorials for beginners.'
+  )
+  if sync_youtube
+    aistudylab_channel_result = Youtube::ChannelFetcher.call('UCf1dS7fG0KJlXJiAaEq9cRA')
+    aistudylab_channel.apply_youtube_data(aistudylab_channel_result.data, overwrite: true) if aistudylab_channel_result.success?
+  end
+  aistudylab_channel.save!
+  puts "Seeded Channel: #{aistudylab_channel.handle} (#{aistudylab_channel.name})"
+end
+
+mapdoc_category = Category.where('LOWER(name) = ?', 'google ai studio').first
+
+mapdoc_video = Video.find_or_initialize_by(youtube_video_id: '6rKnAYffvDE')
+mapdoc_video.channel ||= aistudylab_channel
+mapdoc_video.category ||= mapdoc_category
+mapdoc_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  mapdoc_result = Youtube::VideoFetcher.call('6rKnAYffvDE')
+  if mapdoc_result.success?
+    mapdoc_video.apply_youtube_data(mapdoc_result.data, overwrite: true)
+    mapdoc_video.channel ||= aistudylab_channel
+    mapdoc_video.category ||= mapdoc_category
+    mapdoc_video.save!
+    puts "Synced Video live from YouTube: #{mapdoc_video.title} (#{mapdoc_video.formatted_duration}, #{mapdoc_video.view_count} views)"
+  end
+end
+
+mapdoc_video.title = mapdoc_video.title.presence || 'I Made a Viral Map Documentary Without Editing Using Gemini 4 NEON ( FREE SKILL FILE )'
+mapdoc_video.url = mapdoc_video.url.presence || 'https://www.youtube.com/watch?v=6rKnAYffvDE'
+mapdoc_video.thumbnail_url ||= 'https://i.ytimg.com/vi/6rKnAYffvDE/maxresdefault.jpg'
+mapdoc_video.duration_seconds ||= 424
+mapdoc_video.view_count ||= 2
+mapdoc_video.like_count ||= 0
+mapdoc_video.comment_count ||= 0
+mapdoc_video.published_at ||= Time.utc(2026, 12, 12, 6, 46, 53)
+mapdoc_video.description ||= <<~DESC.strip
+  I made a cinematic, viral-style history map documentary without any editing, using just Gemini 4 NEON and one FREE skill file! In this tutorial, I show you step by step how to make Kingsmap-style animated map documentaries for YouTube. You get the script, the AI voice-over and the full 1080p relief-map video, with no After Effects, no Premiere Pro and no editing skills needed.
+
+  🎁 GET THE FREE SKILL FILE
+  Comment "DOCUMENTARY" below and I'll send you the skill file for free!
+
+  📌 WHAT YOU'LL LEARN
+  ✅ How to run a skill file inside Gemini 4 NEON (Task mode + Deeper analysis)
+  ✅ How to get 10 viral documentary title ideas instantly
+  ✅ How to generate a timed documentary voice-over script
+  ✅ How to make a realistic AI narrator voice with ElevenLabs (Auto-tag for emotions and pauses)
+  ✅ How Gemini renders a full 1080p animated map documentary synced to your voice
+
+  ⏱️ TIMESTAMPS
+  0:00 – Final Result Preview
+  0:10 – Upload the Skill File to Gemini
+  0:17 – Task Mode + Gemini 4 NEON Setup
+  0:27 – 10 Viral Documentary Title Ideas
+  0:45 – Choose Video Length & Language
+  0:57 – AI Documentary Script
+  1:11 – ElevenLabs Voice-Over (Auto-tag)
+  1:24 – Choosing the Narrator Voice
+  1:39 – Upload MP3 Back to Gemini
+  1:45 – Gemini Builds the Documentary
+  1:53 – Final Map Documentary
+
+  🗺️ This works for any history topic: the Roman Empire, Genghis Khan, Alexander the Great, the Ottoman Empire, the Mughal Empire, Napoleon and more. It's perfect for starting a faceless history YouTube channel or making viral history Shorts and long videos.
+DESC
+mapdoc_video.save!
+puts "Seeded Video: #{mapdoc_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Upload Documentary Skill & Send "run the skill" (Gemini Task Mode, Deeper Analysis / Neon)',
+    timestamp_seconds: 174,
+    content: 'run the skill',
+    notes: 'Get the free skill file by commenting DOCUMENTARY on the video (shown at 2:35-2:38; also in the description). Open Gemini, click + -> Upload files and select the documentary skill zip (the file picker shows "Viral-documentary-style-AI_STUDY_LAB.zip"), switch to Task mode, open the model menu and pick Deeper analysis (marked "Neon"), then type "run the skill" and send (spoken at 2:54-2:56). Gemini unzips the skill, reads its instructions ("Unzipping Viral documentary style AI STUDY LAB for your project"), and replies with 10 viral documentary title ideas.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Pick a Viral Documentary Title (Demo: Ottoman Empire)',
+    timestamp_seconds: 193,
+    content: '4. The Ottoman Empire on the Map: How a Small Frontier Beylik Controlled Three Continents',
+    notes: 'The skill replies with 10 numbered titles - 1. The Roman Empire on the Map: How a Tiny River Village Conquered the Entire Mediterranean; 2. Genghis Khan on the Map: How a Desert Outpost Built the Largest Land Empire in History; 3. Alexander the Great on the Map: How One 20-Year-Old Redrew the Ancient World in 12 Years; 4. The Ottoman Empire on the Map: How a Small Frontier Beylik Controlled Three Continents; 5. The Mughal Empire on the Map: How a Displaced Prince Built the Richest Empire on Earth; 6. Napoleon Bonaparte on the Map: How One Artillery Officer Nearly United Europe by Force; 7. The Persian Empire on the Map: How Cyrus the Great Created the World\'s First Superpower; 8. The Umayyad Caliphate on the Map: How a Single Century Connected Spain to the Indus River; 9. The Spanish Empire on the Map: How Two Voyages Built the First Global Empire; 10. The British Empire on the Map: How an Island Nation Came to Rule a Quarter of the Planet - and instructs: "Pick a title from 1 to 10, or share your own historical empire or figure to build the documentary..." He copies the Ottoman Empire title (#4), pastes it in and submits (spoken at 3:11-3:16). Replace with any listed title or your own topic.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Set Target Duration & Language (Demo: 1:30, English)',
+    timestamp_seconds: 206,
+    content: '1:30',
+    notes: 'Gemini asks two follow-ups before writing the timed voiceover script: "1. Target duration: 1:30 minutes (~210 words, punchy overview), 3 minutes (~450 words, tight mini-documentary), 5 minutes (~750 words, full chapter arc), 10 minutes (~1,500 words, deep-dive documentary), Custom length (tell me your exact duration)? 2. Language: Would you like the script in English or another language?" He wants a short one, copies "1:30", pastes it and sends (spoken at 3:19-3:26); the script comes back in English timed for 90 seconds, from Osman I in 1299 through the fall of Constantinople in 1453 to 1922 (~218 words paced at ~145 WPM), ending with "Record or generate the voiceover (for example, in ElevenLabs) and upload the MP3 file when you\'re ready so I can start rendering your 1080p map documentary."'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Upload ElevenLabs Voiceover MP3 & Render 1080p Map Documentary',
+    timestamp_seconds: 251,
+    content: <<~TEXT.strip,
+      Here is the voiceover MP3.
+    TEXT
+    notes: 'RECONSTRUCTED prompt (no caption text is shown or read aloud - he attaches the file and sends): first copy the full timed script into ElevenLabs Text to Speech, click Auto-tag to add [short pause]/emotion tags (shown at 3:47-3:53), pick a narrator voice (he tests a few and uses Zane, the immersive evil story narrator, at 3:58-4:00), click Generate speech, keep the best of the two versions and Download the MP3 (4:03-4:08). Back in the same Gemini Task chat: click + -> Upload files, select the MP3 (attachment shown as "ElevenLabs_2026-12-..._Zane - Immersive Evil Story Narrator...mp3") and send (spoken at 4:11-4:14). The skill checks the audio ("Read map_engine.py script to inspect map rendering utilities; Read audio_engine.py script to inspect audio mixing utilities; Checked MP3 metadata, CPU count, and Python dependencies") and renders the finished 1920x1080 relief-map documentary synced to the voiceover (result at 4:24-4:30 and again at 4:37-6:21).'
+  }
+].each do |attrs|
+  prompt = mapdoc_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: How to Make ZELVA Style Animated Videos with Gemini 4 Neon (FREE Skill File) (IwFwHST7IF4)
+puts 'Seeding AI Study Lab ZELVA style video...'
+
+zelva_channel = Channel.where('LOWER(handle) = ?', '@aistudylab-f8f').first ||
+                Channel.find_by(youtube_channel_id: 'UCf1dS7fG0KJlXJiAaEq9cRA')
+
+if zelva_channel.nil?
+  zelva_channel = Channel.new(
+    handle: '@AIStudyLab-f8f',
+    name: 'AI Study Lab',
+    youtube_channel_id: 'UCf1dS7fG0KJlXJiAaEq9cRA',
+    url: 'https://www.youtube.com/@AIStudyLab-f8f',
+    description: 'AI STUDY LAB | Explore the Future of AI — practical tutorials, powerful tools, and creative techniques for ChatGPT, Google Gemini and advanced AI tools, AI video & image creation, AI automation & productivity hacks, and step-by-step tutorials for beginners.'
+  )
+  if sync_youtube
+    zelva_channel_result = Youtube::ChannelFetcher.call('UCf1dS7fG0KJlXJiAaEq9cRA')
+    zelva_channel.apply_youtube_data(zelva_channel_result.data, overwrite: true) if zelva_channel_result.success?
+  end
+  zelva_channel.save!
+  puts "Seeded Channel: #{zelva_channel.handle} (#{zelva_channel.name})"
+end
+
+zelva_category = Category.where('LOWER(name) = ?', 'google ai studio').first
+
+zelva_video = Video.find_or_initialize_by(youtube_video_id: 'IwFwHST7IF4')
+zelva_video.channel ||= zelva_channel
+zelva_video.category ||= zelva_category
+zelva_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  zelva_result = Youtube::VideoFetcher.call('IwFwHST7IF4')
+  if zelva_result.success?
+    zelva_video.apply_youtube_data(zelva_result.data, overwrite: true)
+    zelva_video.channel ||= zelva_channel
+    zelva_video.category ||= zelva_category
+    zelva_video.save!
+    puts "Synced Video live from YouTube: #{zelva_video.title} (#{zelva_video.formatted_duration}, #{zelva_video.view_count} views)"
+  end
+end
+
+zelva_video.title = zelva_video.title.presence || 'How to Make ZELVA Style Animated Videos with Gemini 4 Neon (FREE Skill File)'
+zelva_video.url = zelva_video.url.presence || 'https://www.youtube.com/watch?v=IwFwHST7IF4'
+zelva_video.thumbnail_url ||= 'https://i.ytimg.com/vi/IwFwHST7IF4/maxresdefault.jpg'
+zelva_video.duration_seconds ||= 454
+zelva_video.view_count ||= 374
+zelva_video.like_count ||= 7
+zelva_video.comment_count ||= 7
+zelva_video.published_at ||= Time.utc(2026, 12, 3, 23, 12, 20)
+zelva_video.description ||= <<~DESC.strip
+  🚀 **Learn how to create viral ZELVA-style animated videos using Gemini 4 Neon with just ONE FREE Skill File!**
+
+  In this tutorial, I'll show you the complete step-by-step workflow I personally use to create high-quality AI animated story videos similar to the viral ZELVA style. You don't need animation experience, complicated prompts, or multiple AI tools. With a single Skill File, Gemini 4 Neon will help you generate viral story ideas, write a professional script, create cinematic scenes, and produce a complete animated video from start to finish.
+
+  📌 **In this video, you'll learn:**
+  ✅ How to set up Gemini 4 Neon
+  ✅ How to install and use the FREE Skill File
+  ✅ Generate unlimited viral story ideas
+  ✅ Create professional voiceover scripts automatically
+  ✅ Convert scripts into realistic AI voices with ElevenLabs
+  ✅ Turn your voiceover into a complete animated video
+  ✅ The exact workflow I use to create ZELVA-style animations
+
+  🎁 **Get the FREE Skill File**
+  Simply comment **"Skill File"** below, and I'll send you the download link. You can also find it in the **pinned comment** or the **video description**.
+
+  If you found this tutorial helpful, don't forget to **Like 👍**, **Subscribe ❤️**, and turn on notifications 🔔 so you never miss future AI tutorials, free Skill Files, and viral content workflows.
+
+  #Gemini4Neon #GeminiAI #Zelva #AIAnimation #AnimatedStories #StoryAnimation #AITutorial #SkillFile #ElevenLabs #AIStorytelling #YouTubeAutomation #ViralVideos #AIWorkflow #ArtificialIntelligence #ContentCreation
+DESC
+zelva_video.save!
+puts "Seeded Video: #{zelva_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Upload ZELVA Skill File & Send "analyze and run the skill" (Gemini Task Mode, Gemini 4 Neon)',
+    timestamp_seconds: 247,
+    content: 'analyze and run the skill',
+    notes: 'Get the free skill file by commenting "Skill File" below the video (spoken at 1:16-1:19), via the pinned comment, or the description link (3:56-4:02). Open Gemini, switch to Task mode, select Gemini 4 Neon (Neon) as the model (3:48-3:56), click upload (+) and upload the skill file zip, then type "analyze and run the skill" and hit send (spoken at 4:05-4:10; same text visible in the prompt bubble on screen). The skill configures the workflow and replies with a Skill Analysis of the reference ZELVA style (goal: 100-second vertical 9:16 hand-drawn 2D animated Shorts telling shocking, well-documented true stories with fast cuts and kinetic subtitles; visual style: indie graphic-novel look with thick black outlines, grainy textures, expressive exaggerated faces, one dominant color palette per location) starting Phase 1: Topic.'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Keep Default Settings (100s) & Ask for Story Ideas',
+    timestamp_seconds: 289,
+    content: 'default 100s suggest some story ideas',
+    notes: 'Prompt text read from the on-screen bubble (partially legible in the frame at ~4:50-5:05); spoken equivalent at 4:45-4:48: "I will choose a 100 second video and click suggest story ideas." Before this, the skill asks your preferred aspect ratio, video duration, and visual style (narration style, voiceover tone, animation quality, pacing, scene direction and production style are all customizable, spoken at 4:12-4:40), then whether you already have a story idea or want it to generate one (4:38-4:42). He keeps the default 100-second length. If none of the ideas fit, type "8 more stories" (spoken at 5:03-5:08) and Gemini generates another batch.'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Select Story Idea #3 (He Stole A Warship Right Under Their Noses)',
+    timestamp_seconds: 313,
+    content: 'He Stole A Warship Right Under Their Noses',
+    notes: 'Gemini/skill replies: "Got it - I have noted your 100-second target length. Here are 8 true, well-documented story ideas:" 1. He Sold Morning Pees To The Tropics (title partially legible in the frame; about shipping urine to the Caribbean sugar plantations); 2. She Fell 10,000 Feet Without A Parachute (strapped into her plane seat after a lightning strike over the Amazon, a 17-year-old girl survived the fall and walked eleven days through the jungle to safety); 3. He Stole A Warship Right Under Their Noses (disguised in his captain\'s coat and hat, enslaved harbor pilot Robert Smalls steered a Confederate gunboat past five armed forts to the Union fleet to buy his family\'s freedom); 4. His Own Invention Strangled Him In Bed (after creating two of history\'s most toxic chemicals, a paranoid inventor built a rope-and-pulley machine to lift himself out of bed and became trapped in it); 5. He Sold The Eiffel Tower Twice (posing as a French official in 1925, con-man Victor Lustig convinced scrap dealers the city was secretly tearing down its famous tower and vanished with a suitcase of cash); 6. He Put British Guards Around A Potato Field; 7. He Survived 133 Days Alone On A Raft; 8. She Got Herself Locked Inside An Asylum. Closing line: "Which one would you like to pick, or describe your own story?" He picks story number three, copies it, pastes it into the story section and continues (spoken at 5:11-5:19). Replace with any listed title or your own topic.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Accept Script Defaults ("default")',
+    timestamp_seconds: 330,
+    content: 'default',
+    notes: 'After the story pick, Gemini replies: "Great choice. Since you already set the length to 100 seconds, just two quick questions before I write the script: 1. Must include or leave out details (specific scenes, facts, or sensitive details)? (Default: none) 2. Ending style: dark irony, just the moral/time, or let me choose? (Default: inferred) - Reply with your preference or just say \'default\' to go straight to the script." He sends "default" (bubble visible on screen at ~5:30; spoken at 5:19-5:43 he describes this step as adding custom instructions such as opening hook, emotional moments, character behavior, plot twists, ending style and pacing, then clicking generate). Gemini then web-searches to verify facts ("Searching the web to verify your facts / Google Search") and writes the full ~100-second Robert Smalls voiceover script, closing with: "Generate your voiceover in ElevenLabs and upload the audio file here when ready - or let me know if you would like any edits to the script first."'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Upload ElevenLabs Voiceover & Render Animated Video',
+    timestamp_seconds: 379,
+    content: <<~TEXT.strip,
+      Here is the voiceover.
+    TEXT
+    notes: 'RECONSTRUCTED prompt (no caption text is shown or read aloud - he attaches the file and sends): copy the generated script into ElevenLabs Text to Speech, browse the available AI voices, preview a few options, select the one that best matches the story and click Generate speech (spoken at 5:52-6:09; the Auto-tag button is visible in the ElevenLabs UI), then Download the audio file (6:12-6:17). Back in the same Gemini Task chat, upload the finished voiceover MP3 and send it (spoken at 6:17-6:22; MP3 attachment chip visible on screen). Gemini renders the complete vertical animated video synced to the narration - scenes, visuals, cinematic shots and transitions generated automatically - and the finished video is ready to download (6:22-6:53; final result previewed at 1:29-3:16 and again at 6:48-6:53).'
+  }
+].each do |attrs|
+  prompt = zelva_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
