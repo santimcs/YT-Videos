@@ -319,21 +319,6 @@ if aimaster_channel.nil?
   puts "Seeded Channel: #{aimaster_channel.handle} (#{aimaster_channel.name})"
 end
 
-daston_channel = Channel.where('LOWER(handle) = ?', '@thedastoncorporation').first ||
-                 Channel.find_by(youtube_channel_id: 'UCHAK7aZbWd24P5pdvCNa4Og')
-
-if daston_channel.nil?
-  daston_channel = Channel.new(
-    handle: '@thedastoncorporation',
-    name: 'Daston Corporation',
-    youtube_channel_id: 'UCHAK7aZbWd24P5pdvCNa4Og',
-    url: 'https://www.youtube.com/@thedastoncorporation',
-    description: 'We modernize enterprise and public sector operations through world-class Google innovation.'
-  )
-  daston_channel.save!
-  puts "Seeded Channel: #{daston_channel.handle} (#{daston_channel.name})"
-end
-
 hongzhao_channel = Channel.where('LOWER(handle) = ?', '@designlifewithai').first ||
                    Channel.find_by(youtube_channel_id: 'UCtYAXV1N6ZTbGfbKWt2nN9g')
 
@@ -782,25 +767,6 @@ if aitoolbox_channel.nil?
   end
   aitoolbox_channel.save!
   puts "Seeded Channel: #{aitoolbox_channel.handle} (#{aitoolbox_channel.name})"
-end
-
-iss_channel = Channel.where('LOWER(handle) = ?', '@incomestreamsurfers').first ||
-              Channel.find_by(youtube_channel_id: 'UCctL30i8tVgSS9A37Q532eg')
-
-if iss_channel.nil?
-  iss_channel = Channel.new(
-    handle: '@incomestreamsurfers',
-    name: 'Income stream surfers',
-    youtube_channel_id: 'UCctL30i8tVgSS9A37Q532eg',
-    url: 'https://www.youtube.com/@incomestreamsurfers',
-    description: 'The No B.S, No Secrets YouTube Channel For Organic Marketing Strategies. Honest, no secrets organic-first marketing and AI automation.'
-  )
-  if sync_youtube
-    iss_channel_result = Youtube::ChannelFetcher.call('UCctL30i8tVgSS9A37Q532eg')
-    iss_channel.apply_youtube_data(iss_channel_result.data, overwrite: true) if iss_channel_result.success?
-  end
-  iss_channel.save!
-  puts "Seeded Channel: #{iss_channel.handle} (#{iss_channel.name})"
 end
 
 ericsogood_channel = Channel.where('LOWER(handle) = ?', '@ericsogood_').first ||
@@ -2760,58 +2726,6 @@ end
   }
 ].each do |attrs|
   prompt = gemini_course_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
-
-puts 'Seeding YT-Videos Video for SU_Wva8gn-U...'
-
-drive_org_video = Video.find_or_initialize_by(youtube_video_id: 'SU_Wva8gn-U')
-drive_org_video.channel ||= daston_channel
-drive_org_video.category ||= ai_studio_category
-drive_org_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  drive_org_result = Youtube::VideoFetcher.call('SU_Wva8gn-U')
-  if drive_org_result.success?
-    drive_org_video.apply_youtube_data(drive_org_result.data, overwrite: true)
-    drive_org_video.channel ||= daston_channel
-    drive_org_video.category ||= ai_studio_category
-    drive_org_video.save!
-    puts "Synced Video live from YouTube: #{drive_org_video.title} (#{drive_org_video.formatted_duration}, #{drive_org_video.view_count} views)"
-  else
-    drive_org_video.title = drive_org_video.title.presence || 'How to Automatically Organize Google Drive with Gemini AI (Full Tutorial)'
-    drive_org_video.url = drive_org_video.url.presence || 'https://www.youtube.com/watch?v=SU_Wva8gn-U'
-    drive_org_video.duration_seconds ||= 240
-    drive_org_video.save!
-  end
-else
-  drive_org_video.title = drive_org_video.title.presence || 'How to Automatically Organize Google Drive with Gemini AI (Full Tutorial)'
-  drive_org_video.url = drive_org_video.url.presence || 'https://www.youtube.com/watch?v=SU_Wva8gn-U'
-  drive_org_video.duration_seconds ||= 240
-  drive_org_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Gemini Side Panel: Suggest File Moves',
-    timestamp_seconds: 178,
-    content: 'Suggest moves for these orphan files and tell me which folders they should go into.',
-    notes: 'Reconstructed from the walkthrough. Two ways to do this: (1) click Google Drive\'s built-in "Suggest file moves" / "Organize my files" button in the top bar — it analyzes orphaned files across Drive, maps a plan with reasoning, and requires confirmation before moving anything; (2) open the Gemini side/tip panel (now full screen) and ask in the prompt bar. It can run multiple times as files change.'
-  },
-  {
-    position: 2,
-    prompt_type: 'text',
-    title: 'Gemini Side Panel: Design New Folders for Orphan Files',
-    timestamp_seconds: 180,
-    content: 'What new folder should I create to accommodate these orphan files?',
-    notes: 'Example side-panel prompt from the video. Gemini suggests a smart folder structure for loose PDFs, unorganized meeting notes and badly named files, with its reasoning shown so you can review before applying. Nothing is moved until you confirm.'
-  }
-].each do |attrs|
-  prompt = drive_org_video.prompts.find_or_initialize_by(position: attrs[:position])
   prompt.assign_attributes(attrs)
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
@@ -6454,50 +6368,6 @@ end
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
 
-puts 'Seeding YT-Videos Video & Prompts for m4CA-MRyjUs...'
-
-neon_proof_video = Video.find_or_initialize_by(youtube_video_id: 'm4CA-MRyjUs')
-neon_proof_video.channel ||= iss_channel
-neon_proof_video.category ||= antigravity_category
-neon_proof_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  neon_proof_result = Youtube::VideoFetcher.call('m4CA-MRyjUs')
-  if neon_proof_result.success?
-    neon_proof_video.apply_youtube_data(neon_proof_result.data, overwrite: true)
-    neon_proof_video.channel ||= iss_channel
-    neon_proof_video.category ||= antigravity_category
-    neon_proof_video.save!
-    puts "Synced Video live from YouTube: #{neon_proof_video.title} (#{neon_proof_video.formatted_duration}, #{neon_proof_video.view_count} views)"
-  else
-    neon_proof_video.title = neon_proof_video.title.presence || 'Google Antigravity + Gemini 4 Neon JUST BEAT Anthropic (PROOF)'
-    neon_proof_video.url = neon_proof_video.url.presence || 'https://www.youtube.com/watch?v=m4CA-MRyjUs'
-    neon_proof_video.duration_seconds ||= 339
-    neon_proof_video.save!
-  end
-else
-  neon_proof_video.title = neon_proof_video.title.presence || 'Google Antigravity + Gemini 4 Neon JUST BEAT Anthropic (PROOF)'
-  neon_proof_video.url = neon_proof_video.url.presence || 'https://www.youtube.com/watch?v=m4CA-MRyjUs'
-  neon_proof_video.duration_seconds ||= 339
-  neon_proof_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Build the Full SEO Directory with /goal',
-    timestamp_seconds: 293,
-    content: 'Build the entire directory, make it production ready.',
-    notes: 'Set with the /goal command in Google Antigravity on Gemini 4 Neon, capping off a 5-prompt sequence that produced an Irish golf directory: 89 static pages rendered in 423ms with zero audit errors, EN/DE/FR/ES multi-language routes, 252 valid JSON-LD blocks, and a Vercel-ready build. The other four prompts in the sequence live in the creator\'s free "make a directory" course in his Skool community (https://www.skool.com/iss-ai-automation-school-6342/about); they are not shown in the video.'
-  }
-].each do |attrs|
-  prompt = neon_proof_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
-
 puts 'Seeding YT-Videos Video & Prompts for F3-Lm737esc...'
 
 viral_styles_video = Video.find_or_initialize_by(youtube_video_id: 'F3-Lm737esc')
@@ -7831,127 +7701,6 @@ end
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
 
-ai_without_the_noise_channel = Channel.where('LOWER(handle) = ?', '@ai_without_the_noise').first ||
-                               Channel.find_by(youtube_channel_id: 'UC6SCjxCBeqwGgWtdw32BNgg')
-
-if ai_without_the_noise_channel.nil?
-  ai_without_the_noise_channel = Channel.new(
-    handle: '@ai_without_the_noise',
-    name: 'AI Without the Noise',
-    youtube_channel_id: 'UC6SCjxCBeqwGgWtdw32BNgg',
-    url: 'https://www.youtube.com/@ai_without_the_noise',
-    description: 'Plain-language breakdowns of AI news, tools and what they mean for business and software.'
-  )
-  if sync_youtube
-    ai_without_the_noise_channel_result = Youtube::ChannelFetcher.call('UC6SCjxCBeqwGgWtdw32BNgg')
-    ai_without_the_noise_channel.apply_youtube_data(ai_without_the_noise_channel_result.data, overwrite: true) if ai_without_the_noise_channel_result.success?
-  end
-  ai_without_the_noise_channel.save!
-  puts "Seeded Channel: #{ai_without_the_noise_channel.handle} (#{ai_without_the_noise_channel.name})"
-end
-
-puts 'Seeding YT-Videos Video & Prompts for likqpGRmTuI...'
-
-quota_limits_video = Video.find_or_initialize_by(youtube_video_id: 'likqpGRmTuI')
-quota_limits_video.channel ||= ai_without_the_noise_channel
-quota_limits_video.category ||= antigravity_category
-quota_limits_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  quota_limits_result = Youtube::VideoFetcher.call('likqpGRmTuI')
-  if quota_limits_result.success?
-    quota_limits_video.apply_youtube_data(quota_limits_result.data, overwrite: true)
-    quota_limits_video.channel ||= ai_without_the_noise_channel
-    quota_limits_video.category ||= antigravity_category
-    quota_limits_video.save!
-    puts "Synced Video live from YouTube: #{quota_limits_video.title} (#{quota_limits_video.formatted_duration}, #{quota_limits_video.view_count} views)"
-  else
-    quota_limits_video.title = quota_limits_video.title.presence || 'Antigravity Quota Limits Decoded: Check /usage (4x Rate Reversed)'
-    quota_limits_video.url = quota_limits_video.url.presence || 'https://www.youtube.com/watch?v=likqpGRmTuI'
-    quota_limits_video.duration_seconds ||= 598
-    quota_limits_video.save!
-  end
-else
-  quota_limits_video.title = quota_limits_video.title.presence || 'Antigravity Quota Limits Decoded: Check /usage (4x Rate Reversed)'
-  quota_limits_video.url = quota_limits_video.url.presence || 'https://www.youtube.com/watch?v=likqpGRmTuI'
-  quota_limits_video.duration_seconds ||= 598
-  quota_limits_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Check Remaining Quota (/usage)',
-    timestamp_seconds: 4,
-    content: '/usage',
-    notes: 'Inside Antigravity type /usage (or the /quota alias) to see remaining quota. The docs show a "Models and Quota" panel with a bar per limit; the video\'s account returned two lines, one for Gemini models and one for Claude/GPT models, each ending with a reset time. Quota is per model group (models in a group share a weekly limit and a 5-hour limit), not per individual model. If you are using a Gemini API key there is no account quota to show, so the command is hidden and the tool explains why.'
-  },
-  {
-    position: 2,
-    prompt_type: 'text',
-    title: 'Headless Quota Check (agy -p)',
-    timestamp_seconds: 50,
-    content: 'agy -p "/usage"',
-    notes: 'The headless form prints JSON with a remaining fraction per bucket instead of a bar, which is what you need to measure burn precisely. Procedure used in the video: read quota headless until two reads in a row agree, run one fixed task, read again until two reads agree, then subtract and write the number down. Repeat with the same task after an update or a short-feeling week. Free/Plus refresh weekly; Pro/Ultra refresh every 5 hours until the weekly cap.'
-  },
-  {
-    position: 3,
-    prompt_type: 'text',
-    title: 'Open Your AI Credits Balance (/credits)',
-    timestamp_seconds: 500,
-    content: '/credits',
-    notes: 'In the CLI, /credits opens a panel showing your AI credits balance. Credits are consumed at standard Gemini Enterprise consumption pricing and let Google AI Pro/Ultra users cover overage above the baseline quota. Check the "Use AI Credits" / "AI Credit Overages" setting first: Never waits for the baseline to refresh, Always spends credits once the baseline is exhausted and switches back after refresh. No credits option is named for Free or Plus.'
-  }
-].each do |attrs|
-  prompt = quota_limits_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
-puts 'Seeding YT-Videos Video & Prompts for um3o_cEj_xA...'
-
-swarm_orchestrator_video = Video.find_or_initialize_by(youtube_video_id: 'um3o_cEj_xA')
-swarm_orchestrator_video.channel ||= ai_without_the_noise_channel
-swarm_orchestrator_video.category ||= antigravity_category
-swarm_orchestrator_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  swarm_orchestrator_result = Youtube::VideoFetcher.call('um3o_cEj_xA')
-  if swarm_orchestrator_result.success?
-    swarm_orchestrator_video.apply_youtube_data(swarm_orchestrator_result.data, overwrite: true)
-    swarm_orchestrator_video.channel ||= ai_without_the_noise_channel
-    swarm_orchestrator_video.category ||= antigravity_category
-    swarm_orchestrator_video.save!
-    puts "Synced Video live from YouTube: #{swarm_orchestrator_video.title} (#{swarm_orchestrator_video.formatted_duration}, #{swarm_orchestrator_video.view_count} views)"
-  else
-    swarm_orchestrator_video.title = swarm_orchestrator_video.title.presence || 'Antigravity Swarm and Orchestrator: What They Do, Who Gets Them'
-    swarm_orchestrator_video.url = swarm_orchestrator_video.url.presence || 'https://www.youtube.com/watch?v=um3o_cEj_xA'
-    swarm_orchestrator_video.duration_seconds ||= 580
-    swarm_orchestrator_video.save!
-  end
-else
-  swarm_orchestrator_video.title = swarm_orchestrator_video.title.presence || 'Antigravity Swarm and Orchestrator: What They Do, Who Gets Them'
-  swarm_orchestrator_video.url = swarm_orchestrator_video.url.presence || 'https://www.youtube.com/watch?v=um3o_cEj_xA'
-  swarm_orchestrator_video.duration_seconds ||= 580
-  swarm_orchestrator_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Run a Swarm to Add Unit Tests',
-    timestamp_seconds: 85,
-    content: '/swarm Add unit tests to these two files and run npm test.',
-    notes: 'Google\'s example swarm task. Requires a Google AI Pro or Ultra plan and the Antigravity app or CLI (not the IDE), and it is a preview. Your current conversation becomes the coordinator: it splits the task into non-colliding pieces (one worker per file or package), names each worker, and gives it a short brief covering what it owns, what not to touch, and what done looks like. Workers run in parallel on one shared board; the coordinator adds a verifier for every two to four workers. Watch progress via /swarm board (or Alt+S in the CLI) and keep the usage page open, since every worker is its own agent and burns quota faster.'
-  }
-].each do |attrs|
-  prompt = swarm_orchestrator_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
 iampauljames_channel = Channel.where('LOWER(handle) = ?', '@iampauljames').first ||
                        Channel.find_by(youtube_channel_id: 'UCj2zirDn1hkPKSARbARfeQw')
 
@@ -8202,146 +7951,7 @@ end
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
-successwithsam_channel = Channel.where('LOWER(handle) = ?', '@successwithsam').first ||
-                         Channel.find_by(youtube_channel_id: 'UCLI_f0zfE2Q9EWoJe_cAwRw')
 
-if successwithsam_channel.nil?
-  successwithsam_channel = Channel.new(
-    handle: '@successwithsam',
-    name: 'Success With Sam',
-    youtube_channel_id: 'UCLI_f0zfE2Q9EWoJe_cAwRw',
-    url: 'https://www.youtube.com/@successwithsam',
-    description: 'Artificial intelligence made simple.'
-  )
-  if sync_youtube
-    successwithsam_channel_result = Youtube::ChannelFetcher.call('UCLI_f0zfE2Q9EWoJe_cAwRw')
-    successwithsam_channel.apply_youtube_data(successwithsam_channel_result.data, overwrite: true) if successwithsam_channel_result.success?
-  end
-  successwithsam_channel.save!
-  puts "Seeded Channel: #{successwithsam_channel.handle} (#{successwithsam_channel.name})"
-end
-
-puts 'Seeding YT-Videos Video & Prompts for onXU4Y6Co5E...'
-
-notebooklm_claude_video = Video.find_or_initialize_by(youtube_video_id: 'onXU4Y6Co5E')
-notebooklm_claude_video.channel ||= successwithsam_channel
-notebooklm_claude_video.category ||= ai_studio_category
-notebooklm_claude_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  notebooklm_claude_result = Youtube::VideoFetcher.call('onXU4Y6Co5E')
-  if notebooklm_claude_result.success?
-    notebooklm_claude_video.apply_youtube_data(notebooklm_claude_result.data, overwrite: true)
-    notebooklm_claude_video.channel ||= successwithsam_channel
-    notebooklm_claude_video.category ||= ai_studio_category
-    notebooklm_claude_video.save!
-    puts "Synced Video live from YouTube: #{notebooklm_claude_video.title} (#{notebooklm_claude_video.formatted_duration}, #{notebooklm_claude_video.view_count} views)"
-  else
-    notebooklm_claude_video.title = notebooklm_claude_video.title.presence || 'NotebookLM + Claude Skill Can BUILD ANYTHING! (Update)'
-    notebooklm_claude_video.url = notebooklm_claude_video.url.presence || 'https://www.youtube.com/watch?v=onXU4Y6Co5E'
-    notebooklm_claude_video.duration_seconds ||= 1311
-    notebooklm_claude_video.save!
-  end
-else
-  notebooklm_claude_video.title = notebooklm_claude_video.title.presence || 'NotebookLM + Claude Skill Can BUILD ANYTHING! (Update)'
-  notebooklm_claude_video.url = notebooklm_claude_video.url.presence || 'https://www.youtube.com/watch?v=onXU4Y6Co5E'
-  notebooklm_claude_video.duration_seconds ||= 1311
-  notebooklm_claude_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Create an Animated Podcast Host',
-    timestamp_seconds: 761,
-    content: 'I want to make an animated podcast episode, but first I need to create my host.',
-    notes: 'Sent in Claude after installing the video skill and connecting a video MCP (the video uses Digital Maker AI). Claude asks clarifying questions such as how the hosts should look (describe them, use your own pictures, or let Claude decide) and where they sit (London cafe studio, regular studio, bright studio, library). The chosen host image becomes the foundation for the episode.'
-  },
-  {
-    position: 2,
-    prompt_type: 'text',
-    title: 'Make the First Video from a Title',
-    timestamp_seconds: 835,
-    content: 'It looks good. Now I want you to make my first official video using this title: [title]. Show me the different customization options, and use my skill [skill name] to make the video script.',
-    notes: 'Replace [title] and [skill name]. The customization panel sets episode length, the script skill (or write from scratch), host accents/voices, caption style and sound bar, a subscribe reminder, and the show name. In the video: a 3-minute episode titled "How to Answer Job Interviews in English", show "English Uncovered Podcasts", hosts Olivia and Tom. Review the generated script and video before uploading.'
-  }
-].each do |attrs|
-  prompt = notebooklm_claude_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
-freeaistack_channel = Channel.where('LOWER(handle) = ?', '@getfreeaistack').first ||
-                      Channel.find_by(youtube_channel_id: 'UCJnjVPKOUaICpbbqi2dFDMw')
-
-if freeaistack_channel.nil?
-  freeaistack_channel = Channel.new(
-    handle: '@getfreeaistack',
-    name: 'Free AI Stack',
-    youtube_channel_id: 'UCJnjVPKOUaICpbbqi2dFDMw',
-    url: 'https://www.youtube.com/@getfreeaistack',
-    description: 'Free AI tools and open-source AI apps that replace the software you are paying for.'
-  )
-  if sync_youtube
-    freeaistack_channel_result = Youtube::ChannelFetcher.call('UCJnjVPKOUaICpbbqi2dFDMw')
-    freeaistack_channel.apply_youtube_data(freeaistack_channel_result.data, overwrite: true) if freeaistack_channel_result.success?
-  end
-  freeaistack_channel.save!
-  puts "Seeded Channel: #{freeaistack_channel.handle} (#{freeaistack_channel.name})"
-end
-
-puts 'Seeding YT-Videos Video & Prompts for FxD__xJFBZo...'
-
-free_plan_video = Video.find_or_initialize_by(youtube_video_id: 'FxD__xJFBZo')
-free_plan_video.channel ||= freeaistack_channel
-free_plan_video.category ||= antigravity_category
-free_plan_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  free_plan_result = Youtube::VideoFetcher.call('FxD__xJFBZo')
-  if free_plan_result.success?
-    free_plan_video.apply_youtube_data(free_plan_result.data, overwrite: true)
-    free_plan_video.channel ||= freeaistack_channel
-    free_plan_video.category ||= antigravity_category
-    free_plan_video.save!
-    puts "Synced Video live from YouTube: #{free_plan_video.title} (#{free_plan_video.formatted_duration}, #{free_plan_video.view_count} views)"
-  else
-    free_plan_video.title = free_plan_video.title.presence || 'Google Antigravity Free Plan (2026): Limits + 5 Catches'
-    free_plan_video.url = free_plan_video.url.presence || 'https://www.youtube.com/watch?v=FxD__xJFBZo'
-    free_plan_video.duration_seconds ||= 324
-    free_plan_video.save!
-  end
-else
-  free_plan_video.title = free_plan_video.title.presence || 'Google Antigravity Free Plan (2026): Limits + 5 Catches'
-  free_plan_video.url = free_plan_video.url.presence || 'https://www.youtube.com/watch?v=FxD__xJFBZo'
-  free_plan_video.duration_seconds ||= 324
-  free_plan_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Add a Dark Mode Toggle',
-    timestamp_seconds: 189,
-    content: 'Add a dark mode toggle.',
-    notes: 'The video\'s first "start small" example on the free plan. Open a project that is already in Git, give the agent one clear task, read the plan it makes, then review every change before keeping it. Works with the free model Gemini 4 Hydrogen; the free quota refreshes weekly but the actual limit is not published.'
-  },
-  {
-    position: 2,
-    prompt_type: 'text',
-    title: 'Write Tests for This File',
-    timestamp_seconds: 192,
-    content: 'Write tests for this file.',
-    notes: 'Second start-small example, aimed at the file you have open. Reference the file with @ so the agent targets it. Keep changes reviewable and commit before running the agent, since the terms make you responsible for actions the agent takes and the CLI can run shell commands.'
-  }
-].each do |attrs|
-  prompt = free_plan_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
 thecodingcat_channel = Channel.where('LOWER(handle) = ?', '@thecodingkat').first ||
                        Channel.find_by(youtube_channel_id: 'UCzb1f5ELUQqGgsAxLBgLBLQ')
 
@@ -8494,68 +8104,6 @@ end
   }
 ].each do |attrs|
   prompt = neon_full_guide_video.prompts.find_or_initialize_by(position: attrs[:position])
-  prompt.assign_attributes(attrs)
-  prompt.save!
-  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
-end
-tengencyai_channel = Channel.where('LOWER(handle) = ?', '@tengencyai').first ||
-                     Channel.find_by(youtube_channel_id: 'UCic8nWiIted8DlNl9srbcSg')
-
-if tengencyai_channel.nil?
-  tengencyai_channel = Channel.new(
-    handle: '@tengencyai',
-    name: 'Tengency AI | 10x Your Agentic Output',
-    youtube_channel_id: 'UCic8nWiIted8DlNl9srbcSg',
-    url: 'https://www.youtube.com/@tengencyai',
-    description: 'Real builds with AI agents, covering Claude Code, Codex and the tools that earn a spot in the workflow.'
-  )
-  if sync_youtube
-    tengencyai_channel_result = Youtube::ChannelFetcher.call('UCic8nWiIted8DlNl9srbcSg')
-    tengencyai_channel.apply_youtube_data(tengencyai_channel_result.data, overwrite: true) if tengencyai_channel_result.success?
-  end
-  tengencyai_channel.save!
-  puts "Seeded Channel: #{tengencyai_channel.handle} (#{tengencyai_channel.name})"
-end
-
-puts 'Seeding YT-Videos Video & Prompts for cpLNFW38DGo...'
-
-neon_six_ways_video = Video.find_or_initialize_by(youtube_video_id: 'cpLNFW38DGo')
-neon_six_ways_video.channel ||= tengencyai_channel
-neon_six_ways_video.category ||= antigravity_category
-neon_six_ways_video.watch_status ||= 'to_watch'
-
-if sync_youtube
-  neon_six_ways_result = Youtube::VideoFetcher.call('cpLNFW38DGo')
-  if neon_six_ways_result.success?
-    neon_six_ways_video.apply_youtube_data(neon_six_ways_result.data, overwrite: true)
-    neon_six_ways_video.channel ||= tengencyai_channel
-    neon_six_ways_video.category ||= antigravity_category
-    neon_six_ways_video.save!
-    puts "Synced Video live from YouTube: #{neon_six_ways_video.title} (#{neon_six_ways_video.formatted_duration}, #{neon_six_ways_video.view_count} views)"
-  else
-    neon_six_ways_video.title = neon_six_ways_video.title.presence || 'I Tried Gemini 4 Neon: 6 Ways to Use It & Which One to Pay For'
-    neon_six_ways_video.url = neon_six_ways_video.url.presence || 'https://www.youtube.com/watch?v=cpLNFW38DGo'
-    neon_six_ways_video.duration_seconds ||= 552
-    neon_six_ways_video.save!
-  end
-else
-  neon_six_ways_video.title = neon_six_ways_video.title.presence || 'I Tried Gemini 4 Neon: 6 Ways to Use It & Which One to Pay For'
-  neon_six_ways_video.url = neon_six_ways_video.url.presence || 'https://www.youtube.com/watch?v=cpLNFW38DGo'
-  neon_six_ways_video.duration_seconds ||= 552
-  neon_six_ways_video.save!
-end
-
-[
-  {
-    position: 1,
-    prompt_type: 'text',
-    title: 'Build a Star Mine 3D Demo in One HTML File',
-    timestamp_seconds: 190,
-    content: "Build a 3D view of the proposed Star Mine space access system. It has a constellation of AI data center satellites, and it shows the Earth, their orbits, and a starship that you can fly into. Put all of it in one HTML file. You get six rounds to build it, check it in the browser, and fix whatever you find. After that, stop and report back to me.",
-    notes: 'Run in Antigravity with Gemini 4 Neon at high thinking. The video says Neon finished in 38 minutes using 3 of the 6 rounds with no intervention. It built everything from basic shapes without 3D models, held 60fps with 3,000 satellites, and beat Opus 5.5 (61 minutes) and other models. The round limit plus the browser self-check is the reusable pattern; the described prompt is condensed here from the video explanation.'
-  }
-].each do |attrs|
-  prompt = neon_six_ways_video.prompts.find_or_initialize_by(position: attrs[:position])
   prompt.assign_attributes(attrs)
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
@@ -31724,6 +31272,262 @@ puts "Seeded Video: #{wifistartup_styles_video.title}"
   }
 ].each do |attrs|
   prompt = wifistartup_styles_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+
+# Video: Google Antigravity Makes Long form 3D Animation Videos for Free (FREE SKILL) (AL-s2TN-xRQ)
+puts 'Seeding ReachMora Antigravity 3D animation video...'
+
+reachmora_channel = Channel.where('LOWER(handle) = ?', '@reachmora').first ||
+                    Channel.find_by(youtube_channel_id: 'UCAi_4-apx6TTHVDVyj9X3bQ')
+
+if reachmora_channel.nil?
+  reachmora_channel = Channel.new(
+    handle: '@reachmora',
+    name: 'ReachMora',
+    youtube_channel_id: 'UCAi_4-apx6TTHVDVyj9X3bQ',
+    url: 'https://www.youtube.com/@reachmora',
+    description: 'Helpful AI Tutorials that save you hours. Your ultimate guide to mastering AI and creating innovative content! Subscribe now for the latest in AI tools, content creation, and tutorials!',
+    subscriber_count: 80_400,
+    video_count: 101
+  )
+  if sync_youtube
+    reachmora_channel_result = Youtube::ChannelFetcher.call('UCAi_4-apx6TTHVDVyj9X3bQ')
+    reachmora_channel.apply_youtube_data(reachmora_channel_result.data, overwrite: true) if reachmora_channel_result.success?
+  end
+  reachmora_channel.save!
+  puts "Seeded Channel: #{reachmora_channel.handle} (#{reachmora_channel.name})"
+end
+
+reachmora_category = Category.where('LOWER(name) = ?', 'antigravity').first
+
+reachmora_video = Video.find_or_initialize_by(youtube_video_id: 'AL-s2TN-xRQ')
+reachmora_video.channel ||= reachmora_channel
+reachmora_video.category ||= reachmora_category
+reachmora_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  reachmora_result = Youtube::VideoFetcher.call('AL-s2TN-xRQ')
+  if reachmora_result.success?
+    reachmora_video.apply_youtube_data(reachmora_result.data, overwrite: true)
+    reachmora_video.channel ||= reachmora_channel
+    reachmora_video.category ||= reachmora_category
+    reachmora_video.save!
+    puts "Synced Video live from YouTube: #{reachmora_video.title} (#{reachmora_video.formatted_duration}, #{reachmora_video.view_count} views)"
+  end
+end
+
+reachmora_video.title = reachmora_video.title.presence || 'Google Antigravity Makes Long form 3D Animation Videos for Free (FREE SKILL)'
+reachmora_video.url = reachmora_video.url.presence || 'https://www.youtube.com/watch?v=AL-s2TN-xRQ'
+reachmora_video.thumbnail_url ||= 'https://i.ytimg.com/vi/AL-s2TN-xRQ/maxresdefault.jpg'
+reachmora_video.duration_seconds ||= 375
+reachmora_video.view_count ||= 20_937
+reachmora_video.like_count ||= 666
+reachmora_video.comment_count ||= 47
+reachmora_video.published_at ||= Time.utc(2026, 12, 12, 18, 41, 53)
+reachmora_video.description ||= <<~DESC.strip
+  Make hyper realistic 3D explainer videos for free with Google Antigravity, with no Blender, no camera, no microphone and no AI video generator. In this tutorial I show you, step by step, how one skill file turns Antigravity into a 3D explainer studio: it writes the fact-checked script, builds a real 3D world in code, adds the voice, sound effects and music, checks its own footage and renders a full HD video.
+
+  The free skill: https://drive.google.com/drive/folders/1YUdT87JVbyqloHQzv-Hl-iMCkVATn4Ea?usp=sharing
+  Google Antigravity: https://antigravity.google
+  Unlimited 3D videos for free on your phone: https://youtu.be/9XQcz06MAFg
+
+  Chapters
+  0:00 The result (100% code)
+  0:36 The channel behind this style
+  0:59 Nobody explains it without Blender
+  1:28 The free skill
+  1:38 Download Google Antigravity
+  1:53 Install the skill (one line)
+  2:21 10 video ideas, fact-checked
+  2:43 Length + format
+  2:53 The script + shot plan
+  3:09 Free AI voice
+  3:22 Antigravity builds it alone
+  3:45 It reviews its own footage
+  4:03 Why it looks so real
+  4:25 The final video
+  4:56 Gemini 4 Neon vs Hydrogen
+  5:18 3D videos on your phone + what is next
+
+  What I sent to Antigravity
+  1. "install and run this skill" (with the skill file attached)
+  2. "4" (the fridge idea)
+  3. "3 minutes" + 16:9
+  4. "use the free voice"
+
+  Note: I made this video with Gemini 4 Neon, because Antigravity offered me a 3-month Google Pro free trial while I was recording. If you do not have Neon, try the Hydrogen model and tell me your result in the comments.
+
+  The example channel, Exploded Works, is about 2 months old with 34K subscribers and 23 videos. vidIQ estimates around $11K a month.
+DESC
+reachmora_video.save!
+puts "Seeded Video: #{reachmora_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Install & Run the Free 3D Explainer Skill (Attach Skill File in Google Antigravity)',
+    timestamp_seconds: 112,
+    content: 'install and run this skill',
+    notes: 'Download Google Antigravity IDE from https://antigravity.google (free, Windows/Mac/Linux; spoken at 1:28-1:43), open the simple chat box, hit the + button, attach the free skill file from the Google Drive folder in the description (https://drive.google.com/drive/folders/1YUdT87JVbyqloHQzv-Hl-iMCkVATn4Ea?usp=sharing), then write this one line and send (spoken at 1:47-1:52: "Hit the plus button, attach the skill file, and write one line. Install and run this skill. Send."). He installs no 3D software or video editor himself - Antigravity reads the skill, works out what is missing, sets it all up and verifies it (1:55-2:11).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Select Video Idea #4: How a Fridge Makes Cold Out of Heat',
+    timestamp_seconds: 150,
+    content: '4',
+    notes: 'Without being asked, the skill replies with 10 fact-checked video ideas - each with a hook, the world you will see, the big money shot, and a line that the facts were checked (2:11-2:28; examples: induction stoves, wireless charging, noise canceling headphones, smoke detectors). Number 4 catches his eye - "How a fridge makes cold out of heat" - so he types "4" (2:26-2:30). Replace with any listed number or your own topic (for example a jet engine or a smoke detector, spoken at 5:12-5:17).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Set Length & Format: 3 Minutes, 16:9',
+    timestamp_seconds: 157,
+    content: <<~TEXT.strip,
+      3 minutes
+      16:9
+    TEXT
+    notes: 'Two quick questions follow. The preset length options stop at 60 seconds but there is a box to write your own, so he puts "3 minutes" (2:32-2:39), and picks 16:9 for YouTube (2:39-2:42; shown as one "3 minutes" + 16:9 step in the description list). The skill sends back more than a script: a line-by-line shot plan saying what is on screen while each sentence is spoken, the 440-word voiceover itself (roughly three minutes), and a fact check whose last line reads "unchecked none" (2:42-2:58).'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Use the Free AI Voice (No Account, No Recording)',
+    timestamp_seconds: 187,
+    content: 'use the free voice',
+    notes: 'For the voice there are three choices: ElevenLabs, your own recording, or a free AI voice that does not even need an account (2:58-3:05). He does not feel like recording, so he picks the free voice and sends this (3:05-3:09; exact text in the description list). This is his last message - everything after, Antigravity does alone: an 8-step plan, voice timed word by word, the kitchen and fridge built in 3D with a cutaway cooling loop, stills checked, a draft rendered, then the full video rendered with sound (3:09-3:29). It reviews its own footage via screenshots, brightening the fridge lighting and moving things so captions do not cover them (3:35-3:51), producing an almost 3-minute full HD video with voice, captions, labels, sound effects and music (4:25-5:10). He made it with Gemini 4 Neon (free 3-month Google Pro trial offered while recording); without Neon, try the Hydrogen model (4:56-5:36).'
+  }
+].each do |attrs|
+  prompt = reachmora_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end
+
+# Video: I Made Viral 3D Roblox Shorts Using FREE Skill File & Gemini 4 Neon ( Step By Step ) (8CrU6ACn8cw)
+puts 'Seeding AI With Shane Roblox 3D shorts video...'
+
+shane_channel = Channel.where('LOWER(handle) = ?', '@aiwithshane').first ||
+                Channel.find_by(youtube_channel_id: 'UC06rnBjyqAUnMXAArtV3a5A')
+
+if shane_channel.nil?
+  shane_channel = Channel.new(
+    handle: '@AIWithShane',
+    name: 'AI With Shane',
+    youtube_channel_id: 'UC06rnBjyqAUnMXAArtV3a5A',
+    url: 'https://www.youtube.com/@AIWithShane',
+    description: 'Helping you to find the best AI Niches and Tools. All at one place!',
+    subscriber_count: 2670,
+    video_count: 18
+  )
+  if sync_youtube
+    shane_channel_result = Youtube::ChannelFetcher.call('UC06rnBjyqAUnMXAArtV3a5A')
+    shane_channel.apply_youtube_data(shane_channel_result.data, overwrite: true) if shane_channel_result.success?
+  end
+  shane_channel.save!
+  puts "Seeded Channel: #{shane_channel.handle} (#{shane_channel.name})"
+end
+
+shane_category = Category.where('LOWER(name) = ?', 'google ai studio').first
+
+shane_video = Video.find_or_initialize_by(youtube_video_id: '8CrU6ACn8cw')
+shane_video.channel ||= shane_channel
+shane_video.category ||= shane_category
+shane_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  shane_result = Youtube::VideoFetcher.call('8CrU6ACn8cw')
+  if shane_result.success?
+    shane_video.apply_youtube_data(shane_result.data, overwrite: true)
+    shane_video.channel ||= shane_channel
+    shane_video.category ||= shane_category
+    shane_video.save!
+    puts "Synced Video live from YouTube: #{shane_video.title} (#{shane_video.formatted_duration}, #{shane_video.view_count} views)"
+  end
+end
+
+shane_video.title = shane_video.title.presence || 'I Made Viral 3D Roblox Shorts Using FREE Skill File & Gemini 4 Neon ( Step By Step )'
+shane_video.url = shane_video.url.presence || 'https://www.youtube.com/watch?v=8CrU6ACn8cw'
+shane_video.thumbnail_url ||= 'https://i.ytimg.com/vi/8CrU6ACn8cw/maxresdefault.jpg'
+shane_video.duration_seconds ||= 370
+shane_video.view_count ||= 5936
+shane_video.like_count ||= 192
+shane_video.comment_count ||= 12
+shane_video.published_at ||= Time.utc(2026, 12, 12, 15, 27, 47)
+shane_video.description ||= <<~DESC.strip
+  Funny 3D Roblox shorts are taking off on YouTube right now, with top channels pulling in tens of millions of views per video. These videos are fast paced and so much fun to watch that people get hooked from the very first second. In this video, you are going to learn the exact step-by-step process to create your own using just one free skill file and Gemini 4 Neon. No 3D software and no complicated process, as Gemini handles the script, storyboard, 3D motion, and lip sync for you.
+
+  What you will learn:
+  How to set up Gemini Task mode with the Gemini 4 Neon model
+  How to install a skill file and get engaging story ideas
+  How to get a short script for your video
+  How to create a voiceover with ElevenLabs and remove silent gaps for a fast-paced feel
+  How to review and approve a full shot-by-shot storyboard
+  How to render and download your final 3D Roblox short
+  How to create unlimited videos by repeating the same process
+
+  Skill File Used:
+  https://drive.google.com/drive/folders/1WSVNqMqIjHzyCsGNAH6XNc7QWfZqamfB?usp=sharing
+
+  Tools used:
+  Google Gemini (Gemini 4 Neon, Task mode)
+  3D Roblox short skill file
+  ElevenLabs
+  Audio silence remover
+DESC
+shane_video.save!
+puts "Seeded Video: #{shane_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Upload 3D Roblox Short Skill File in Gemini Task Mode (Gemini 4 Neon)',
+    timestamp_seconds: 96,
+    content: 'upload this skill file',
+    notes: 'Download the free 3D Roblox short skill file from the description (https://drive.google.com/drive/folders/1WSVNqMqIjHzyCsGNAH6XNc7QWfZqamfB?usp=sharing; spoken at 1:11-1:17). Open Google Gemini, switch to Task mode, and in Models select Deeper Analysis / Gemini 4 Neon (1:19-1:27) - both must be set so Gemini handles the whole video. Click the + icon, upload the skill file (1:31-1:34), then type this and press enter (spoken at 1:36-1:38). Gemini analyzes the file and asks permission to install it - click Allow (1:40-1:44).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Ask for Story Ideas (5 Engaging Topic Ideas)',
+    timestamp_seconds: 114,
+    content: 'provide me some story ideas',
+    notes: 'Gemini says you can start with a topic right away, but he wants his own video topics first, so he sends this (spoken at 1:52-1:56). Within a couple of seconds Gemini gives 5 engaging and interesting topic ideas to choose from (1:58-2:00). Take your time and select the most engaging one - the one that would make you stop scrolling on your own feed usually works best (2:04-2:11).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Select Story Idea #4: I Won the Monster Race With a Rock That Never Moved',
+    timestamp_seconds: 132,
+    content: 'I won the monster race with a rock that never moved',
+    notes: 'He selects the fourth idea, copies it, pastes it into the chat bar and hits enter (spoken at 2:12-2:22). Gemini then drafts the short script for the video inside the chat in a couple of seconds (2:22-2:32). Replace with any of the 5 listed ideas or your own topic.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Upload Silence-Removed ElevenLabs Voiceover (Gemini Generates Storyboard)',
+    timestamp_seconds: 198,
+    content: <<~TEXT.strip,
+      Here is the voiceover.
+    TEXT
+    notes: 'RECONSTRUCTED prompt (no caption text is shown or read aloud - he attaches the file in Gemini and presses enter at 3:18-3:22): first copy the complete script from Gemini into ElevenLabs, select the desired voice/model/settings (the voice has a big effect on how fun and energetic the video feels), paste and Generate, then download the voiceover (2:32-2:56). To match the fast pacing, upload it to any audio silence remover tool, download the gap-free audio (2:57-3:16), then upload that file back in the same Gemini Task chat. Gemini generates the full storyboard - every shot with proper action and camera movement - inside the chat (3:24-3:43). Review every shot; ask Gemini to change any shot you want changed (3:45-3:52).'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Approve Storyboard ("approved") & Render in Cloud Workspace',
+    timestamp_seconds: 234,
+    content: 'approved',
+    notes: 'If everything in the storyboard looks good, type this and press enter (spoken at 3:54-3:56). Gemini renders the proper 3D motion and lip sync including the voiceover (3:59-4:08), then offers two options - render directly on your PC or render in a cloud workspace; he selects cloud workspace (4:09-4:21). Rendering the final MP4 takes around 20 to 30 minutes; download it with the download icon in the chat (4:23-4:41). Finished demo (4:43-5:33): the town monster race is for dragons and griffins, but a literal rock named Carl wins the gold medal by not moving - "Running is a scam." Repeat the whole process with new story ideas for unlimited videos (5:42-5:55).'
+  }
+].each do |attrs|
+  prompt = shane_video.prompts.find_or_initialize_by(position: attrs[:position])
   prompt.assign_attributes(attrs)
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
