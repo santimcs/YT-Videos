@@ -152,4 +152,10 @@ class VideosControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, '★★★★★'
     assert_includes response.body, '2026-12-01'
   end
+
+  test 'redirects cleanly when video is missing' do
+    get video_url(999_999)
+    assert_redirected_to videos_url
+    assert_equal 'Video not found (it may have been deleted).', flash[:alert]
+  end
 end

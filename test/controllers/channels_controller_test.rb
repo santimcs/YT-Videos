@@ -183,4 +183,16 @@ class ChannelsControllerTest < ActionDispatch::IntegrationTest
     assert_equal true, json['ok']
     assert_equal 412_000, json.dig('data', 'subscriber_count')
   end
+
+  test 'redirects cleanly when channel is missing and returns 404 for json' do
+    get channel_url(999_999)
+    assert_redirected_to channels_url
+    assert_equal 'Channel not found (it may have been deleted).', flash[:alert]
+
+    get channel_url(999_999), as: :json
+    assert_response :not_found
+    json = JSON.parse(response.body)
+    assert_equal false, json['ok']
+    assert_equal 'Channel not found (it may have been deleted).', json['error']
+  end
 end

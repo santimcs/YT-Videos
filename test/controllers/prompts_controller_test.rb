@@ -51,4 +51,10 @@ class PromptsControllerTest < ActionDispatch::IntegrationTest
       delete prompt_url(created)
     end
   end
+
+  test 'redirects cleanly when prompt is missing' do
+    get prompt_url(999_999)
+    assert_redirected_to prompts_url
+    assert_equal 'Prompt not found (it may have been deleted).', flash[:alert]
+  end
 end

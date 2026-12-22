@@ -38,12 +38,15 @@
 - `app/services/youtube/video_fetcher.rb`: `Youtube::VideoFetcher` fetches video snippet + ISO 8601 duration + statistics by watch URL or 11-char ID, and matches existing `Channel` records on lookup.
 - Both gracefully fall back to manual entry when no API key is configured.
 
-## 4. Seeded Data (`db/seeds.rb`)
-- `db/seeds.rb` is the idempotent source of truth for seeded channels, categories (`Google AI Studio`, `Antigravity`, `OpenCode`), videos, and prompts.
-- Keep individual channel/video/prompt inventories out of `AGENTS.md` to keep prompt context small and save tokens; inspect `db/seeds.rb` or query SQLite via `rails runner` when needed.
-- `db/seeds.rb` skips live YouTube Data API v3 calls by default so seeding stays fast and preserves API quota (use `SYNC_YOUTUBE=1 bundle exec rails db:seed` to force live syncing).
+## 4. Database Source of Truth & `db/seeds.rb`
+- **Live source of truth**: `db/development.sqlite3` (backed up and restored between machines) holds the user's real library, including deletions, stars, and watch status.
+- **Never run `bundle exec rails db:seed` (or `FORCE_SEED=1`) on an existing/restored database.** `db/seeds.rb` is only for bootstrapping an empty database and has a safety lock that skips execution whenever `Channel.exists? || Video.exists?`.
+- **Adding new records**: When adding new channels, videos, or prompts, insert them directly into SQLite (via `bundle exec rails runner` or a targeted script) instead of re-running `db/seeds.rb`.
+- Keep individual channel/video/prompt inventories out of `AGENTS.md` to keep prompt context small and save tokens; query SQLite via `rails runner` when needed.
+- On a fresh empty DB, `db/seeds.rb` skips live YouTube Data API v3 calls by default to preserve API quota (use `SYNC_YOUTUBE=1 bundle exec rails db:seed` only when intentionally fetching live metadata on a fresh seed).
 
 ## 5. Common Commands
 - Start server on port `4444`: `bundle exec rails server`
-- Run full Minitest suite (46 tests, single-worker SQLite): `bundle exec rails test`
-- Migrate & seed: `bundle exec rails db:migrate db:seed` (add `SYNC_YOUTUBE=1` to force live YouTube metadata sync during seeding)
+- Run full Minitest suite (50 tests, single-worker SQLite): `bundle exec rails test`
+- Run migrations: `bundle exec rails db:migrate`
+- Bootstrap an empty database only: `bundle exec rails db:seed` (automatically skipped if the DB already has channels/videos; do not bypass with `FORCE_SEED=1` on a live/restored DB)

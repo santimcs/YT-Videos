@@ -78,4 +78,10 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to categories_url
   end
+
+  test 'redirects cleanly when category is missing' do
+    get category_url(999_999)
+    assert_redirected_to categories_url
+    assert_equal 'Category not found (it may have been deleted).', flash[:alert]
+  end
 end

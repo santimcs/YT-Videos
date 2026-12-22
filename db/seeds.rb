@@ -1,5 +1,13 @@
 # frozen_string_literal: true
 
+# Safety lock: never re-run the full seed file against an already-populated
+# SQLite database, otherwise channels/videos deleted through the app will be
+# resurrected. To intentionally seed a non-empty database, pass FORCE_SEED=1.
+if (Channel.exists? || Video.exists?) && ENV['FORCE_SEED'] != '1'
+  puts "Skipping db:seed — database already has data (#{Channel.count} channels, #{Video.count} videos). Pass FORCE_SEED=1 to override."
+  return
+end
+
 # Skip live YouTube Data API v3 calls during db:seed by default to keep seeding
 # fast and preserve API quota. Run `SYNC_YOUTUBE=1 bundle exec rails db:seed`
 # if you explicitly want live YouTube metadata syncing.
