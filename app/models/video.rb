@@ -7,6 +7,7 @@ class Video < ApplicationRecord
   belongs_to :channel
   belongs_to :category, optional: true
   has_many :prompts, -> { order(position: :asc, id: :asc) }, dependent: :destroy
+  has_many :generated_videos, dependent: :destroy
 
   before_validation :normalize_attributes
   before_save :sync_watch_completed_at

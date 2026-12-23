@@ -29,8 +29,13 @@
 - Columns: `position`, `prompt_type`, `title`, `content`, `image_url`, `timestamp_seconds` (accepts `mm:ss` via `timestamp_input` and links directly to `youtube.com/watch?v=...&t=...s`), `notes`.
 - Image entries support both `image_url` and local file uploads saved to `public/uploads/prompts/` (no ActiveStorage dependency).
 
+### `generated_videos` (Library — Flat AWS S3 MP4 Catalog)
+- Associations: `belongs_to :video` (`Video` has `has_many :generated_videos, dependent: :destroy`).
+- Columns: `video_id`, `mp4_filename` (unique case-insensitively, defaults to `MP4 - <youtube_video_id>.mp4`), `skill_filename` (defaults to `SKILL - <youtube_video_id>.md`), `prompts_filename` (optional, defaults to `PROMPTS - <youtube_video_id>.html`), `title` (optional override for YouTube title), `notes`.
+- Exports: CSV catalog (`mp4_catalog.csv` via `Exports::GeneratedVideosCsvBuilder`), per-video self-contained HTML+CSS+JS prompt editor (`PROMPTS - <video_id>.html` via `Exports::VideoPromptsHtmlBuilder`), and standalone Photo-Viewer-style gallery (`public/mp4-viewer/index.html`) designed for a single flat AWS S3 folder.
+
 ### Sidebar Navigation
-- Flat active navigation list (`Channels`, `Videos`, `Prompts`, `Categories`) without `Master Data` / `Library` section label rows to save space.
+- Flat active navigation list (`Channels`, `Videos`, `Prompts`, `Categories`, `MP4 Library`) without `Master Data` / `Library` section label rows to save space.
 - **Watchlist** and **Study Notes** placeholders were intentionally removed until needed.
 
 ## 3. YouTube Data API v3 Services
@@ -47,6 +52,6 @@
 
 ## 5. Common Commands
 - Start server on port `4444`: `bundle exec rails server`
-- Run full Minitest suite (50 tests, single-worker SQLite): `bundle exec rails test`
+- Run full Minitest suite (60 tests, single-worker SQLite): `bundle exec rails test`
 - Run migrations: `bundle exec rails db:migrate`
 - Bootstrap an empty database only: `bundle exec rails db:seed` (automatically skipped if the DB already has channels/videos; do not bypass with `FORCE_SEED=1` on a live/restored DB)

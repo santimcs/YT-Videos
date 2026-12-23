@@ -1,0 +1,146 @@
+<% content_for :title, 'MP4 Library' %>
+<% content_for :breadcrumb, 'Library / MP4 Library' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">MP4 Library</h1>
+    <p class="page-subtitle">Catalog generated MP4 files, their source YouTube videos, skill files, and self-contained prompt HTML files for AWS S3.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to 'Export CSV for S3',
+                export_csv_generated_videos_path(q: @q.presence, video_id: @video_filter.presence, sort: @sort),
+                class: 'btn btn-secondary' %>
+    <%= link_to 'Download S3 Viewer', export_viewer_generated_videos_path, class: 'btn btn-secondary' %>
+    <%= link_to 'Preview Viewer ↗', '/mp4-viewer/index.html?csv=/generated_videos/export_csv', target: '_blank', rel: 'noopener noreferrer', class: 'btn' %>
+    <%= link_to '+ Add MP4', new_generated_video_path, class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="MP4 library summary">
+  <div class="stat-card">
+    <div class="stat-label">MP4 Entries</div>
+    <div class="stat-value"><%= format_count(@stats[:total]) %></div>
+    <div class="stat-hint">Rows ready for CSV export</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Source Videos</div>
+    <div class="stat-value"><%= format_count(@stats[:videos_covered]) %></div>
+    <div class="stat-hint">Unique YouTube videos linked</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">With Prompts HTML</div>
+    <div class="stat-value"><%= format_count(@stats[:with_prompts_file]) %></div>
+    <div class="stat-hint">Linked to PROMPTS - &lt;id&gt;.html</div>
+  </div>
+</section>
+
+<%= form_with url: generated_videos_path, method: :get, local: true, html: { class: 'filter-bar' } do %>
+  <div class="filter-group filter-group-grow">
+    <label class="filter-label" for="q">Search</label>
+    <%= text_field_tag :q, @q, id: 'q', class: 'input', placeholder: 'Search MP4 filename, skill file, title, video ID, or notes...' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="video_id">YouTube Video</label>
+    <%= select_tag :video_id,
+        options_for_select([['All Videos', '']] + @videos.map { |v| ["#{v.title} (#{v.youtube_video_id})", v.id] }, @video_filter),
+        id: 'video_id',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="sort">Sort By</label>
+    <%= select_tag :sort,
+        options_for_select(
+          [
+            ['Recently Added', 'recent'],
+            ['MP4 Filename (A → Z)', 'mp4'],
+            ['Skill Filename (A → Z)', 'skill'],
+            ['Display Title (A → Z)', 'title']
+          ],
+          @sort
+        ),
+        id: 'sort',
+        class: 'select' %>
+  </div>
+
+  <div class="filter-group">
+    <button type="submit" class="btn btn-secondary">Apply</button>
+  </div>
+
+  <% if @q.present? || @video_filter.present? || @sort != 'recent' %>
+    <div class="filter-group">
+      <%= link_to 'Reset', generated_videos_path, class: 'btn btn-ghost' %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="card">
+  <% if @generated_videos.any? %>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>MP4 File</th>
+            <th>YouTube Video</th>
+            <th>Skill File</th>
+            <th>Prompts HTML</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @generated_videos.each do |gv| %>
+            <tr>
+              <td>
+                <div class="channel-cell-name">
+                  <%= link_to gv.mp4_filename, generated_video_path(gv), class: 'mono' %>
+                </div>
+                <% if gv.title.present? %>
+                  <div class="metric-sub"><%= gv.title %></div>
+                <% end %>
+              </td>
+              <td>
+                <div class="channel-cell-name">
+                  <%= link_to gv.video.title, video_path(gv.video) %>
+                </div>
+                <div class="channel-cell-handle">
+                  <%= link_to gv.video.youtube_video_id, gv.video.url, target: '_blank', rel: 'noopener noreferrer', class: 'mono' %>
+                  <% if gv.video.channel.present? %>
+                    · <%= gv.video.channel.handle %>
+                  <% end %>
+                </div>
+              </td>
+              <td><span class="mono"><%= gv.skill_filename %></span></td>
+              <td>
+                <% if gv.prompts_filename.present? %>
+                  <span class="mono"><%= gv.prompts_filename %></span>
+                <% else %>
+                  <span class="metric-sub">—</span>
+                <% end %>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <%= link_to 'View', generated_video_path(gv), class: 'btn btn-xs' %>
+                  <%= link_to 'Prompts HTML', prompts_html_video_path(gv.video), class: 'btn btn-xs' %>
+                  <%= link_to 'Edit', edit_generated_video_path(gv), class: 'btn btn-xs' %>
+                  <%= button_to 'Delete',
+                                generated_video_path(gv),
+                                method: :delete,
+                                form_class: 'inline-form',
+                                class: 'btn btn-xs btn-danger',
+                                onclick: "return confirm('Permanently delete MP4 entry #{j(gv.mp4_filename)}?');" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>No MP4 entries yet</h3>
+      <p>Link your generated MP4 files to their YouTube videos and skill files. Default filenames auto-fill as <code>MP4 - &lt;video_id&gt;.mp4</code> and <code>SKILL - &lt;video_id&gt;.md</code>.</p>
+      <%= link_to '+ Add MP4', new_generated_video_path, class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+</div>

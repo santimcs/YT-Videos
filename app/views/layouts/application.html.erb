@@ -58,6 +58,11 @@
             <span>Categories</span>
             <span class="nav-count"><%= Category.count %></span>
           <% end %>
+          <%= link_to generated_videos_path, class: nav_item_class(controller_name == 'generated_videos') do %>
+            <span class="nav-dot nav-dot-live"></span>
+            <span>MP4 Library</span>
+            <span class="nav-count"><%= GeneratedVideo.count %></span>
+          <% end %>
         </nav>
       </aside>
 
@@ -74,6 +79,8 @@
               <%= link_to '+ Add Video', new_video_path, class: 'btn btn-primary btn-sm' %>
             <% when 'prompts' %>
               <%= link_to '+ Add Prompt', new_prompt_path, class: 'btn btn-primary btn-sm' %>
+            <% when 'generated_videos' %>
+              <%= link_to '+ Add MP4', new_generated_video_path, class: 'btn btn-primary btn-sm' %>
             <% else %>
               <%= link_to '+ Add Channel', new_channel_path, class: 'btn btn-primary btn-sm' %>
             <% end %>

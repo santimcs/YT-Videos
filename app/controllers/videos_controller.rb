@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class VideosController < ApplicationController
-  before_action :set_video, only: %i[show edit update destroy sync]
+  before_action :set_video, only: %i[show edit update destroy sync prompts_html]
   before_action :load_select_options, only: %i[index new create edit update]
 
   def index
@@ -32,6 +32,7 @@ class VideosController < ApplicationController
 
   def show
     @prompts = @video.prompts
+    @generated_videos = @video.generated_videos.order(created_at: :desc, id: :desc)
   end
 
   def new
@@ -96,6 +97,15 @@ class VideosController < ApplicationController
       redirect_back fallback_location: video_path(@video),
                     alert: "Could not sync video: #{result.error}"
     end
+  end
+
+  def prompts_html
+    html = Exports::VideoPromptsHtmlBuilder.call(@video)
+    disposition = params[:disposition] == 'inline' ? 'inline' : 'attachment'
+    send_data html,
+              filename: GeneratedVideo.default_prompts_filename(@video.youtube_video_id),
+              type: 'text/html; charset=utf-8',
+              disposition: disposition
   end
 
   def lookup

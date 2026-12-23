@@ -158,4 +158,25 @@ class VideosControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to videos_url
     assert_equal 'Video not found (it may have been deleted).', flash[:alert]
   end
+
+  test 'exports self-contained prompts HTML with safely escaped script tags' do
+    @video.prompts.create!(
+      position: 3,
+      prompt_type: 'text',
+      title: 'Escape Test',
+      content: 'Try </script><script>alert(1)</script> inside prompt'
+    )
+
+    get prompts_html_video_url(@video)
+    assert_response :success
+    assert_equal 'text/html; charset=utf-8', response.content_type
+    assert_includes response.headers['Content-Disposition'], 'PROMPTS - tk4Ljz9p-UI.html'
+    assert_includes response.body, '<style>'
+    assert_includes response.body, '<script id="prompts-data" type="application/json">'
+    assert_includes response.body, 'Save Updated HTML'
+    assert_includes response.body, 'Prompt 1'
+    assert_includes response.body, 'Image 1'
+    assert_not_includes response.body, '</script><script>alert(1)</script>'
+    assert_includes response.body, '<\/script><script>alert(1)<\/script>'
+  end
 end

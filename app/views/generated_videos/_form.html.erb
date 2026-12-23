@@ -1,0 +1,122 @@
+<div class="card">
+  <div class="card-body">
+    <%= form_with model: generated_video, local: true do |f| %>
+      <% if generated_video.errors.any? %>
+        <div class="form-errors">
+          <h4><%= pluralize(generated_video.errors.count, 'error') %> prevented this MP4 entry from being saved:</h4>
+          <ul>
+            <% generated_video.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-grid">
+        <div class="form-field form-field-full">
+          <%= f.label :video_id, 'Source YouTube Video *', class: 'form-label' %>
+          <%= f.select :video_id,
+                       options_for_select(
+                         [['Select a video...', '']] + @videos.map { |v| ["#{v.title} (#{v.youtube_video_id} · #{v.channel.handle})", v.id, { 'data-youtube-id': v.youtube_video_id }] },
+                         generated_video.video_id
+                       ),
+                       {},
+                       { class: 'select', id: 'generated_video_video_id', required: true } %>
+          <span class="form-hint">Selecting a video auto-fills default flat S3 filenames below. You can customize them anytime.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :mp4_filename, 'MP4 Filename *', class: 'form-label' %>
+          <%= f.text_field :mp4_filename, class: 'input mono', id: 'generated_video_mp4_filename', placeholder: 'MP4 - abcdefghijk.mp4' %>
+          <span class="form-hint">Must be unique (case-insensitive). Default: <code>MP4 - &lt;video_id&gt;.mp4</code></span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :skill_filename, 'Skill Filename *', class: 'form-label' %>
+          <%= f.text_field :skill_filename, class: 'input mono', id: 'generated_video_skill_filename', placeholder: 'SKILL - abcdefghijk.md' %>
+          <span class="form-hint">Default: <code>SKILL - &lt;video_id&gt;.md</code></span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :prompts_filename, 'Prompts HTML Filename (optional)', class: 'form-label' %>
+          <%= f.text_field :prompts_filename, class: 'input mono', id: 'generated_video_prompts_filename', placeholder: 'PROMPTS - abcdefghijk.html' %>
+          <span class="form-hint">Default: <code>PROMPTS - &lt;video_id&gt;.html</code>. Leave blank to omit.</span>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :title, 'Custom Display Title (optional)', class: 'form-label' %>
+          <%= f.text_field :title, class: 'input', placeholder: 'Leave blank to use YouTube video title' %>
+        </div>
+
+        <div class="form-field form-field-full">
+          <%= f.label :notes, 'Notes (optional)', class: 'form-label' %>
+          <%= f.text_area :notes, class: 'textarea', rows: 4, placeholder: 'Optional notes about this generated MP4, render settings, or skill tweaks...' %>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <div>
+          <button type="button" class="btn btn-ghost" id="btn-reset-defaults">Reset to Defaults</button>
+        </div>
+        <div class="page-actions">
+          <%= link_to 'Cancel', generated_video.persisted? ? generated_video_path(generated_video) : generated_videos_path, class: 'btn' %>
+          <%= f.submit generated_video.persisted? ? 'Save Changes' : 'Create MP4 Entry', class: 'btn btn-primary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var videoSelect = document.getElementById('generated_video_video_id');
+    var mp4Input = document.getElementById('generated_video_mp4_filename');
+    var skillInput = document.getElementById('generated_video_skill_filename');
+    var promptsInput = document.getElementById('generated_video_prompts_filename');
+    var resetBtn = document.getElementById('btn-reset-defaults');
+    if (!videoSelect || !mp4Input || !skillInput || !promptsInput) return;
+
+    function defaultsFor(ytId) {
+      return {
+        mp4: 'MP4 - ' + ytId + '.mp4',
+        skill: 'SKILL - ' + ytId + '.md',
+        prompts: 'PROMPTS - ' + ytId + '.html'
+      };
+    }
+
+    function selectedYoutubeId() {
+      var opt = videoSelect.options[videoSelect.selectedIndex];
+      return opt ? (opt.getAttribute('data-youtube-id') || '') : '';
+    }
+
+    var lastDefaults = selectedYoutubeId() ? defaultsFor(selectedYoutubeId()) : null;
+
+    function applyDefaults(force) {
+      var ytId = selectedYoutubeId();
+      if (!ytId) return;
+      var next = defaultsFor(ytId);
+
+      if (force || mp4Input.value.trim() === '' || (lastDefaults && mp4Input.value.trim() === lastDefaults.mp4)) {
+        mp4Input.value = next.mp4;
+      }
+      if (force || skillInput.value.trim() === '' || (lastDefaults && skillInput.value.trim() === lastDefaults.skill)) {
+        skillInput.value = next.skill;
+      }
+      if (force || promptsInput.value.trim() === '' || (lastDefaults && promptsInput.value.trim() === lastDefaults.prompts)) {
+        promptsInput.value = next.prompts;
+      }
+
+      lastDefaults = next;
+    }
+
+    videoSelect.addEventListener('change', function() {
+      applyDefaults(false);
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function() {
+        applyDefaults(true);
+      });
+    }
+  })();
+</script>

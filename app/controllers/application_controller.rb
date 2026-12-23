@@ -17,8 +17,9 @@ class ApplicationController < ActionController::Base
     case controller_name
     when 'channels'   then channels_path
     when 'videos'     then videos_path
-    when 'prompts'    then prompts_path
-    when 'categories' then categories_path
+    when 'prompts'          then prompts_path
+    when 'categories'       then categories_path
+    when 'generated_videos' then generated_videos_path
     else root_path
     end
   end

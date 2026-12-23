@@ -1,0 +1,14 @@
+<% content_for :title, 'Add MP4 Entry' %>
+<% content_for :breadcrumb, 'Library / MP4 Library / New' %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Add MP4 Entry</h1>
+    <p class="page-subtitle">Link a generated MP4 file to its source YouTube video, skill file, and prompt HTML file.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to MP4 Library', generated_videos_path, class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', generated_video: @generated_video %>

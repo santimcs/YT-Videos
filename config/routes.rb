@@ -21,8 +21,16 @@ Rails.application.routes.draw do
 
     member do
       post :sync
+      get :prompts_html
     end
   end
 
   resources :prompts
+
+  resources :generated_videos do
+    collection do
+      get :export_csv
+      get :export_viewer
+    end
+  end
 end

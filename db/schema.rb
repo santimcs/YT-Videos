@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_08_154000) do
+ActiveRecord::Schema.define(version: 2026_12_23_000500) do
 
   create_table "categories", force: :cascade do |t|
     t.string "name", null: false
@@ -37,6 +37,21 @@ ActiveRecord::Schema.define(version: 2026_12_08_154000) do
     t.index ["priority"], name: "index_channels_on_priority"
     t.index ["status"], name: "index_channels_on_status"
     t.index ["youtube_channel_id"], name: "index_channels_on_youtube_channel_id", unique: true
+  end
+
+  create_table "generated_videos", force: :cascade do |t|
+    t.integer "video_id", null: false
+    t.string "mp4_filename", null: false
+    t.string "skill_filename", null: false
+    t.string "prompts_filename"
+    t.string "title"
+    t.text "notes"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index "LOWER(mp4_filename)", name: "index_generated_videos_on_lower_mp4_filename", unique: true
+    t.index "LOWER(prompts_filename)", name: "index_generated_videos_on_lower_prompts_filename"
+    t.index "LOWER(skill_filename)", name: "index_generated_videos_on_lower_skill_filename"
+    t.index ["video_id"], name: "index_generated_videos_on_video_id"
   end
 
   create_table "prompts", force: :cascade do |t|
@@ -83,6 +98,7 @@ ActiveRecord::Schema.define(version: 2026_12_08_154000) do
     t.index ["youtube_video_id"], name: "index_videos_on_youtube_video_id", unique: true
   end
 
+  add_foreign_key "generated_videos", "videos"
   add_foreign_key "prompts", "videos"
   add_foreign_key "videos", "categories"
   add_foreign_key "videos", "channels"

@@ -22,6 +22,8 @@
   <div class="page-actions">
     <%= link_to '← Back to Videos', videos_path, class: 'btn' %>
     <%= link_to '+ Add Prompt / Image', new_prompt_path(video_id: @video.id), class: 'btn btn-primary' %>
+    <%= link_to '+ Add MP4', new_generated_video_path(video_id: @video.id), class: 'btn btn-secondary' %>
+    <%= link_to 'Prompts HTML', prompts_html_video_path(@video), class: 'btn btn-secondary' %>
     <%= button_to 'Sync from YouTube', sync_video_path(@video), method: :post, form_class: 'inline-form', class: 'btn btn-secondary' %>
     <%= link_to 'Edit', edit_video_path(@video), class: 'btn' %>
     <%= button_to 'Delete',
@@ -180,6 +182,38 @@
           <dt>Last Synced</dt>
           <dd><%= @video.last_synced_at.present? ? "#{time_ago_in_words(@video.last_synced_at)} ago" : 'Never' %></dd>
         </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Generated MP4s (<%= @generated_videos.size %>)</h2>
+        <%= link_to '+ Add MP4', new_generated_video_path(video_id: @video.id), class: 'btn btn-xs' %>
+      </div>
+      <div class="card-body">
+        <% if @generated_videos.any? %>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <% @generated_videos.each do |gv| %>
+              <li style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 12px;">
+                <div style="font-weight: 600;">
+                  <%= link_to gv.mp4_filename, generated_video_path(gv), class: 'mono' %>
+                </div>
+                <div class="metric-sub" style="margin-top: 2px;">
+                  Skill: <span class="mono"><%= gv.skill_filename %></span>
+                </div>
+                <% if gv.prompts_filename.present? %>
+                  <div class="metric-sub">
+                    Prompts: <span class="mono"><%= gv.prompts_filename %></span>
+                  </div>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="metric-sub" style="margin: 0;">
+            No MP4 entries linked yet. <%= link_to '+ Add MP4 entry', new_generated_video_path(video_id: @video.id) %>.
+          </p>
+        <% end %>
       </div>
     </div>
   </div>

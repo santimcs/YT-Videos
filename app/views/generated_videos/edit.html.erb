@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@generated_video.mp4_filename}" %>
+<% content_for :breadcrumb, "Library / MP4 Library / #{@generated_video.mp4_filename} / Edit" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit MP4 Entry</h1>
+    <p class="page-subtitle">Update filenames, display title, or notes for <span class="mono"><%= @generated_video.mp4_filename %></span>.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to Entry', generated_video_path(@generated_video), class: 'btn' %>
+  </div>
+</div>
+
+<%= render 'form', generated_video: @generated_video %>

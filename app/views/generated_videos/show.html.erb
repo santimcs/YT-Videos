@@ -1,0 +1,114 @@
+<% content_for :title, @generated_video.mp4_filename %>
+<% content_for :breadcrumb, "Library / MP4 Library / #{@generated_video.mp4_filename}" %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= @generated_video.display_title %></h1>
+    <p class="page-subtitle">
+      <span class="mono"><%= @generated_video.mp4_filename %></span>
+      &nbsp;·&nbsp;
+      <%= link_to 'Watch Source on YouTube ↗', @generated_video.video.url, target: '_blank', rel: 'noopener noreferrer' %>
+    </p>
+  </div>
+  <div class="page-actions">
+    <%= link_to '← Back to MP4 Library', generated_videos_path, class: 'btn' %>
+    <%= link_to 'Download Prompts HTML', prompts_html_video_path(@generated_video.video), class: 'btn btn-secondary' %>
+    <%= link_to 'Open Source Video', video_path(@generated_video.video), class: 'btn btn-secondary' %>
+    <%= link_to 'Edit', edit_generated_video_path(@generated_video), class: 'btn' %>
+    <%= button_to 'Delete',
+                  generated_video_path(@generated_video),
+                  method: :delete,
+                  form_class: 'inline-form',
+                  class: 'btn btn-danger',
+                  onclick: "return confirm('Permanently delete MP4 entry #{j(@generated_video.mp4_filename)}?');" %>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Flat S3 Filenames</h2>
+      </div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>MP4 File</dt>
+          <dd><span class="mono"><%= @generated_video.mp4_filename %></span></dd>
+
+          <dt>Skill File</dt>
+          <dd><span class="mono"><%= @generated_video.skill_filename %></span></dd>
+
+          <dt>Prompts HTML</dt>
+          <dd>
+            <% if @generated_video.prompts_filename.present? %>
+              <span class="mono"><%= @generated_video.prompts_filename %></span>
+              &nbsp;·&nbsp;
+              <%= link_to 'Download', prompts_html_video_path(@generated_video.video) %>
+              &nbsp;·&nbsp;
+              <%= link_to 'Open Editor ↗', prompts_html_video_path(@generated_video.video, disposition: 'inline'), target: '_blank', rel: 'noopener noreferrer' %>
+            <% else %>
+              <span class="metric-sub">None</span>
+            <% end %>
+          </dd>
+
+          <dt>Display Title</dt>
+          <dd><%= @generated_video.display_title %><%= @generated_video.title.blank? ? ' (from YouTube video)' : '' %></dd>
+
+          <dt>Notes</dt>
+          <dd>
+            <% if @generated_video.notes.present? %>
+              <div class="prose-block"><%= @generated_video.notes %></div>
+            <% else %>
+              <span class="metric-sub">—</span>
+            <% end %>
+          </dd>
+
+          <dt>Created</dt>
+          <dd><%= @generated_video.created_at.strftime('%Y-%m-%d %H:%M UTC') %></dd>
+
+          <dt>Updated</dt>
+          <dd><%= @generated_video.updated_at.strftime('%Y-%m-%d %H:%M UTC') %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <% if @generated_video.video.thumbnail_url.present? %>
+      <div class="card">
+        <div class="card-body">
+          <%= link_to @generated_video.video.url, target: '_blank', rel: 'noopener noreferrer' do %>
+            <img src="<%= @generated_video.video.thumbnail_url %>" alt="<%= @generated_video.video.title %>" class="video-hero-thumb">
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Source YouTube Video</h2>
+      </div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>Title</dt>
+          <dd><%= link_to @generated_video.video.title, video_path(@generated_video.video) %></dd>
+
+          <dt>YouTube ID</dt>
+          <dd><span class="mono"><%= @generated_video.video.youtube_video_id %></span></dd>
+
+          <dt>Channel</dt>
+          <dd><%= link_to "#{@generated_video.video.channel.name} (#{@generated_video.video.channel.handle})", channel_path(@generated_video.video.channel) %></dd>
+
+          <dt>Category</dt>
+          <dd><%= @generated_video.video.category.present? ? link_to(@generated_video.video.category.name, category_path(@generated_video.video.category)) : 'Unassigned' %></dd>
+
+          <dt>Prompts</dt>
+          <dd><%= @generated_video.video.prompts.count %> recorded</dd>
+
+          <dt>URL</dt>
+          <dd><%= link_to @generated_video.video.url, @generated_video.video.url, target: '_blank', rel: 'noopener noreferrer' %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
