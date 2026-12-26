@@ -31540,3 +31540,284 @@ puts "Seeded Video: #{shane_video.title}"
   prompt.save!
   puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
 end
+
+
+# Video: Make Viral 3D Explainer Shorts Using FREE Skill File & Gemini 4 Neon ( Full Tutorial ) (jRJ-lbnBT0I)
+puts 'Seeding Beckett Ai 3D explainer shorts video...'
+
+beckett_3d_explainer_channel = Channel.where('LOWER(handle) = ?', '@beckettai').first ||
+                               Channel.find_by(youtube_channel_id: 'UClpkUMAm6FDf3aLpLpL5cug')
+beckett_3d_explainer_category = Category.where('LOWER(name) = ?', 'google ai studio').first
+
+beckett_3d_explainer_video = Video.find_or_initialize_by(youtube_video_id: 'jRJ-lbnBT0I')
+beckett_3d_explainer_video.channel ||= beckett_3d_explainer_channel
+beckett_3d_explainer_video.category ||= beckett_3d_explainer_category
+beckett_3d_explainer_video.watch_status ||= 'to_watch'
+
+if sync_youtube
+  beckett_3d_explainer_result = Youtube::VideoFetcher.call('jRJ-lbnBT0I')
+  if beckett_3d_explainer_result.success?
+    beckett_3d_explainer_video.apply_youtube_data(beckett_3d_explainer_result.data, overwrite: true)
+    beckett_3d_explainer_video.channel ||= beckett_3d_explainer_channel
+    beckett_3d_explainer_video.category ||= beckett_3d_explainer_category
+    beckett_3d_explainer_video.save!
+    puts "Synced Video live from YouTube: #{beckett_3d_explainer_video.title} (#{beckett_3d_explainer_video.formatted_duration}, #{beckett_3d_explainer_video.view_count} views)"
+  end
+end
+
+beckett_3d_explainer_video.title = beckett_3d_explainer_video.title.presence || 'Make Viral 3D Explainer Shorts Using FREE Skill File & Gemini 4 Neon ( Full Tutorial )'
+beckett_3d_explainer_video.url = beckett_3d_explainer_video.url.presence || 'https://www.youtube.com/watch?v=jRJ-lbnBT0I'
+beckett_3d_explainer_video.thumbnail_url ||= 'https://i.ytimg.com/vi/jRJ-lbnBT0I/maxresdefault.jpg'
+beckett_3d_explainer_video.duration_seconds ||= 236
+beckett_3d_explainer_video.view_count ||= 13731
+beckett_3d_explainer_video.like_count ||= 280
+beckett_3d_explainer_video.comment_count ||= 21
+beckett_3d_explainer_video.published_at ||= Time.utc(2026, 12, 21, 15, 31, 32)
+beckett_3d_explainer_video.description ||= <<~'BECKETT_3D_EXPLAINER_DESC'.strip
+  #3danimation #explainervideo #tutorial
+  3D explainer shorts are getting tens of millions of views right now, and you can make them without Blender or any other 3D software. In this video, you're going to learn the exact step-by-step process to create your own using just one free skill file and Gemini 4 Neon. Every science, engineering, or "why does this exist" question is a new video idea, so you'll never run out of topics.
+
+  What you'll learn:
+
+  How to set up Gemini's Task mode with the Gemini 4 Neon model
+  How to install a skill file and get engaging 3D explainer topic ideas
+  How to pick a topic and video duration
+  How to get a fully researched, ready-to-use script
+  How to create a voiceover with ElevenLabs
+  How to render and download your final 3D explainer short
+  How to create unlimited videos by repeating the same process
+
+  3D Explainer Shorts Skill File:
+  https://drive.google.com/drive/folders/13ntcEW8McMY1Wrp6_0QC8Cz8FhQ4vu9W?usp=sharing
+
+  Tools used:
+
+  Google Gemini (Gemini 4 Neon, Task mode)
+  3D explainer shorts skill file
+  ElevenLabs
+
+  #3dshorts #aianimation #googlegemini #aicontentcreation #gemini4neon #youtubeshorts
+BECKETT_3D_EXPLAINER_DESC
+beckett_3d_explainer_video.save!
+puts "Seeded Video: #{beckett_3d_explainer_video.title}"
+
+[
+  {
+    position: 1,
+    prompt_type: 'text',
+    title: 'Upload the 3D Explainer Shorts Skill File in Gemini Task Mode',
+    timestamp_seconds: 68,
+    content: 'use this skill file',
+    notes: 'Download the free 3D Explainer Shorts skill file from the Google Drive folder in the video description (https://drive.google.com/drive/folders/13ntcEW8McMY1Wrp6_0QC8Cz8FhQ4vu9W?usp=sharing; spoken at 0:50-0:53). Open Google Gemini, switch from Chat to Task mode (0:55-0:57), open the model menu and select Gemini 4 Neon with Deeper analysis enabled (0:59-1:03). Click the plus icon and upload the downloaded ZIP (Beckett_AI_3D_Explainer_Shorts_Skill.zip, containing beckett-ai-3d-explainer-shorts/SKILL.md) (1:03-1:07), then type this prompt and press Enter (spoken at 1:07-1:09). Gemini analyzes the skill, shows the BECKETT AI — 3D EXPLAINER SHORTS welcome banner and STEP 1, and returns 10 fact-based 3D explainer story titles with one-line hooks (1:14-1:19).'
+  },
+  {
+    position: 2,
+    prompt_type: 'text',
+    title: 'Skill File: beckett-ai-3d-explainer-shorts (SKILL.md)',
+    timestamp_seconds: 67,
+    content: <<~'BECKETT_SKILL_MD'.strip,
+        ---
+        name: beckett-ai-3d-explainer-shorts
+        description: Make viral vertical 3D engineering/geography explainer Shorts ("Why This Bridge Has No Pillars in the River" style) for any story - top 10 titles, length, AI model, voice-over script, then render from the user's MP3. Skill File Design by BECKETT AI.
+        ---
+
+        # BECKETT AI — 3D Explainer Shorts Skill
+
+        **Skill File Design by: BECKETT AI (YouTube Creator)**
+
+        This skill makes vertical 9:16 3D explainer Shorts in one exact style: a bright, toy-realistic 3D world filmed as **one continuous drone shot with no cuts**. Objects grow, sink, flash a solid colour and get rebuilt while the camera keeps gliding, and a voice-over tells a "why" story. Example titles: "Why This Bridge Has No Pillars in the River", "Why the Tacoma Narrows Bridge Tore Itself Apart".
+
+        The video is rendered by the code engine in `template/`. The AI only writes a new `template/story.js` for each story. Everything else stays the same, so every video keeps the same look.
+
+        Follow the steps **in order**, one step per message. Never skip a step and never run two steps together. Wait for the user's answer at the end of Steps 1, 2 and 3, and at the end of Step 4 wait for the MP3.
+
+        ---
+
+        ## STEP 0 — Welcome banner (the first reply, every time)
+
+        Start the very first reply with these lines (markdown):
+
+        # **BECKETT AI — 3D EXPLAINER SHORTS**
+        **Skill File Design by: BECKETT AI (YouTube Creator)**
+
+        - 🎬 **Style:** 3D "why does it work" explainer, vertical 9:16, one smooth drone shot, no cuts
+        - 🧱 **What you get:** a story, a voice-over script, and a rendered MP4 synced to your voice
+        - ⚙️ **Works with:** Gemini 4 Neon (Browser), Antigravity, Claude, or any AI model
+        - 🪄 **How it works:** pick a story → pick a length → pick your AI model → get the script → send your MP3 → get your video
+
+        Then go straight into STEP 1 in the same reply.
+
+        ## STEP 1 — Top 10 story titles
+
+        Give **10 fresh, real, fact-based titles** that suit this style. Draw on `references/story-bank.md` for ideas, but vary them. Mix the categories: bridges, dams, canals, towers, tunnels, cities, islands, ships, disasters and clever fixes. Each one must have a visual **normal → problem → destroy → rebuild/fix → reveal** arc that can be built from simple 3D shapes (see `references/style-guide.md` → "What stories fit").
+
+        Show them as a numbered table: **# | Title | The hook in one line**. Titles follow the pattern "Why …", "How …" or "The … That …", 4–10 words, curiosity-first, with no clickbait lies.
+
+        End with: **"Reply with a number (1–10), or type your own story title."** Then stop and wait.
+
+        If the user types their own title, check that it fits the style. If it fits, accept it. If it doesn't, say why in one line and suggest the closest version that works.
+
+        ## STEP 2 — Video length
+
+        Confirm the chosen title in one line, then offer these lengths (details in `references/script-guide.md`):
+
+        | Option | Length | Words (approx.) | Beats |
+        |---|---|---|---|
+        | 1 | 20–25 s | 50–65 | hook, cause, failure, fix, reveal |
+        | 2 | 30–40 s | 75–100 | + one extra "why" detail and a longer reveal orbit |
+        | 3 | 45–60 s | 110–150 | + backstory beat and a before/after comparison |
+        | 4 | Custom | 2.5 words per second | tell me the seconds (max 90) |
+
+        For each option, add one line on what it covers **for this specific story**. End with: **"Reply 1, 2, 3, or a number of seconds."** Then stop and wait.
+
+        ## STEP 3 — Which AI model are you using?
+
+        Ask:
+
+        > **Which AI are you running this skill in?**
+        > 1. Gemini 4 Neon (Browser)
+        > 2. Antigravity
+        > 3. Claude
+        > 4. Other AI model (tell me which)
+
+        Add one line: *"This decides whether I render the video for you or give you a one-click render pack for your PC."* Then stop and wait. The user's answer is the command to continue to Step 4.
+
+        ## STEP 4 — Voice-over script + story details
+
+        Research the story first if you have web access, and make sure every fact, date and number is correct. Then deliver, in this order:
+
+        1. **Title** (big, bold).
+        2. **Voice-over script**: one table with **Time | Voice-over line | What's on screen**. Lines are short and spoken (follow `references/script-guide.md`). The first line is the hook and must work in 3 seconds. Include natural pause points (… or a new sentence) at every beat change, because the render syncs to those pauses.
+        3. **Clean script to read**: the lines alone in a quote block, ready to paste into ElevenLabs or any voice tool.
+        4. **Story details**: the true facts behind it (date, place, numbers), what the world looks like (river / land / sea, day or sunset), the main objects that will be built, which object flashes which colour on which word, what gets destroyed and how, what gets rebuilt, and where the red arrow points at the end.
+        5. **Voice tips**: a calm, confident documentary-explainer voice; ElevenLabs stability around 50%, speed 1.0–1.1; export MP3.
+        6. End with, in bold: **"🎙️ Now record this script and send me the MP3 file. I'll render your video in this exact style."**
+
+        Then stop and wait for the MP3.
+
+        ## STEP 5 — Render from the MP3
+
+        When the MP3 arrives, follow the path for the model the user picked. Full technical guide: `references/build-guide.md`. Engine API: the comments in `template/engine.js`.
+
+        **Common to all paths:**
+        1. **Get the real timing.** Find the MP3 length and every pause:
+           - If you can run commands: `node template/pauses.js path/to/voice.mp3`, or ffmpeg `silencedetect=noise=-35dB:d=0.18`.
+           - If you can't run commands: listen to the audio yourself if you can, or ask the user to double-click `FIND_PAUSES.bat` and paste the output back.
+           Map each script sentence to a speech chunk, and set `DURATION` = MP3 length + 0.5 s.
+        2. **Write `story.js`** from scratch for this story, using `template/story.js` (water world) and `template/examples/pisa_story.js` (land world) as patterns. Put every beat time in the `T = {...}` block from the real pauses. Obey every rule in `references/style-guide.md` (one shot, grow/sink/flash language, colours, camera, everything fully in frame).
+        3. Add `sfx` cues for the important moments (wind, crack, splash, clank, ding on each flash, whoosh on the hook and the arrow).
+
+        **Path A — Claude or Antigravity (you can run code):**
+        - Copy `template/` to a working folder, put the MP3 at `audio/voiceover.mp3`, and write `story.js`.
+        - Run `npm install` there if `node_modules` is missing. If Playwright is already installed, you can use it instead of puppeteer.
+        - **Check before rendering:** capture stills at 6–10 key times with `window.renderAt(t)`, using a quick headless script or `node render.js --w 540 --h 960 --from X --to Y`. Look at them and fix framing, object scale, timing and anything cut off. Repeat until clean.
+        - Render the full video: `node render.js` (1080×1920, 30 fps). Watch a contact sheet of the result (1 frame per second) before delivering.
+        - Deliver the MP4 **and** a zip of the project folder (without `node_modules`), so the user can re-render on their PC with `START_RENDER.bat`.
+
+        **Path B — Gemini 4 Neon (Browser) or any model that can't run code:**
+        - Write the complete `story.js` in one code block, with no placeholders and nothing like "add the rest here".
+        - Give these steps:
+          1. Download and unzip this skill's `template` folder.
+          2. Replace `story.js` with the new one.
+          3. Put your MP3 in the `audio` folder and name it `voiceover.mp3`.
+          4. Double-click `START_RENDER.bat` (needs Node.js LTS from nodejs.org; the first run installs everything automatically).
+          5. Your video appears as `Beckett_AI_3D_Explainer.mp4`.
+          6. Optional: `PREVIEW.bat` shows it live in the browser first.
+        - If the user reports an error, ask for the exact message and fix `story.js`.
+
+        ## STEP 6 — Delivery
+
+        When the video is ready (or the render pack is handed over), the reply **must start** with this title, exactly:
+
+        # **🎉 Thanks to BECKETT AI (YouTube Creator) 🎉**
+
+        Then show the video (attach or link the MP4, or for Path B the files and steps), followed by these other details:
+        - **Title** + 3 alternative titles
+        - **YouTube Shorts description** (2–3 lines) + 8–12 hashtags
+        - **Timeline**: a short table of what happens when
+        - **Re-render tip**: "Edit the `T = {...}` block in `story.js` to shift any beat, then run `START_RENDER.bat` again."
+        - One line: **"Want another story? Say NEXT and I'll show 10 new titles."** On NEXT, go back to STEP 1 with new titles (no repeats).
+
+        ---
+
+        ## Rules that never change
+
+        - **One continuous camera move from first frame to last. No cuts, no fades to black.** Scene changes happen inside the world (grow, sink, flash, rebuild) while the camera glides.
+        - Keep the look: bright saturated daylight (sunset or night only if the story needs it, and even then everything stays clearly visible), clean white/light-grey structures, cyan-blue reflective water with white streaks, green hills with lighter patches, tiny simple props (cars, boats, trees, houses).
+        - No text on screen except the optional red arrow. Explaining is done by **colour flashes** (red = problem/cause, orange = the fix/key part, yellow/pink = secondary) and **motion**.
+        - Every main object stays **fully in frame** when it matters. Nothing important is cut off at the frame edges.
+        - Facts must be true. If unsure, say so in the story details and use the safest wording in the script.
+        - Never put the BECKETT AI banner or the thanks title inside the video itself unless the user asks. They belong in the chat.
+    BECKETT_SKILL_MD
+    notes: 'Verbatim SKILL.md extracted from Beckett_AI_3D_Explainer_Shorts_Skill.zip in the Google Drive folder linked in the video description (https://drive.google.com/drive/folders/13ntcEW8McMY1Wrp6_0QC8Cz8FhQ4vu9W?usp=sharing). The skill folder also bundles references/story-bank.md, references/script-guide.md, references/style-guide.md, references/build-guide.md and a template/ render engine (index.html, engine.js, story.js, examples/pisa_story.js, render.js, pauses.js, START_RENDER.bat, PREVIEW.bat, FIND_PAUSES.bat, vendor Three.js, and a sample audio/voiceover.mp3). The skill defines the 6-step flow: welcome banner + 10 titles -> video length -> AI model -> voice-over script and story details -> render from the MP3 -> delivery. Its rules: vertical 9:16, one continuous no-cut drone shot, bright toy-realistic 3D world, colour flashes instead of text, optional red arrow. The same engine and workflow are branded BECKETT AI here (the Marshall ai tutorial uses an equivalent MARSHALL AI-branded copy).'
+  },
+  {
+    position: 3,
+    prompt_type: 'text',
+    title: 'Prompt: Pick Topic #4 - Why Venice Stands on Millions of Wooden Logs',
+    timestamp_seconds: 91,
+    content: '4',
+    notes: 'After Gemini returns the 10 topic ideas (1:14-1:19), the tutorial picks #4, "Why Venice Stands on Millions of Wooden Logs" (spoken at 1:26-1:28), types its number and hits Enter (1:31-1:33). Gemini confirms the title and moves to the skill STEP 2, asking for the video length. You can also reply with any other number (1-10) or type your own story title.'
+  },
+  {
+    position: 4,
+    prompt_type: 'text',
+    title: 'Prompt: Choose Video Duration (Option 2: 30-40 Seconds)',
+    timestamp_seconds: 107,
+    content: '2',
+    notes: 'Gemini offers the skill four length options: 1 = 20-25 s (50-65 words), 2 = 30-40 s (75-100 words), 3 = 45-60 s (110-150 words), 4 = custom seconds at 2.5 words per second (max 90 s). The tutorial picks option 2, 30-40 seconds (spoken at 1:44-1:47), types "2" and hits Enter (1:47-1:49). Gemini confirms the length and moves to STEP 3, asking which AI model is running the skill.'
+  },
+  {
+    position: 5,
+    prompt_type: 'text',
+    title: 'Prompt: Select AI Model - Gemini 4 Neon (Browser)',
+    timestamp_seconds: 119,
+    content: 'Gemini 4 Neon (Browser)',
+    notes: 'Gemini asks "Which AI are you running this skill in?" with the skill options: 1 Gemini 4 Neon (Browser), 2 Antigravity, 3 Claude, 4 Other AI model. The tutorial copies and pastes Gemini 4 Neon (reconstructed exactly as the skill option because the pasted bubble is cut off in the transcript, 1:56-2:00). Because browser Gemini cannot execute code, the skill follows Path B: it writes the complete story.js for the story and hands back a one-click render pack (copy template/, replace story.js, drop the MP3 at audio/voiceover.mp3, run START_RENDER.bat).'
+  },
+  {
+    position: 6,
+    prompt_type: 'text',
+    title: 'Reference: Generate the Voiceover in ElevenLabs (Path B Story & Render Pack)',
+    timestamp_seconds: 133,
+    content: 'Copy the clean voice-over script Gemini generates, paste it into ElevenLabs Text to Speech, choose a calm documentary-explainer voice, pick your preferred voice model and settings (the skill recommends ElevenLabs stability around 50% and speed 1.0-1.1), click Generate, then download the MP3.',
+    notes: 'After the model is confirmed, Gemini researches the topic and returns the skill STEP 4 (2:01-2:13): the title, a Time | Voice-over line | What\'s on screen table, the clean script in a quote block, story details and voice tips, plus the complete story.js for Path B with no placeholders. The tutorial copies the script and opens ElevenLabs (2:13-2:17), selects the voice, model and settings, pastes the script and hits Generate (2:18-2:21), then downloads the finished MP3 (2:23-2:26). No specific voice name is shown in the transcript.'
+  },
+  {
+    position: 7,
+    prompt_type: 'text',
+    title: 'Prompt: Upload the Voiceover MP3 & Render the Video',
+    timestamp_seconds: 152,
+    content: 'here is the voiceover. Render the video now',
+    notes: 'Return to the same Gemini Task chat (2:26-2:28), upload the downloaded voiceover MP3 with the plus icon, then type this prompt and press Enter (spoken at 2:30-2:34). Gemini uses the voiceover timing and its natural pauses to render the final vertical 3D explainer MP4; it takes a couple of minutes and then appears directly in the chat (2:38-2:51). Download it from the chat. For the local Path B render pack, put the audio at template/audio/voiceover.mp3 and run START_RENDER.bat instead.'
+  },
+  {
+    position: 8,
+    prompt_type: 'text',
+    title: 'Reference: Demo Voiceover Script (Why Venice Stands on Millions of Wooden Logs)',
+    timestamp_seconds: 172,
+    content: <<~'BECKETT_VENICE_SCRIPT'.strip,
+      Venice doesn't float on water. It stands on millions of wooden logs. Builders raised heavy stone palaces over a soft, muddy lagoon.
+
+      That wet mud couldn't hold the weight. Without support, the walls tilted and sank. So Venetians drove millions of wooden logs tight into the mud.
+
+      Packed together, they squeezed the soil firm down to hard clay. On top went wooden planks and waterproof stone to carry each palace.
+
+      Why didn't the wood rot? Buried under water without oxygen, fungi can't survive. Centuries later, that hidden forest still holds Venice above the sea.
+    BECKETT_VENICE_SCRIPT
+    notes: 'The narration heard in the finished demo short built with the skill (2:52-3:33, about 41 seconds). The demo render is a vertical 9:16 3D explainer: one continuous smooth drone shot with no cuts, bright toy-realistic world, white stone Venetian palaces over a soft muddy lagoon that flashes red as the cause, millions of wooden logs packed into the mud and wooden planks/stone waterproof layer as the orange fix, and a red arrow on the final reveal showing the hidden forest of logs still holding Venice above the water. This is the exact demo script from the transcript.'
+  },
+  {
+    position: 9,
+    prompt_type: 'text',
+    title: 'Download the Finished Video and Repeat the Workflow',
+    timestamp_seconds: 213,
+    content: 'Download the finished vertical 3D explainer MP4 from Gemini, then repeat the same process for a new story: pick another topic title, choose a duration, answer the AI-model question, paste the new script into ElevenLabs, upload the new MP3, and let Gemini render the next video.',
+    notes: 'At 3:33-3:49 the creator explains you can repeat this exact workflow for unlimited videos: pick a new topic, choose your duration, generate the voiceover, and let Gemini do the rest. Every science, engineering, or "why does this exist" question is a new video idea, so you never run out of topics in this niche. The video closes with a subscribe call to action (3:49-3:53).'
+  }
+].each do |attrs|
+  prompt = beckett_3d_explainer_video.prompts.find_or_initialize_by(position: attrs[:position])
+  prompt.assign_attributes(attrs)
+  prompt.save!
+  puts "Seeded Prompt ##{prompt.position} [#{prompt.prompt_type}]: #{prompt.title}"
+end

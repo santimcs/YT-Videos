@@ -426,13 +426,13 @@
       </div>
     </div>
 
-    <input type="search" id="search-input" class="control-input" placeholder="Search title, MP4, skill, video ID...">
-    <select id="channel-filter" class="control-select" aria-label="Filter by channel">
-      <option value="">All Channels</option>
-    </select>
     <select id="category-filter" class="control-select" aria-label="Filter by category">
       <option value="">All Categories</option>
     </select>
+    <select id="channel-filter" class="control-select" aria-label="Filter by channel">
+      <option value="">All Channels</option>
+    </select>
+    <input type="search" id="search-input" class="control-input" placeholder="Search title, MP4, skill, video ID...">
     <span class="count-pill" id="item-count">0 videos</span>
     <label class="btn btn-sm file-label" title="Load a local mp4_catalog.csv file">
       Load Local CSV
@@ -463,7 +463,7 @@
 
     <div class="lb-stage">
       <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous video">‹</button>
-      <video id="lb-video" class="lb-video" controls playsinline preload="metadata"></video>
+      <video id="lb-video" class="lb-video" controls playsinline preload="auto"></video>
       <div id="lb-video-error" class="lb-video-error hidden">
         <div style="font-weight: 700; color: #f8fafc; margin-bottom: 6px;">MP4 file could not be loaded</div>
         <div id="lb-video-error-detail" style="font-size: 13px;"></div>
@@ -657,25 +657,41 @@
           });
       }
 
-      function populateFilters() {
+      function populateChannelFilter() {
         var channels = {};
-        var categories = {};
+        var selectedCategory = state.category;
 
         state.items.forEach(function (item) {
+          if (selectedCategory && item.category_name !== selectedCategory) return;
           var ch = item.channel_handle || item.channel_name || '';
           if (ch) channels[ch] = item.channel_name ? (ch + ' · ' + item.channel_name) : ch;
-          if (item.category_name) categories[item.category_name] = item.category_name;
         });
+
+        if (state.channel && !channels[state.channel]) {
+          state.channel = '';
+        }
 
         els.channel.innerHTML = '<option value="">All Channels</option>' +
           Object.keys(channels).sort().map(function (k) {
             return '<option value="' + escapeHtml(k) + '">' + escapeHtml(channels[k]) + '</option>';
           }).join('');
+        els.channel.value = state.channel;
+      }
+
+      function populateFilters() {
+        var categories = {};
+
+        state.items.forEach(function (item) {
+          if (item.category_name) categories[item.category_name] = item.category_name;
+        });
 
         els.category.innerHTML = '<option value="">All Categories</option>' +
           Object.keys(categories).sort().map(function (k) {
             return '<option value="' + escapeHtml(k) + '">' + escapeHtml(categories[k]) + '</option>';
           }).join('');
+        els.category.value = state.category;
+
+        populateChannelFilter();
       }
 
       function applyFilters() {
@@ -850,8 +866,9 @@
 
         els.lbError.classList.add('hidden');
         els.lbVideo.classList.remove('hidden');
+        els.lbVideo.pause();
         els.lbVideo.removeAttribute('poster');
-        els.lbVideo.src = mp4Url;
+        els.lbVideo.src = mp4Url + '#t=0.1';
         els.lbVideo.load();
 
         if (item.youtube_url) {
@@ -897,6 +914,13 @@
         applyFilters();
       }
 
+      els.lbVideo.addEventListener('loadedmetadata', function () {
+        if (state.activeIndex < 0) return;
+        if (els.lbVideo.currentTime < 0.05) {
+          try { els.lbVideo.currentTime = 0.1; } catch (err) {}
+        }
+      });
+
       els.lbVideo.addEventListener('error', function () {
         if (state.activeIndex < 0) return;
         var item = state.filtered[state.activeIndex];
@@ -941,6 +965,7 @@
       });
       els.category.addEventListener('change', function (e) {
         state.category = e.target.value;
+        populateChannelFilter();
         applyFilters();
       });
 
